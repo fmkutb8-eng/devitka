@@ -2,6 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <title>Devítka</title>
 <meta name="claude:search" content="Devítka (9,-) je denní devítiminutovka angličtiny pro studenty marketingových komunikací ve Zlíně, úroveň B1–B2. Slovíčka, gramatika se základy, poslech, články o značkách ze Zlína, Česka a světa, psaní, křížovka a hádanka Devět. Postup se ukládá do souboru, který jde poslat vyučující. Red price-tag look, English course app, formerly Daily Brief.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -157,6 +158,13 @@ ins{background:var(--inv);color:var(--invt);text-decoration:none;font-weight:600
 .ask{white-space:pre-wrap;background:var(--soft);padding:16px;border-radius:6px;font-size:16px;overflow-wrap:anywhere}
 .link{border:0;background:none;color:var(--link);text-decoration:underline;padding:10px 0;min-height:44px;font-weight:600}
 @media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}table.stack td{display:flow-root;border:0;padding:4px 0 4px 8.5em}.stack td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.5em;color:var(--mute);font-size:14px}}
+/* Odznaky jako cenovky */
+.badges{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px}.badges li{display:flex;flex-direction:column;gap:3px;color:var(--mute)}.badges b{line-height:1.25}.badges small{font-size:15px;line-height:1.35}.badges .on{color:var(--ink)}.st2{font-weight:700}
+.bt{display:grid;place-items:center;height:74px;max-width:150px;padding-left:22px;margin-bottom:6px;font:900 29px/1 Archivo,"Arial Black",sans-serif;font-stretch:112%;letter-spacing:-.03em;color:var(--mute);background:var(--soft);clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 calc(100% - 20px),0 20px);position:relative}.bt::before{content:"";position:absolute;left:10px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--bg)}.on .bt{background:var(--red);color:#fff}
+.mark{border-left:6px solid var(--red);background:var(--soft);padding:16px 20px;border-radius:0 6px 6px 0;margin-bottom:18px}.mark p:first-child{font:800 21px/1.2 Archivo,sans-serif;font-stretch:112%;margin-bottom:6px}.mark p:last-child{margin:0}
+.ladder{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px}.ladder li{border:2px solid var(--line);border-radius:6px;padding:5px 11px;color:var(--mute);font-size:16px}.ladder .d{border-color:var(--ink);color:var(--ink)}.ladder .d::before{content:"✓ "}.ladder .now{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.lock{border:2px dashed var(--line);border-radius:6px;padding:12px 16px;color:var(--mute);margin-bottom:10px}.news{padding-bottom:0}.news .bt{animation:pop .45s cubic-bezier(.2,1.5,.4,1) both}@keyframes pop{from{transform:rotate(-8deg) scale(.6)}}
+@media(max-width:560px){.badges{grid-template-columns:1fr 1fr}}
 </style>
 <!-- Písma Archivo a Figtree, SIL Open Font License 1.1 -->
 <style>
@@ -742,6 +750,34 @@ const WCZ = {
 "To rename = to give something a new name.": "To rename = přejmenovat.",
 "After didn't, use the basic form.": "Po „didn't“ je základní tvar slovesa."
 };
+/* ===== KARIÉRA, ODZNAKY, TAJNÉ SCÉNY ===== */
+/* [splněné týdny, pozice, Markova zpráva] */
+const RANKS = [
+  [0, 'Trainee', 'Welcome to Studio Komín. Your desk is next to the broken coffee machine.'],
+  [1, 'Junior Copywriter', "Congratulations, you are a Junior Copywriter now. The salary is the same. It's zero. But you get your own mug."],
+  [3, 'Copywriter', 'You are a Copywriter now. Clients will ask you for “one small change”. There are no small changes.'],
+  [6, 'Account Manager', 'You are an Account Manager. From today, “interesting idea” means “no”.'],
+  [9, 'Senior Creative', 'Senior Creative! You can look out of the window now and call it work.'],
+  [13, 'Creative Director', 'You are the Creative Director. I have only one question. Do you still bring the coffee?']
+];
+/* [id, text na cenovce, název, za co, cíl] */
+const BADGES = [
+  ['prvni', '1.', 'První směna', 'první hotová lekce', 1],
+  ['tyden', '7×', 'Celý týden', 'sedm dní po sobě', 7],
+  ['drtic', '9,-', 'Drtič drahoty', 'devět chyb, které se podruhé povedly', 9],
+  ['verze', 'v2', 'Druhé čtení', 'druhá verze textu', 1],
+  ['devet', '9/9', 'Devět z devíti', 'devět hádanek dne bez chyby', 9],
+  ['krizovka', 'A–Z', 'Křížovka bez nápovědy', 'křížovka bez tlačítka Show one letter', 1],
+  ['sto', '99', 'Devětadevadesát', '99 správných odpovědí', 99],
+  ['navrat', '↩', 'Návrat na scénu', 'návrat po aspoň třech dnech pauzy', 1],
+  ['rano', '8.00', 'Ranní směna', 'lekce hotová před osmou ráno', 1]
+];
+/* [potřebné odznaky, název, text] */
+const SCENES = [
+  [3, 'The coffee machine', `<p><b>Monday, 9.09.</b> A man with a big bag comes to Studio Komín. “I'm here to repair the coffee machine,” he says.</p><p>He opens it. He looks inside for a long time. Then he takes the <g data-c="kabel">cable</g> and <g data-c="zapojí ho do zásuvky">plugs it in</g>.</p><p>The coffee machine works.</p><p>Nobody says anything. It has been “broken” for weeks.</p><p>“That's 900 crowns,” says the man.<br>“Can you make it 899?” asks Mark. “It feels cheaper.”</p>`],
+  [6, 'The plant', `<p>Jana is back from her holiday. She looks at the big green plant on her desk.</p><p>“Ella, it looks great! What did you do with it?”<br>“I <g data-c="zalévala jsem ji">watered</g> it every day,” says Ella. “And I talked to it.”</p><p>Jana is quiet for a moment.</p><p>“Ella,” she says. “It's <g data-c="umělá, plastová">plastic</g>.”</p><p>Mark writes on the <g data-c="tabule">whiteboard</g>: <i>Ella can take care of any brand.</i></p>`],
+  [9, 'The big night', `<p>Ella is standing on a stage in Cannes. She has a golden lion in her hand. Thousands of people are waiting for her <g data-c="proslov">speech</g>.</p><p>She takes a piece of paper from her pocket and reads the first line:</p><p class="shout">WRITE SOMETHING CLEVER HERE.</p><p>Her phone rings. Ella opens her eyes. It's 6.45 and she is in her bed in Zlín. There is a message from Mark:</p><p><i>“The coffee machine is broken again. Bring coffee and you are a hero.”</i></p>`]
+];
 /* ===== DEVÍTKA: APPKA ===== */
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -768,7 +804,7 @@ const getItem = id => ITEMS[id] || (WBY[id] && wordItem(WBY[id])) || (m => m && 
 /* --- stav a ukládání --- */
 const KEY = 'devitka.v1', TKEY = 'devitka.ucitel.v1', GAPS = [1, 4, 14, 35], LIMIT = TEACHER ? 99 : 5;
 const uid = () => (self.crypto?.randomUUID?.() || Math.random().toString(36).slice(2) + Date.now().toString(36));
-const fresh = () => ({ v: 1, id: uid(), name: '', guest: false, group: '', items: {}, days: {}, texts: {}, mistakes: [], log: {}, run: {}, reports: [], bugs: [], files: [], test: null, nine: {}, set: {}, t: 0, saved: 0, skip: 0, started: Date.now() });
+const fresh = () => ({ v: 1, id: uid(), name: '', guest: false, group: '', items: {}, days: {}, texts: {}, mistakes: [], log: {}, run: {}, reports: [], bugs: [], files: [], test: null, nine: {}, badges: {}, rank: 0, set: {}, t: 0, saved: 0, skip: 0, started: Date.now() });
 const num = (x, d = 0) => Number.isFinite(+x) ? +x : d, str = (x, n = 200) => typeof x === 'string' ? x.slice(0, n) : '', isD = s => /^\d{4}-\d\d-\d\d$/.test(s), arr = x => Array.isArray(x) ? x : [];
 /* Z cizího souboru se přebírají jen známá pole. */
 function clean(o) {
@@ -780,6 +816,7 @@ function clean(o) {
   r.mistakes = arr(o.mistakes).slice(0, 200).map(m => ({ id: /^m\.[\w.-]{1,70}$/.test(m?.id) ? m.id : 'm.' + uid(), w: num(m?.w), bad: str(m?.bad, 300), good: str(m?.good, 300) })).filter(m => m.bad && m.good);
   for (const k in o.log || {}) if (isD(k)) r.log[k] = 1;
   for (const k in o.nine || {}) if (isD(k)) r.nine[k] = num(o.nine[k]);
+  BADGES.forEach(b => { const t = num(o.badges?.[b[0]]); if (t > 0) r.badges[b[0]] = t; }); r.rank = Math.min(RANKS.length - 1, Math.max(0, Math.floor(num(o.rank))));
   r.reports = arr(o.reports).filter(k => SRC[k]); r.bugs = arr(o.bugs).slice(0, 60).map(b => ({ id: str(b?.id, 40), note: str(b?.note, 400) })).filter(b => ITEMS[b.id]);
   r.files = arr(o.files).slice(-12).map(f => ({ n: str(f?.n, 120), t: num(f?.t) })).filter(f => f.n);
   if (o.test && typeof o.test === 'object') { r.test = { t: num(o.test.t), a: {} }; TEST.forEach(q => { if (o.test.a?.[q.id] != null) r.test.a[q.id] = o.test.a[q.id] ? 1 : 0; }); }
@@ -804,6 +841,7 @@ function merge(r, b) { /* b = načtený soubor; nic hotového se neztratí */
   b.mistakes.forEach(m => r.mistakes.some(x => x.id === m.id) || r.mistakes.push(m)); b.bugs.forEach(m => r.bugs.some(x => x.id === m.id && x.note === m.note) || r.bugs.push(m));
   Object.assign(r.log, b.log); r.nine = { ...b.nine, ...r.nine }; r.reports = [...new Set([...r.reports, ...b.reports])];
   for (const k in b.run) if (!r.days[k] && (!r.run[k] || b.run[k].i > r.run[k].i)) r.run[k] = b.run[k];
+  for (const k in b.badges) r.badges[k] = Math.min(r.badges[k] || Infinity, b.badges[k]); r.rank = Math.max(r.rank, b.rank);
   r.started = Math.min(r.started, b.started); return r;
 }
 const touch = () => { S.log[today()] = 1; };
@@ -924,7 +962,7 @@ function renderItem(it, onReady) {
     el.oninput = e => { const x = e.target; x.value = x.value.slice(-1).toUpperCase(); x.classList.remove('wrong'); if (x.value) x.nextElementSibling?.focus(); full(); };
     el.onkeydown = e => { const x = e.target; if (x.tagName !== 'INPUT') return; if (e.key === 'Backspace' && !x.value) { const p = x.previousElementSibling; if (p?.tagName === 'INPUT') { p.value = ''; p.focus(); e.preventDefault(); full(); } } if (e.key === 'ArrowRight') x.nextElementSibling?.focus(); if (e.key === 'ArrowLeft' && x.previousElementSibling?.tagName === 'INPUT') x.previousElementSibling.focus(); };
     $('[data-hint]', el).onclick = () => { const x = I.find(x => x.value !== x.dataset.c); if (x) { x.value = x.dataset.c; x.classList.remove('wrong'); hint = true; full(); } };
-    check = () => { const bad = I.filter(x => x.value !== x.dataset.c); if (bad.length) { bad.forEach(x => x.classList.add('wrong')); return { again: `Letters to fix: ${bad.length}.` }; } I.forEach(x => x.disabled = true); return { ok: true, right: '', soft: `Hidden word: ${C.hidden}.${hint ? ' You used hints, and that is fine.' : ''}` }; };
+    check = () => { const bad = I.filter(x => x.value !== x.dataset.c); if (bad.length) { bad.forEach(x => x.classList.add('wrong')); return { again: `Letters to fix: ${bad.length}.` }; } I.forEach(x => x.disabled = true); return { ok: true, pure: !hint, right: '', soft: `Hidden word: ${C.hidden}.${hint ? ' You used hints, and that is fine.' : ''}` }; };
   }
   el.check = () => check(); return el;
 }
@@ -997,10 +1035,10 @@ function runDay(id) {
     const v = Object.keys(run.res).filter(k => k.startsWith(id + '.')).map(k => run.res[k]).filter(x => x != null), c = v.filter(Boolean).length, n = v.length, first = !S.days[id];
     if (first) S.days[id] = { t: Date.now(), c, n };
     const wrong = [...new Set(Object.keys(run.res).filter(k => run.res[k] === 0).map(k => getItem(k)?.tag).filter(Boolean))], nx = nextDay(), last = D.d === 7;
-    delete S.run[id]; touch(); save();
+    delete S.run[id]; touch(); save(); const news = award();
     const big = !D.w ? 'Můžeme začít' : n ? `${c} z ${n}` : 'Text je uložený', T0 = !D.w && S.test ? testSum(S.test) : null;
     view.innerHTML = `<section class="hero small"><div class="in"><div class="tagp"><div class="tagc"><span class="tag">${D.w ? `Den ${D.d} hotový` : 'Začátek hotový'}</span><h1>${big}</h1><p>${!D.w ? 'Tady je výsledek testu. Nikdo ho neznámkuje.' : (S.days[id]?.n && S.days[id].c / S.days[id].n < .6 ? KIND : PRAISE)[hash(id) % (S.days[id]?.n && S.days[id].c / S.days[id].n < .6 ? KIND : PRAISE).length]}</p>${T0 ? `<div class="bars">${Object.entries(T0).map(([k, [a, b]]) => `<div>${k}<span><i style="width:${pct(a, b)}%"></i></span><b>${a}/${b}</b></div>`).join('')}</div>` : ''}${wrong.length ? `<p class="note">V dalších lekcích se ti vrátí: ${wrong.map(esc).join(', ')}.</p>` : ''}</div></div></div></section>
-<section class="sec"><div class="in narrow"><h2>${last ? `${D.w}. týden je celý. Ulož si ho.` : 'Ulož si postup'}</h2><div id="sb"></div>${last ? tidyHTML() : ''}</div></section>
+${newsHTML(news)}<section class="sec"><div class="in narrow"><h2>${last ? `${D.w}. týden je celý. Ulož si ho.` : 'Ulož si postup'}</h2><div id="sb"></div>${last ? tidyHTML() : ''}</div></section>
 <section class="sec" style="padding-top:0"><div class="in narrow"><h2>Odpovědi a vysvětlení</h2><p>Projdi si správné odpovědi ke všem úlohám z dnešní lekce. Najdeš je kdykoliv i v záložce Opakování.</p><p><a class="btn alt" href="#o-${id}">Projít odpovědi</a></p></div></section>
 <section class="sec band"><div class="in narrow">${nx ? `<h2>Co bude dál</h2><p>${nx.w ? `${nx.w}. týden, den ${nx.d}: ` : ''}${esc(nx.cz)}. ${nx.w && doneToday() >= LIMIT ? 'Otevře se zítra. Pět lekcí za den je nejvíc.</p>' : `${doneToday() ? 'Nejlepší je dát si ji zítra a pracovat každý den.' : 'Můžeš začít hned. Nejlepší je pracovat každý den.'}${nx.w && !TEACHER && doneToday() ? ` Když něco doháníš, můžeš dnes udělat ještě ${plural(LIMIT - doneToday(), 'lekci', 'lekce', 'lekcí')}.` : ''}</p><p><a class="btn${doneToday() ? ' alt' : ''}" href="#d-${nx.id}">Pokračovat hned</a></p>`}` : '<h2>Zkušební týdny jsou hotové</h2><p>Další se připravují.</p>'}</div></section>
 ${D.deep ? `<section class="sec"><div class="in narrow">${deepHTML(D.deep)}</div></section>` : ''}${D.more.length ? `<section class="sec"><div class="in narrow"><h2>Chceš víc?</h2><ul class="list">${D.more.map(k => srcHTML(k)).join('')}</ul></div></section>` : ''}`;
@@ -1018,7 +1056,7 @@ function question(st, it, s, onRes, next, review) {
   function doCheck() {
     if (state) { ck.disabled = true; return next(); }
     const r = el.check(); if (r.again) { $('#fb').innerHTML = `<div class="fb n"><p>${esc(r.again)}</p></div>`; return; }
-    state = 1; grade(it.id, r.ok, review || s.review, s.free); onRes(r.ok); const h = hash(it.id);
+    state = 1; grade(it.id, r.ok, review || s.review, s.free); onRes(r.ok); if (r.pure) cheer('krizovka'); const h = hash(it.id);
     $('#fb').innerHTML = `<div class="fb ${r.ok ? 'y' : 'n'}"><p><b>${r.ok ? '✓ ' + GOOD[h % 5] : '✕ ' + BAD[h % 3]}</b></p>${r.soft ? `<p>${esc(r.soft)}</p>` : ''}${!r.ok && r.right ? `<p>Correct: <b>${esc(r.right)}</b></p>` : ''}${whyHTML(it)}</div>`;
     ck.textContent = 'Continue'; ck.disabled = false; ck.hidden = false; ck.focus({ preventScroll: true }); ck.scrollIntoView({ block: 'nearest' }); save();
   }
@@ -1052,7 +1090,7 @@ function nineGame(st, n, next, daily) {
     const end = done.length === 3;
     box.innerHTML = `${how('nine')}<p>Nine words, three groups of three. Find three words that belong together. <span class="note" lang="cs">Devět slov, tři skupiny po třech. Klepni na tři, která k sobě patří.</span></p>${done.map(g => `<div class="ng g${g}"><b>${esc(P[g][0])}</b>${P[g].slice(1).map(esc).join(', ')}</div>`).join('')}<div class="nine">${bag.filter(w => !done.includes(of[w])).map(w => `<button type="button" class="${sel.includes(w) ? 'on' : ''}" aria-pressed="${sel.includes(w)}" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div><p aria-live="polite" class="nm">${end ? (err ? `Solved with ${err} wrong ${err === 1 ? 'try' : 'tries'}.` : 'Perfect. No mistakes!') : esc(msg)}</p><div class="acts">${end ? (next ? fill('go', 'Continue') : '') : fill('ck9', 'Check') + fill('mix9', 'Mix', 'alt')}</div>`;
     $$('.nine button', box).forEach(b => b.onclick = () => { const w = b.dataset.w; sel = sel.includes(w) ? sel.filter(x => x !== w) : sel.length < 3 ? [...sel, w] : sel; msg = ''; draw(); });
-    if ($('#ck9')) { $('#ck9').disabled = sel.length !== 3; $('#ck9').onclick = () => { const g = sel.map(w => of[w]); if (g.every(x => x === g[0])) { done.push(g[0]); msg = done.length === 2 ? 'Yes! Three words left. What connects them?' : 'Yes!'; if (done.length === 3) { if (daily) S.nine[today()] ??= err; touch(); save(); } } else { err++; msg = new Set(g).size === 2 ? 'So close. Two of them belong together.' : 'Not this group. Try again.'; } sel = []; draw(); }; $('#mix9').onclick = () => { bag = shuf(bag, 'm' + Date.now()); draw(); }; }
+    if ($('#ck9')) { $('#ck9').disabled = sel.length !== 3; $('#ck9').onclick = () => { const g = sel.map(w => of[w]); if (g.every(x => x === g[0])) { done.push(g[0]); msg = done.length === 2 ? 'Yes! Three words left. What connects them?' : 'Yes!'; if (done.length === 3) { if (daily) S.nine[today()] ??= err; touch(); save(); if (daily) cheer(); } } else { err++; msg = new Set(g).size === 2 ? 'So close. Two of them belong together.' : 'Not this group. Try again.'; } sel = []; draw(); }; $('#mix9').onclick = () => { bag = shuf(bag, 'm' + Date.now()); draw(); }; }
     if ($('#go') && next) $('#go').onclick = next;
   }; draw();
 }
@@ -1089,7 +1127,7 @@ function rewriteStep(st, n, next) {
 function practise(title, items, back, review) {
   if (!items.length) return; let i = 0, c = 0; const home = () => location.hash === '#' + back ? route() : location.hash = back;
   const go = () => {
-    hush(); if (i >= items.length) { view.innerHTML = `<section class="sec"><div class="in narrow"><h1>${c} z ${items.length}</h1><p>${review ? 'Co ti nešlo, vrátí se zítra. Zbytek se připomene později.' : 'Chyby se zařadí do opakování.'}</p>${fill('bk', 'Hotovo')}</div></section>`; $('#bk').onclick = home; return; }
+    hush(); if (i >= items.length) { view.innerHTML = `<section class="sec"><div class="in narrow"><h1>${c} z ${items.length}</h1><p>${review ? 'Co ti nešlo, vrátí se zítra. Zbytek se připomene později.' : 'Chyby se zařadí do opakování.'}</p>${fill('bk', 'Hotovo')}</div></section>`; $('#bk').onclick = home; cheer(); return; }
     view.innerHTML = `<div class="in narrow"><div class="lhead"><button type="button" class="link" id="bk">← ${esc(title)}</button><span class="note">${i + 1} / ${items.length}</span></div><div class="bar"><i style="width:${100 * i / items.length}%"></i></div><div id="st" lang="en"></div></div>`; $('#bk').onclick = home; scrollTo(0, 0);
     question($('#st'), items[i], { free: 1 }, ok => { if (ok) c++; }, () => { i++; go(); }, review);
   }; go();
@@ -1162,7 +1200,7 @@ const V = {
     setTimeout(() => $('#n9') && ($('#n9').onclick = () => location.hash = 'devet'));
     return `<section class="hero"><div class="in heroin"><div class="tagp"><div class="tagc">${WELCOME}${!D ? '<div class="today"><h2>Zkušební týdny máš hotové</h2><p>Další týdny se připravují. Zatím můžeš cokoliv zopakovat.</p><a class="btn" href="#soubory">Uložit soubor</a></div>' : !D.w ? `${START}<a class="btn" href="#d-${D.id}">${go ? 'Pokračovat' : 'Začít'}</a>` : `<div class="today"><span class="tag">${D.w}. týden, den ${D.d}: ${esc(D.cz)}</span><h2 lang="en">${esc(D.title)}</h2>${doneToday() >= LIMIT ? '<p><b>Pro dnešek máš hotovo.</b> Tahle lekce se otevře zítra.</p>' : `<ul class="mini">${D.plan.map(p => `<li>${esc(p)}</li>`).join('')}</ul><a class="btn" href="#d-${D.id}">${go ? 'Pokračovat' : 'Začít dnešní úkol'}</a>`}</div>`}</div></div><div class="price" aria-hidden="true">9,-<small>minut angličtiny denně</small></div></div></section>
 <section class="sec"><div class="in">${store ? '' : '<div class="warn"><p><b>Tento prohlížeč postup neukládá.</b> Než stránku zavřeš, ulož si soubor v záložce Soubory.</p></div>'}${S.t ? '' : '<div class="warn"><p><b>Nevidíš svoje hotové úlohy?</b> Načti je ze zálohy, než začneš. Vyber svůj nejnovější soubor Devítky.</p><p><a href="#soubory">Načíst ze zálohy</a></p></div>'}<h2>${w}. týden: ${esc(WEEKS[w - 1].cz)}</h2>${strip(w)}</div></section>
-<section class="sec band"><div class="in three"><div><h3>${n ? `K opakování: ${n > 9 ? '9' : n}` : 'Opakování'}</h3><p>${n ? 'Dřívější chyby a slovíčka, na která přišel čas.' : 'Dnes nic nečeká.'}</p>${n ? '<a href="#opakovani">Zopakovat</a>' : ''}</div><div><h3>Hádanka Devět</h3><p>${S.nine[today()] == null ? 'Dnes ji mají všichni stejnou. Kdo ji dá bez chyby?' : S.nine[today()] ? `Dnes vyřešeno, chybné pokusy: ${S.nine[today()]}.` : 'Dnes vyřešeno bez chyby!'}</p><a href="#devet">${S.nine[today()] == null ? 'Hrát' : 'Podívat se'}</a></div><div><h3>${s ? `Série: ${plural(s, 'den', 'dny', 'dnů')}` : 'Série dnů'}</h3><p>Čtyři volné dny v měsíci ji nepřeruší. Odpočívat se smí.</p></div></div></section>`;
+<section class="sec band"><div class="in three"><div><h3>${n ? `K opakování: ${n > 9 ? '9' : n}` : 'Opakování'}</h3><p>${n ? 'Dřívější chyby a slovíčka, na která přišel čas.' : 'Dnes nic nečeká.'}</p>${n ? '<a href="#opakovani">Zopakovat</a>' : ''}</div><div><h3>Hádanka Devět</h3><p>${S.nine[today()] == null ? 'Dnes ji mají všichni stejnou. Kdo ji dá bez chyby?' : S.nine[today()] ? `Dnes vyřešeno, chybné pokusy: ${S.nine[today()]}.` : 'Dnes vyřešeno bez chyby!'}</p><a href="#devet">${S.nine[today()] == null ? 'Hrát' : 'Podívat se'}</a></div><div><h3><span lang="en">${esc(RANKS[rankOf(S)][1])}</span> ve Studiu Komín</h3><p>Odznaky: ${badgeCount(S)} z 9. Série: ${plural(s, 'den', 'dny', 'dnů')}.</p><a href="#pokrok">Podívat se</a></div></div></section>`;
   },
   devet() { setTimeout(() => { nineGame($('#n'), nineDay(), null, true); }); return `<section class="sec"><div class="in narrow"><h1>Devět</h1><p>Hádanka na ${czDate(today())}. Zítra bude jiná.</p><div id="n" lang="en"></div></div></section>`; },
   cesta() {
@@ -1206,7 +1244,7 @@ ${S.files.length ? `<h2>Moje poslední soubory</h2><ul class="list">${[...S.file
   },
   pokrok() {
     const ids = Object.keys(S.items).filter(k => ITEMS[k] && S.items[k].f != null), by = {}; ids.forEach(k => { const t = ITEMS[k].tag; (by[t] ||= [0, 0])[1]++; by[t][0] += S.items[k].f; }); const done = COURSE.filter(D => S.days[D.id]).length, c = ids.filter(k => S.items[k].f).length, tx = WKS.filter(n => S.texts[n]?.t1);
-    return `<section class="sec"><div class="in narrow"><h1>Pokrok</h1><div class="stat"><div><b>${done} / ${COURSE.length}</b>hotové dny</div><div><b>${ids.length ? pct(c, ids.length) + ' %' : '–'}</b>napoprvé správně</div><div><b>${streak()}</b>série dnů</div></div><p>Týden je splněný, když máš všech sedm dní a druhou verzi textu. Zatím: <b>${weeksDone(S)}</b>.</p>
+    return `<section class="sec"><div class="in narrow"><h1>Pokrok</h1><div class="stat"><div><b>${done} / ${COURSE.length}</b>hotové dny</div><div><b>${ids.length ? pct(c, ids.length) + ' %' : '–'}</b>napoprvé správně</div><div><b>${streak()}</b>série dnů</div></div><p>Týden je splněný, když máš všech sedm dní a druhou verzi textu. Zatím: <b>${weeksDone(S)}</b>. Sérii dnů čtyři volné dny v měsíci nepřeruší, odpočívat se smí.</p>${careerHTML()}
 ${ids.length ? `<h2 style="margin-top:30px">Jak ti jdou jednotlivé oblasti</h2><div class="bars">${Object.entries(by).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]).map(([t, [a, b]]) => `<div>${esc(t)}<span><i style="width:${pct(a, b)}%"></i></span><b>${pct(a, b)} %</b></div>`).join('')}</div>` : ''}
 <h2 style="margin-top:38px">Moje texty</h2>${tx.map(n => { const t = S.texts[n]; return `<details><summary lang="en">${esc(WRITE[n].title)}</summary><div class="vers"><div><b>Verze 1</b>\n${esc(t.v1)}</div><div><b>Verze 2</b>\n${t.t2 ? esc(t.v2) : 'Zatím chybí.'}</div></div>${t.fb ? `<details><summary>Zpětná vazba od AI</summary><div class="ask">${esc(t.fb)}</div></details>` : ''}</details>`; }).join('') || '<p>Tady se uloží texty, které napíšeš v pátých dnech.</p>'}</div></section>`;
   },
@@ -1230,6 +1268,37 @@ function diff(a, b) { /* slovní rozdíl dvou verzí */
   let i = 0, j = 0, x = '', y = ''; const w = (t, s) => /^\s*$/.test(s) ? esc(s) : `<${t}>${esc(s)}</${t}>`;
   while (i < A.length || j < B.length) if (i < A.length && j < B.length && A[i] === B[j]) { x += esc(A[i++]); y += esc(B[j++]); } else if (j >= B.length || (i < A.length && m[i + 1][j] >= m[i][j + 1])) x += w('del', A[i++]); else y += w('ins', B[j++]);
   return [x, y];
+}
+/* ===== KARIÉRA A ODZNAKY ===== */
+const dayGap = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+/* Kolik má student k jednotlivým odznakům. Počítá se ze stejných dat jako postup, takže platí i zpětně. */
+function tally(s) {
+  const L = Object.keys(s.log).sort(); let run = L.length ? 1 : 0, best = run, back = 0;
+  for (let i = 1; i < L.length; i++) { const g = dayGap(L[i - 1], L[i]); run = g === 1 ? run + 1 : 1; best = Math.max(best, run); if (g > 3) back = 1; }
+  const I = Object.values(s.items), done = COURSE.filter(D => s.days[D.id]);
+  return { prvni: done.length, tyden: best, drtic: I.filter(i => i.f === 0 && i.c > 0).length, verze: Object.values(s.texts).filter(t => t.t2).length, devet: Object.values(s.nine).filter(e => e === 0).length, krizovka: s.badges.krizovka ? 1 : 0, sto: I.reduce((a, i) => a + i.c, 0), navrat: back, rano: done.filter(D => { const h = new Date(s.days[D.id].t).getHours(); return h >= 4 && h < 8; }).length };
+}
+const rankOf = s => RANKS.reduce((a, r, i) => weeksDone(s) >= r[0] ? i : a, 0), badgeCount = s => BADGES.filter(b => s.badges[b[0]]).length;
+/* Přidá nově získané odznaky a vrátí, co přibylo. Jednou získaný odznak už zůstane. */
+function award(extra) {
+  const T = tally(S), had = badgeCount(S), won = BADGES.filter(b => !S.badges[b[0]] && (b[0] === extra || T[b[0]] >= b[4])); won.forEach(b => S.badges[b[0]] = Date.now());
+  const r = rankOf(S), up = r > S.rank; if (up) S.rank = r;
+  if (won.length || up) save(true);
+  return { won, up: up ? RANKS[r] : null, scene: SCENES.filter(x => had < x[0] && badgeCount(S) >= x[0]) };
+}
+/* Odznak získaný mimo konec lekce */
+function cheer(extra) { const { won } = award(extra); if (won.length) toast(won.length === 1 ? `Nový odznak: ${won[0][2]}` : `Nové odznaky: ${won.map(b => b[2]).join(', ')}`); }
+const badgeHTML = (b, s, T) => { const on = s.badges[b[0]], n = Math.min(T[b[0]], b[4]); return `<li class="${on ? 'on' : ''}"><span class="bt" aria-hidden="true">${esc(b[1])}</span><b>${esc(b[2])}</b><small>${esc(b[3])}</small><small class="st2">${on ? `✓ ${new Date(on).toLocaleDateString('cs-CZ')}` : b[4] > 1 ? `${n} z ${b[4]}` : 'zatím ne'}</small></li>`; };
+const markHTML = r => `<div class="mark"><p><b>${esc(r[1])}</b></p><p lang="en">“${esc(r[2])}” <span class="note">Mark</span></p></div>`;
+function newsHTML(a) {
+  if (!a.won.length && !a.up) return ''; const T = tally(S);
+  return `<section class="sec news"><div class="in narrow">${a.up ? `<h2>Povýšení!</h2>${markHTML(a.up)}` : ''}${a.won.length ? `<h2>${a.won.length === 1 ? 'Máš nový odznak' : 'Máš nové odznaky'}</h2><ul class="badges">${a.won.map(b => badgeHTML(b, S, T)).join('')}</ul>` : ''}${a.scene.length ? `<p><b>Odemkla se tajná scéna:</b> <span lang="en">${a.scene.map(x => esc(x[1])).join(', ')}</span>.</p>` : ''}<p><a href="#pokrok">Všechny odznaky a scény</a></p></div></section>`;
+}
+function careerHTML() {
+  const T = tally(S), r = rankOf(S), nx = RANKS[r + 1], w = weeksDone(S), n = badgeCount(S);
+  return `<h2 style="margin-top:38px">Kariéra ve Studiu Komín</h2>${markHTML(RANKS[r])}<ol class="ladder">${RANKS.map((x, i) => `<li class="${i === r ? 'now' : i < r ? 'd' : ''}" ${i === r ? 'aria-current="step"' : ''}>${esc(x[1])}</li>`).join('')}</ol>${nx ? `<p>Další pozice: <b>${esc(nx[1])}</b>, až splníš ${plural(nx[0], 'týden', 'týdny', 'týdnů')}. Zatím máš ${w}.${nx[0] > WKS.length ? ' Další týdny se připravují.' : ''}</p>` : '<p>Výš už to nejde. Gratulace!</p>'}
+<h2 style="margin-top:38px">Odznaky: ${n} z 9</h2><ul class="badges">${BADGES.map(b => badgeHTML(b, S, T)).join('')}</ul>
+<h2 style="margin-top:38px">Tajné scény</h2><p class="note">V lekcích je nenajdeš. Odemykají se za odznaky.</p>${SCENES.map(x => n >= x[0] ? `<details><summary lang="en">${esc(x[1])}</summary><div class="story" lang="en">${x[2]}</div></details>` : `<p class="lock">Scéna za ${x[0]} ${x[0] < 5 ? 'odznaky' : 'odznaků'}. ${x[0] - n === 1 ? 'Chybí ti jeden.' : `Chybí ti ${x[0] - n}.`}</p>`).join('')}<p class="note" style="margin-top:20px">Kariéra a odznaky jsou pro radost. Na zápočet nemají vliv.</p>`;
 }
 /* ===== ODPOVĚDI K HOTOVÝM LEKCÍM ===== */
 const ask = i => i.t === 'mat' ? i.p.map(p => p[0]).join(', ') : i.t === 'cross' ? 'Křížovka' : i.t === 'ord' ? i.a : i.q.replace(/[{}]/g, '');
@@ -1268,7 +1337,7 @@ document.addEventListener('click', e => {
   const z = e.target.closest('[data-cz]'); if (z) { const x = z.nextElementSibling; x.hidden = !x.hidden; z.setAttribute('aria-expanded', !x.hidden); return; }
   const c = e.target.closest('[data-cite]'); if (c) copy(DEEP[c.dataset.cite].cite);
 });
-looks(); route();
+looks(); if (Object.keys(S.log).length) award(); route();
 }
 </script>
 </body>
