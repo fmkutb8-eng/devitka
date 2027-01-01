@@ -175,6 +175,7 @@ ins{background:var(--inv);color:var(--invt);text-decoration:none;font-weight:600
 .clues{padding:0;margin:0 0 20px;list-style:none;counter-reset:c}.clues li{counter-increment:c;padding:14px 0 14px 40px;position:relative;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-top:1px solid var(--line);font-size:18px;line-height:1.45}.clues li::before{content:counter(c);position:absolute;left:0;top:10px;font:800 30px/1.1 Archivo,sans-serif}.clues .new{font-weight:600}
 .pr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pr span{background:var(--red);color:#fff;font:800 24px/1 Archivo,sans-serif;padding:9px 14px;border-radius:6px}.opts.two2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:460px){.opts.two2{grid-template-columns:1fr}}.bio ul{padding-left:1.2em}.bio li{padding:4px 0}
 .play{padding-top:14px}.play .spk{flex:none;display:inline-grid;vertical-align:middle;width:44px;height:44px}.play .idi .spk{margin-left:8px}.play .bio .spk{margin:0 0 0 6px}.play #pf .btn{margin-top:16px}@media(min-width:1000px){.ppl{grid-template-columns:repeat(6,minmax(0,1fr))}.ppl b{font-size:16px}}
+.def{font-size:clamp(22px,4.6vw,32px);line-height:1.25;font-stretch:100%}.timer{display:flex;gap:20px;align-items:center;background:var(--soft);border-radius:10px;padding:18px 20px;margin:24px 0 10px}.timer p{margin:0 0 10px}.timer>p{margin:0}#sec{font:800 58px/1 Archivo,sans-serif;min-width:78px;text-align:center;font-variant-numeric:tabular-nums}#sec.on{color:var(--link)}#tmx{margin:0;min-height:1.5em}.tip ol{margin:0 0 12px;padding-left:1.3em}
 </style>
 <!-- Písma Archivo a Figtree, SIL Open Font License 1.1 -->
 <style>
@@ -2185,6 +2186,35 @@ const WHO = [
   ]
  ]
 ];
+/* ===== ÚKOL PRO VÁS: 30 sekund mluvení na konci každé lekce =====
+   den: [úkol anglicky, česky, začátky vět] */
+const SPEAK = {
+  w1d1: ['Introduce yourself to Mark. Say who you are, what you study and what you would like to do at the agency.', 'Představ se Markovi. Řekni, kdo jsi, co studuješ a co bys v agentuře rád nebo ráda dělal(a).', ["Hi, I'm … and I study …", "I'm interested in …", "I'd like to be responsible for …"]],
+  w1d2: ["What do you usually do during the week? And what are you doing differently this week?", 'Co během týdne obvykle děláš? A co děláš tento týden jinak?', ['I usually …', "This week I'm …-ing", "At the moment I'm working on …"]],
+  w1d3: ["Tell a friend about Ella's first week. What is she working on and why is she nervous?", 'Řekni kamarádce nebo kamarádovi, jak se má Ella první týden. Na čem pracuje a proč je nervózní?', ["She's working on …", 'The deadline is …', "She's nervous because …"]],
+  w1d4: ["Choose one event from today's article and invite a friend to it.", 'Vyber si jednu akci z dnešního článku a pozvi na ni kamarádku nebo kamaráda.', ["There's an event called …", "It's about …", 'You should come because …']],
+  w1d5: ['Say your LinkedIn profile aloud. Try not to read it.', 'Řekni svůj profil na LinkedIn nahlas. Zkus ho nečíst.', ["I'm a student of …", "I'm good at …", "I'm looking for …"]],
+  w1d6: ['What did you change in your text, and why is it better now?', 'Co jsi ve svém textu změnil(a) a proč je teď lepší?', ['In the first version I wrote …', 'Now I say …', "It's better because …"]],
+  w1d7: ['Look back at your first week. What was useful and what was difficult?', 'Ohlédni se za prvním týdnem. Co se ti hodilo a co bylo těžké?', ['This week I learned …', 'The most difficult thing was …', 'Next week I want to …']],
+  w2d1: ['Describe a brand that you like, but do not say its name. Could Mark guess it?', 'Popiš značku, kterou máš rád(a), ale neříkej její jméno. Uhodl by ji Mark?', ['This brand makes …', 'People know it for …', 'When I see it, I think of …']],
+  w2d2: ['Talk about something that you bought and still have. When did you buy it, and how long have you had it?', 'Mluv o věci, kterou sis koupil(a) a pořád ji máš. Kdy sis ji koupil(a) a jak dlouho ji máš?', ['I bought it in …', "I've had it for …", "Since then I've …"]],
+  w2d3: ['You are Nina. Tell the story of your tea brand, Rainy Tuesday.', 'Jsi Nina. Vyprávěj příběh svojí čajové značky Rainy Tuesday.', ['I launched it in …', 'At first we only had …', 'Since then we have …']],
+  w2d4: ["Which brand in today's article has the best story? Persuade your boss.", 'Která značka z dnešního článku má nejlepší příběh? Přesvědč svého šéfa nebo šéfovou.', ['I think the best story is …', 'People remember it because …', 'We can learn that …']],
+  w2d5: ['Tell your brand story as if you were talking to a friend in a café. Do not read it.', 'Vyprávěj příběh své značky, jako bys mluvil(a) s někým v kavárně. Nečti ho.', ['It all started when …', 'The problem was that …', 'Today the brand …']],
+  w2d6: ['You have 30 seconds. Sell an ordinary pencil to a client.', 'Máš 30 sekund. Prodej klientovi obyčejnou tužku.', ['Do you know the feeling when …?', 'With this pencil, you can …', 'Imagine …']],
+  w2d7: ['Which brand from this week will you remember, and why?', 'Kterou značku z tohoto týdne si budeš pamatovat a proč?', ["I'll remember …", 'What surprised me was …', 'I used to think that …']]
+};
+const SPEAK_AI = (q, n) => `I am a student of marketing communications from the Czech Republic. My English is between B1 and B2. I want to practise speaking.
+
+My task: “${q}”
+
+I will speak for about 30 seconds. Please wait for me, and then give me feedback:
+1. Tell me one thing that I did well.
+2. Correct my three most important mistakes and explain them in simple English.
+3. Give me two better phrases that I can use next time.
+4. Ask me one question about my topic, so that we can continue.
+
+Use British English and keep it short.`;
 /* ===== DEVÍTKA: APPKA ===== */
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -2197,6 +2227,8 @@ const words = s => (s.trim().match(/\S+/g) || []).length;
 const plural = (n, a, b, c) => `${n} ${n === 1 ? a : n > 1 && n < 5 ? b : c}`;
 
 /* --- rejstřík úloh --- */
+/* Idiom, který se nepovedl, se vrací v opakování jako běžná úloha. */
+const IBY = Object.fromEntries(IDI.flatMap(r => r[2]).map(x => ['i.' + x[0], { id: 'i.' + x[0], t: 'mc', q: `${x[5]} What does “${x[0]}” mean?`, o: [x[1], x[2], x[3]], why: `${x[0]} = ${x[4]}`, tag: 'Idiomy' }]));
 const ITEMS = {}, DAY = {};
 DAYS.forEach(D => { D.id = `w${D.w}d${D.d}`; DAY[D.id] = D; D.steps.forEach(s => {
   const reg = (list, sfx) => (list || []).forEach((it, i) => { it.id = `${D.id}.${s.id}${sfx}${i + 1}`; it.day = D.id; ITEMS[it.id] = it; });
@@ -2206,18 +2238,18 @@ const ALLW = []; for (const w in WORDS) for (const d in WORDS[w]) WORDS[w][d].fo
 const WBY = Object.fromEntries(ALLW.map(x => [x.id, x]));
 const wordItem = x => { const a = x.ex.match(/\[(.+?)\]/)[1]; return { id: x.id, t: 'gap', sp: 1, q: x.ex.replace(/\[.+?\]/, '___'), a: [a], why: `${x.w} = ${x.cz}`, tag: T.v, hint: 'česky: ' + x.cz }; };
 const mistakeItem = m => ({ id: m.id, t: 'gap', sp: 1, q: 'Correct your own sentence: ' + m.bad, a: [m.good], why: 'Your correction: ' + m.good, tag: 'Vlastní chyby' });
-const getItem = id => ITEMS[id] || (WBY[id] && wordItem(WBY[id])) || (m => m && mistakeItem(m))(S.mistakes.find(m => m.id === id));
+const getItem = id => ITEMS[id] || IBY[id] || (WBY[id] && wordItem(WBY[id])) || (m => m && mistakeItem(m))(S.mistakes.find(m => m.id === id));
 
 /* --- stav a ukládání --- */
 const KEY = 'devitka.v1', TKEY = 'devitka.ucitel.v1', GAPS = [1, 4, 14, 35], LIMIT = TEACHER ? 99 : 5;
 const uid = () => (self.crypto?.randomUUID?.() || Math.random().toString(36).slice(2) + Date.now().toString(36));
-const fresh = () => ({ v: 1, id: uid(), name: '', guest: false, group: '', items: {}, days: {}, texts: {}, mistakes: [], log: {}, run: {}, reports: [], bugs: [], files: [], test: null, nine: {}, badges: {}, rank: 0, play: { i: {}, w: {} }, set: {}, t: 0, saved: 0, skip: 0, started: Date.now() });
+const fresh = () => ({ v: 1, id: uid(), name: '', guest: false, group: '', items: {}, days: {}, texts: {}, mistakes: [], log: {}, run: {}, reports: [], bugs: [], files: [], test: null, nine: {}, badges: {}, rank: 0, play: { i: {}, w: {}, g: {} }, set: {}, t: 0, saved: 0, skip: 0, started: Date.now() });
 const num = (x, d = 0) => Number.isFinite(+x) ? +x : d, str = (x, n = 200) => typeof x === 'string' ? x.slice(0, n) : '', isD = s => /^\d{4}-\d\d-\d\d$/.test(s), arr = x => Array.isArray(x) ? x : [];
 /* Z cizího souboru se přebírají jen známá pole. */
 function clean(o) {
   if (!o || typeof o !== 'object' || o.v !== 1) return null;
   const r = fresh(); r.id = str(o.id, 60) || r.id; r.name = str(o.name, 80); r.guest = !!o.guest; r.group = str(o.group, 60); for (const k of ['t', 'saved', 'skip', 'at']) r[k] = num(o[k]); r.started = num(o.started, r.started);
-  for (const k in o.items || {}) if (ITEMS[k] || WBY[k] || /^m\.[\w.-]{1,70}$/.test(k)) { const i = o.items[k] || {}; r.items[k] = { f: i.f == null ? null : i.f ? 1 : 0, n: num(i.n), c: num(i.c), b: num(i.b), d: isD(i.d) ? i.d : null, t: num(i.t) }; }
+  for (const k in o.items || {}) if (ITEMS[k] || WBY[k] || IBY[k] || /^m\.[\w.-]{1,70}$/.test(k)) { const i = o.items[k] || {}; r.items[k] = { f: i.f == null ? null : i.f ? 1 : 0, n: num(i.n), c: num(i.c), b: num(i.b), d: isD(i.d) ? i.d : null, t: num(i.t) }; }
   for (const k in o.days || {}) if (DAY[k]) { const d = o.days[k] || {}; r.days[k] = { t: num(d.t), c: num(d.c), n: num(d.n) }; }
   for (const k in o.texts || {}) if (WRITE[k]) { const t = o.texts[k] || {}; r.texts[k] = { short: !!t.short, from: t.from === 'word' ? 'word' : 'app', v1: str(t.v1, 8000), fb: str(t.fb, 12000), op: str(t.op, 1000), v2: str(t.v2, 8000), t1: num(t.t1), t2: num(t.t2) }; }
   r.mistakes = arr(o.mistakes).slice(0, 200).map(m => ({ id: /^m\.[\w.-]{1,70}$/.test(m?.id) ? m.id : 'm.' + uid(), w: num(m?.w), bad: str(m?.bad, 300), good: str(m?.good, 300) })).filter(m => m.bad && m.good);
@@ -2225,6 +2257,7 @@ function clean(o) {
   for (const k in o.nine || {}) if (isD(k)) r.nine[k] = num(o.nine[k]);
   BADGES.forEach(b => { const t = num(o.badges?.[b[0]]); if (t > 0) r.badges[b[0]] = t; }); r.rank = Math.min(RANKS.length - 1, Math.max(0, Math.floor(num(o.rank))));
   IDI.forEach(x => x[2].forEach(y => { if (o.play?.i?.[y[0]]) r.play.i[y[0]] = 1; })); WHO.forEach(x => { const p = o.play?.w?.[x[0]]; if (p != null) r.play.w[x[0]] = Math.min(9, Math.max(0, num(p))); });
+  GLOS.forEach(x => x[1].forEach(y => { if (o.play?.g?.[y[0]]) r.play.g[y[0]] = 1; }));
   r.reports = arr(o.reports).filter(k => SRC[k]); r.bugs = arr(o.bugs).slice(0, 60).map(b => ({ id: str(b?.id, 40), note: str(b?.note, 400) })).filter(b => ITEMS[b.id]);
   r.files = arr(o.files).slice(-12).map(f => ({ n: str(f?.n, 120), t: num(f?.t) })).filter(f => f.n);
   if (o.test && typeof o.test === 'object') { r.test = { t: num(o.test.t), a: {} }; TEST.forEach(q => { if (o.test.a?.[q.id] != null) r.test.a[q.id] = o.test.a[q.id] ? 1 : 0; }); }
@@ -2250,7 +2283,7 @@ function merge(r, b) { /* b = načtený soubor; nic hotového se neztratí */
   Object.assign(r.log, b.log); r.nine = { ...b.nine, ...r.nine }; r.reports = [...new Set([...r.reports, ...b.reports])];
   for (const k in b.run) if (!r.days[k] && (!r.run[k] || b.run[k].i > r.run[k].i)) r.run[k] = b.run[k];
   for (const k in b.badges) r.badges[k] = Math.min(r.badges[k] || Infinity, b.badges[k]); r.rank = Math.max(r.rank, b.rank);
-  Object.assign(r.play.i, b.play.i); for (const k in b.play.w) r.play.w[k] = Math.max(r.play.w[k] ?? 0, b.play.w[k]);
+  Object.assign(r.play.i, b.play.i); Object.assign(r.play.g, b.play.g); for (const k in b.play.w) r.play.w[k] = Math.max(r.play.w[k] ?? 0, b.play.w[k]);
   r.started = Math.min(r.started, b.started); return r;
 }
 const touch = () => { S.log[today()] = 1; };
@@ -2437,7 +2470,7 @@ function runDay(id) {
     if (run.i >= L.length) return finish();
     const s = L[run.i], st = shell(L.length); save(true);
     const info = (html, label = 'Continue') => { st.innerHTML = html + `<div class="acts">${fill('go', label)}</div>`; $('#go').onclick = next; };
-    if (s.k === 'howto') { st.lang = 'cs'; info(`<h2>Jak Devítka funguje</h2><ol class="plan"><li><b>Denně asi devět minut.</b> Některé úkoly jsou delší, nejvýš kolem 15 minut. Nejlepší je pracovat každý den. Když něco zameškáš, můžeš dohnat až pět lekcí za den. Jeden den slovíčka, jindy gramatika, poslech, článek, psaní, hra a opakování.</li><li><b>Chyby tu nevadí.</b> Co nevyjde, vrátí se na začátku dalších lekcí. Správné odpovědi i s vysvětlením si po každé lekci můžeš projít.</li><li><b>Zadání jsou anglicky.</b> Vedle každého je tlačítko <i>česky</i>, kdyby něco nebylo jasné.</li><li><b>Bez přihlašování.</b> Postup si ukládáš jako soubor a otevřeš ho i na jiném zařízení. Vyučující ho pošleš podle domluvy.</li></ol><h3>Nejdřív krátký test</h3><p>Má 18 otázek a neznámkuje se. Ukáže, na čem stavět. Když odpověď nevíš, klidně to přiznej.</p>${coarse && !matchMedia('(display-mode:standalone)').matches ? '<div class="tip"><p><b>Ještě než začneš, přidej si Devítku na plochu</b> a otevírej ji odtud. V prohlížeči klepni na sdílení nebo tři tečky a vyber Přidat na plochu. Ikona na ploše může začít prázdná, proto je dobré to udělat hned.</p></div>' : ''}`, 'Začít test'); }
+    if (s.k === 'howto') { st.lang = 'cs'; info(`<h2>Jak Devítka funguje</h2><ol class="plan"><li><b>Denně asi devět minut.</b> Některé úkoly jsou delší, nejvýš kolem 15 minut. Nejlepší je pracovat každý den. Když něco zameškáš, můžeš dohnat až pět lekcí za den. Jeden den slovíčka, jindy gramatika, poslech, článek, psaní, hra a opakování.</li><li><b>Chyby tu nevadí.</b> Co nevyjde, vrátí se na začátku dalších lekcí. Správné odpovědi i s vysvětlením si po každé lekci můžeš projít.</li><li><b>Na konci lekce je úkol pro vás.</b> Třicet sekund mluvíš nahlas. Můžeš to udělat i s AI a nechat si dát zpětnou vazbu.</li><li><b>Zadání jsou anglicky.</b> Vedle každého je tlačítko <i>česky</i>, kdyby něco nebylo jasné.</li><li><b>Bez přihlašování.</b> Postup si ukládáš jako soubor a otevřeš ho i na jiném zařízení. Vyučující ho pošleš podle domluvy.</li></ol><h3>Nejdřív krátký test</h3><p>Má 18 otázek a neznámkuje se. Ukáže, na čem stavět. Když odpověď nevíš, klidně to přiznej.</p>${coarse && !matchMedia('(display-mode:standalone)').matches ? '<div class="tip"><p><b>Ještě než začneš, přidej si Devítku na plochu</b> a otevírej ji odtud. V prohlížeči klepni na sdílení nebo tři tečky a vyber Přidat na plochu. Ikona na ploše může začít prázdná, proto je dobré to udělat hned.</p></div>' : ''}`, 'Začít test'); }
     if (s.k === 'test') testStep(st, next);
     if (s.k === 'story') info(`<h2>${esc(STORY[s.s].title)}</h2><div class="story">${STORY[s.s].html}</div>`);
     if (s.k === 'words') { const w = WORDS[D.w][D.d]; info(`<h2>${w.length} new expressions</h2><p>Listen, read the example and say it aloud.</p>${wordsHTML(w)}`); $('#go').onclick = () => { w.forEach(x => { S.items[x.id] ||= { f: null, n: 0, c: 0, b: 0, d: plus(7), t: Date.now() }; }); touch(); next(); }; }
@@ -2450,6 +2483,7 @@ function runDay(id) {
       info(`<h2>Now a real recording</h2><div class="real"><h3>${esc(R.t)}</h3><p>${esc(R.by)}. Level ${esc(R.lvl)}.</p><p>${esc(s.tip)}</p>${ext(R.u, 'Open the recording', 'btn inv')}</div><p>It opens in a new tab. Come back here for ${qs.items.length} questions.</p>`, 'I have listened');
       const b = document.createElement('button'); b.type = 'button'; b.className = 'link'; b.textContent = 'The link does not work, skip this part'; b.onclick = () => { if (!S.reports.includes(s.src)) S.reports.push(s.src); qs.items.forEach(i => { if (!(i.id in run.res)) run.res[i.id] = null; }); run.i++; save(); toast('Díky, vyučující to uvidí ve tvém souboru.'); step(); }; $('.acts').append(b);
     }
+    if (s.k === 'speak') speakStep(st, id, next);
     if (s.k === 'write') writeStep(st, s.n, next);
     if (s.k === 'rewrite') rewriteStep(st, s.n, next);
     if (s.k === 'q') question(st, s.it, s, ok => { if (!(s.it.id in run.res)) run.res[s.it.id] = ok ? 1 : 0; }, next);
@@ -2751,7 +2785,7 @@ const gsay = s => s.replace(/\s*\(.*?\)/g, '').replace(/,.*$/, '');
 const glosRow = r => `<li>${spk(gsay(r[0]))}<div><b lang="en">${esc(r[0])}</b> <span class="cz">${esc(r[1])}</span><p lang="en">${esc(r[2])}</p>${r[3] ? `<p class="note">Víc: ${[...r[3]].map(k => ext(SRC[GSRC[k]].u, GNAME[k])).join(', ')}</p>` : ''}</div></li>`;
 const gsort = L => [...L].sort((a, b) => a[0].localeCompare(b[0], 'en'));
 function glosHTML() {
-  return `<details class="glos" id="glos"><summary><span class="gt">Velký slovníček pojmů</span><span class="note">${plural(GN, 'pojem', 'pojmy', 'pojmů')} z marketingu, brandingu, reklamy, médií, PR a teorie komunikace</span></summary><p>Tenhle slovníček je navíc. Do lekcí, opakování ani odznaků se nepočítá.</p><input type="search" id="gq" placeholder="Hledat pojem anglicky nebo česky" aria-label="Hledat ve velkém slovníčku"><p class="note" id="gn" aria-live="polite"></p><div id="gr"></div><div id="gc">${GLOS.map((c, i) => `<details data-gc="${i}"><summary>${esc(c[0])} <span class="note">${c[1].length}</span></summary><ul class="words"></ul></details>`).join('')}</div>
+  return `<details class="glos" id="glos"><summary><span class="gt">Velký slovníček pojmů</span><span class="note">${plural(GN, 'pojem', 'pojmy', 'pojmů')} z marketingu, brandingu, reklamy, médií, PR a teorie komunikace</span></summary><p><a class="btn alt" href="#pojmy">Zahrát si Uhodni pojem</a></p><p>Tenhle slovníček je navíc. Do lekcí, opakování ani odznaků se nepočítá.</p><input type="search" id="gq" placeholder="Hledat pojem anglicky nebo česky" aria-label="Hledat ve velkém slovníčku"><p class="note" id="gn" aria-live="polite"></p><div id="gr"></div><div id="gc">${GLOS.map((c, i) => `<details data-gc="${i}"><summary>${esc(c[0])} <span class="note">${c[1].length}</span></summary><ul class="words"></ul></details>`).join('')}</div>
 <h3 style="margin-top:30px">Zdroje slovníčku</h3><p class="note">Definice jsou napsané pro Devítku vlastními slovy a zjednodušeně. Odkaz „Víc“ vede na zdroj, ve kterém pojem také najdeš. Do seminární práce cituj vždycky původní zdroj.</p><ul class="list">${['glUMD', ...Object.values(GSRC)].map(k => srcHTML(k)).join('')}</ul></details>`;
 }
 function bindGlos() {
@@ -2762,9 +2796,10 @@ function bindGlos() {
 
 /* ===== HRY: IDIOMY A KDO TO JE? ===== */
 const idiDone = r => r[2].filter(x => S.play.i[x[0]]).length, whoSum = () => Object.values(S.play.w).reduce((a, b) => a + b, 0), whoN = () => WHO.filter(w => S.play.w[w[0]] != null).length;
+const pts9 = n => plural(n, 'bod', 'body', 'bodů');
 const played = () => { touch(); save(); };
-const playHTML = () => `<div class="wk"><div class="three two"><div><h2>Idiomy z agentury</h2><p>Co znamená, když je v místnosti slon? Šest kol po devíti frázích z byznysu a marketingu.</p><p class="note">Umíš ${IDI.reduce((a, r) => a + idiDone(r), 0)} z ${IDI.length * 9}.</p><a class="btn" href="#idiomy">Vybrat kolo</a></div><div><h2>Kdo to je?</h2><p>Tři nápovědy a čtyři jména. Poznáš lidi, kteří udělali reklamu, značky a PR?</p><p class="note">${whoN() ? `Odhaleno ${whoN()} z ${WHO.length}, utrženo ${whoSum()},-` : `${WHO.length} osobností, slavných i skoro neznámých.`}</p><a class="btn" href="#kdo">Hádat</a></div></div></div>`;
-const playHead = (back, mid) => `<div class="lhead"><a class="link" href="#${back}" id="pb">← ${back === 'hry' ? 'Hry' : back === 'kdo' ? 'Všechny osobnosti' : 'Všechna kola'}</a><span class="note">${mid || ''}</span></div>`;
+const playHTML = () => `<div class="wk"><div class="three"><div><h2>Idiomy z agentury</h2><p>Co znamená, když je v místnosti slon? Šest kol po devíti frázích z byznysu a marketingu.</p><p class="note">Umíš ${IDI.reduce((a, r) => a + idiDone(r), 0)} z ${IDI.length * 9}.</p><a class="btn" href="#idiomy">Vybrat kolo</a></div><div><h2>Kdo to je?</h2><p>Tři nápovědy a čtyři jména. Poznáš lidi, kteří udělali reklamu, značky a PR?</p><p class="note">${whoN() ? `Odhaleno ${whoN()} z ${WHO.length}, ${pts9(whoSum())}` : `${WHO.length} osobností, slavných i skoro neznámých.`}</p><a class="btn" href="#kdo">Hádat</a></div><div><h2>Uhodni pojem</h2><p>Devět definic z velkého slovníčku. Poznáš, co popisují?</p><p class="note">Umíš ${Object.keys(S.play.g).length} z ${GN}.</p><a class="btn" href="#pojmy">Vybrat oblast</a></div></div></div>`;
+const playHead = (back, mid) => `<div class="lhead"><a class="link" href="#${back}" id="pb">← ${back === 'hry' ? 'Hry' : back === 'kdo' ? 'Všechny osobnosti' : back === 'pojmy' ? 'Všechny oblasti' : 'Všechna kola'}</a><span class="note">${mid || ''}</span></div>`;
 /* Návrat na stejnou adresu nespustí hashchange, proto se stránka překreslí ručně. */
 const bindBack = () => { const b = $('#pb'); if (b) b.onclick = e => { if (b.getAttribute('href') === location.hash) { e.preventDefault(); route(); } }; };
 
@@ -2782,14 +2817,14 @@ function idiGame(n) {
     view.innerHTML = `<section class="sec play"><div class="in narrow">${playHead('idiomy', `${i + 1} / 9`)}<p class="note">${esc(R[1])}</p><h1 class="idi" lang="en">${esc(x[0])} ${spk(x[0])}</h1><p class="lead" lang="en">${esc(x[5])}</p><h2 class="q" lang="en">What does it mean?</h2><div class="opts" lang="en">${O.map(k => `<button type="button" class="opt" data-k="${k}">${esc(x[k])}</button>`).join('')}</div><div id="pf" aria-live="polite"></div></div></section>`;
     bindBack(); scrollTo(0, 0);
     $$('.opt').forEach(b => b.onclick = () => {
-      const k = +b.dataset.k, ok = k === 1; $$('.opt').forEach(o => { o.disabled = true; if (o.dataset.k === '1') o.classList.add('good'); }); if (ok) { good.push(x); S.play.i[x[0]] = 1; } else b.classList.add('wrong'); played();
+      const k = +b.dataset.k, ok = k === 1; $$('.opt').forEach(o => { o.disabled = true; if (o.dataset.k === '1') o.classList.add('good'); }); if (ok) { good.push(x); S.play.i[x[0]] = 1; } else { b.classList.add('wrong'); grade('i.' + x[0], false, false, true); } played();
       $('#pf').innerHTML = `<div class="fb ${ok ? 'y' : 'n'}"><p><b>${ok ? 'Přesně tak.' : k === 2 ? LITERAL[i % LITERAL.length] : 'To byla past.'}</b></p><p><span lang="en">${esc(x[0])}</span> = ${esc(x[4])}</p></div><p><button type="button" class="btn" id="nx">${i === 8 ? 'Výsledek' : 'Další'}</button></p>`;
       i++; $('#nx').onclick = go; $('#nx').focus({ preventScroll: true }); $('#pf').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     });
   };
   const end = () => {
     const miss = Q.filter(x => !good.includes(x));
-    view.innerHTML = `<section class="sec play"><div class="in narrow">${playHead('idiomy')}<h1>${good.length} z 9</h1><p class="lead">${good.length === 9 ? 'Bez chyby. Na poradě tě nic nepřekvapí.' : good.length > 5 ? 'Dobrá práce. Zbytek si projdi níž.' : 'Tyhle fráze jsou zrádné. Přečti si je a zkus kolo znovu.'}</p><div class="brow"><button type="button" class="btn" id="pm">Spojit s češtinou</button><button type="button" class="btn alt" id="pa">Hrát znovu</button></div>${miss.length ? `<h2>Na tyhle si dej pozor</h2>${idiList(miss)}` : ''}${good.length ? `<details class="fbox" ${miss.length ? '' : 'open'}><summary>Co už umíš</summary>${idiList(Q.filter(x => good.includes(x)))}</details>` : ''}</div></section>`;
+    view.innerHTML = `<section class="sec play"><div class="in narrow">${playHead('idiomy')}<h1>${good.length} z 9</h1><p class="lead">${good.length === 9 ? 'Bez chyby. Na poradě tě nic nepřekvapí.' : good.length > 5 ? 'Dobrá práce. Zbytek si projdi níž.' : 'Tyhle fráze jsou zrádné. Přečti si je a zkus kolo znovu.'}</p><div class="brow"><button type="button" class="btn" id="pm">Spojit s češtinou</button><button type="button" class="btn alt" id="pa">Hrát znovu</button></div>${miss.length ? `<h2>Na tyhle si dej pozor</h2><p>Zítra se ti vrátí v opakování.</p>${idiList(miss)}` : ''}${good.length ? `<details class="fbox" ${miss.length ? '' : 'open'}><summary>Co už umíš</summary>${idiList(Q.filter(x => good.includes(x)))}</details>` : ''}</div></section>`;
     bindBack(); scrollTo(0, 0); $('#pa').onclick = () => idiGame(n); $('#pm').onclick = () => idiPairs(R);
     cheer();
   };
@@ -2808,7 +2843,7 @@ function idiPairs(R) {
 V.kdo = () => {
   setTimeout(() => $$('[data-who]').forEach(b => b.onclick = () => { const w = WHO[+b.dataset.who]; S.play.w[w[0]] != null ? whoCard(w) : whoGame(w); }));
   const nx = WHO.findIndex(w => S.play.w[w[0]] == null);
-  return `<section class="sec play"><div class="in">${playHead('hry')}<h1>Kdo to je?</h1><p class="lead">Uhodneš z první nápovědy? Dostaneš 9,-. Z druhé 6,- a z třetí 3,-. Po odhalení si přečteš, co ten člověk udělal.</p>${whoN() ? `<p><b>Odhaleno ${whoN()} z ${WHO.length}, utrženo ${whoSum()},- z ${WHO.length * 9},-</b></p>` : ''}${nx >= 0 ? `<button type="button" class="btn" data-who="${nx}">${whoN() ? 'Další osobnost' : 'Začít'}</button>` : '<p>Máš odhalené všechny.</p>'}<ul class="ppl">${WHO.map((w, i) => { const p = S.play.w[w[0]]; return `<li><button type="button" data-who="${i}" class="${p != null ? 'on' : ''}">${p != null ? `<b>${esc(w[1])}</b><small>${esc(w[2])}</small><em>${p},-</em>` : `<b class="qm" aria-hidden="true">?</b><small>Osobnost ${i + 1}</small>`}</button></li>`; }).join('')}</ul>${TEACHER ? `<h2 style="margin-top:36px">Všechny osobnosti</h2><p class="note">Přehled vidíš jen ve verzi pro učitele.</p>${WHO.map(w => `<details class="fbox"><summary>${esc(w[1])}</summary><ol class="clues" lang="en">${w[3].map(c => `<li><span>${esc(c)}</span></li>`).join('')}</ol>${whoBody(w)}</details>`).join('')}` : ''}</div></section>`;
+  return `<section class="sec play"><div class="in">${playHead('hry')}<h1>Kdo to je?</h1><p class="lead">Čím míň nápověd potřebuješ, tím víc bodů dostaneš: po první 9, po druhé 6, po třetí 3. Po odhalení si přečteš, co ten člověk udělal.</p>${whoN() ? `<p><b>Odhaleno ${whoN()} z ${WHO.length}, ${whoSum()} z ${WHO.length * 9} bodů</b></p>` : ''}${nx >= 0 ? `<button type="button" class="btn" data-who="${nx}">${whoN() ? 'Další osobnost' : 'Začít'}</button>` : '<p>Máš odhalené všechny.</p>'}<ul class="ppl">${WHO.map((w, i) => { const p = S.play.w[w[0]]; return `<li><button type="button" data-who="${i}" class="${p != null ? 'on' : ''}">${p != null ? `<b>${esc(w[1])}</b><small>${esc(w[2])}</small><em>${p ? pts9(p) : 'zkus znovu'}</em>` : `<b class="qm" aria-hidden="true">?</b><small>Osobnost ${i + 1}</small>`}</button></li>`; }).join('')}</ul>${TEACHER ? `<h2 style="margin-top:36px">Všechny osobnosti</h2><p class="note">Přehled vidíš jen ve verzi pro učitele.</p>${WHO.map(w => `<details class="fbox"><summary>${esc(w[1])}</summary><ol class="clues" lang="en">${w[3].map(c => `<li><span>${esc(c)}</span></li>`).join('')}</ol>${whoBody(w)}</details>`).join('')}` : ''}</div></section>`;
 };
 /* Špatná jména se vybírají tak, aby odpověď neprozradilo pohlaví ani původ. */
 const FEM = ['wells', 'polykoff', 'resor', 'tyrlova'], CZP = ['bata', 'rykr', 'hackenschmied', 'tyrlova', 'sutnar'];
@@ -2816,21 +2851,68 @@ function whoNames(w) {
   const id = w[0], seed = id + Date.now(), pool = shuf(WHO.filter(x => x !== w), seed), like = CZP.includes(id) ? CZP : FEM.includes(id) ? FEM : WHO.map(x => x[0]).filter(x => !CZP.includes(x) && !FEM.includes(x));
   const near = pool.filter(x => like.includes(x[0])).slice(0, CZP.includes(id) || FEM.includes(id) ? 3 : 2); return shuf([w, ...near, ...pool.filter(x => !near.includes(x))].slice(0, 4), seed + 'x');
 }
-function whoGame(w) {
+/* Druhý pokus je nejvýš za 3 body, protože odpověď už jednou zazněla. */
+function whoGame(w, again) {
   const N = whoNames(w), out = []; let c = 1;
   const finish = pts => { S.play.w[w[0]] = pts; played(); whoCard(w, pts, true); cheer(); };
   const draw = bad => {
-    view.innerHTML = `<section class="sec play"><div class="in narrow">${playHead('kdo', `nápověda ${c} ze 3`)}<h1>Kdo to je?</h1><ol class="clues" lang="en">${w[3].slice(0, c).map((t, i) => `<li class="${i === c - 1 ? 'new' : ''}"><span>${esc(t)}</span>${spk(t)}</li>`).join('')}</ol><p class="pr">Teď hraješ o <span>${12 - 3 * c},-</span></p>${bad ? `<p class="fb n" role="status"><b>${esc(bad)} to není.</b> Přibyla další nápověda.</p>` : ''}<div class="opts two2" style="margin-top:18px">${N.map((x, i) => `<button type="button" class="opt ${out.includes(x) ? 'wrong' : ''}" ${out.includes(x) ? 'disabled' : ''} data-n="${i}">${esc(x[1])}</button>`).join('')}</div>${c < 3 ? `<p style="margin-top:18px"><button type="button" class="btn alt" id="hint">Ukázat další nápovědu</button></p>` : ''}</div></section>`;
+    view.innerHTML = `<section class="sec play"><div class="in narrow">${playHead('kdo', `nápověda ${c} ze 3`)}<h1>${again ? 'Druhý pokus' : 'Kdo to je?'}</h1><ol class="clues" lang="en">${w[3].slice(0, c).map((t, i) => `<li class="${i === c - 1 ? 'new' : ''}"><span>${esc(t)}</span>${spk(t)}</li>`).join('')}</ol><p class="pr">Teď hraješ o <span>${pts9(again ? 3 : 12 - 3 * c)}</span></p>${bad ? `<p class="fb n" role="status"><b>${esc(bad)} to není.</b> Přibyla další nápověda.</p>` : ''}<div class="opts two2" style="margin-top:18px">${N.map((x, i) => `<button type="button" class="opt ${out.includes(x) ? 'wrong' : ''}" ${out.includes(x) ? 'disabled' : ''} data-n="${i}">${esc(x[1])}</button>`).join('')}</div>${c < 3 ? `<p style="margin-top:18px"><button type="button" class="btn alt" id="hint">Ukázat další nápovědu</button></p>` : ''}</div></section>`;
     bindBack(); scrollTo(0, 0);
-    $$('[data-n]').forEach(b => b.onclick = () => { const x = N[+b.dataset.n]; if (x === w) return finish(12 - 3 * c); if (c === 3) return finish(0); out.push(x); c++; draw(x[1]); });
+    $$('[data-n]').forEach(b => b.onclick = () => { const x = N[+b.dataset.n]; if (x === w) return finish(again ? 3 : 12 - 3 * c); if (c === 3) return finish(0); out.push(x); c++; draw(x[1]); });
     if ($('#hint')) $('#hint').onclick = () => { c++; draw(); };
   }; draw();
 }
 const whoBody = w => `<p lang="en">${esc(w[4])} ${spk(w[4])}</p><p>${esc(w[5])}</p><h3>Dílo</h3><ul lang="en">${w[6].map(x => `<li>${esc(x)}</li>`).join('')}</ul><h3>Odkazy a zdroje</h3><ul>${w[7].map(l => `<li>${ext(l[0], l[1])}</li>`).join('')}</ul>`;
 function whoCard(w, pts, now) {
   const nx = WHO.find(x => S.play.w[x[0]] == null);
-  view.innerHTML = `<section class="sec play"><div class="in narrow">${playHead('kdo')}${now ? `<p class="pr" role="status">${pts ? `<span>${pts},-</span> ${pts === 9 ? 'Hned napoprvé!' : 'Uhodnuto.'}` : 'Tentokrát ne. Teď už ale víš, kdo to je.'}</p>` : ''}<h1>${esc(w[1])}</h1><p class="note">${esc(w[2])}</p><div class="bio">${whoBody(w)}</div><div class="brow">${nx ? `<button type="button" class="btn" id="wn">Další osobnost</button>` : ''}<button type="button" class="btn alt" id="wa">Zpátky na přehled</button></div></div></section>`;
-  bindBack(); scrollTo(0, 0); $('#wa').onclick = route; if (nx) $('#wn').onclick = () => whoGame(nx);
+  view.innerHTML = `<section class="sec play"><div class="in narrow">${playHead('kdo')}${now ? `<p class="pr" role="status">${pts ? `<span>${pts9(pts)}</span> ${pts === 9 ? 'Hned napoprvé!' : 'Uhodnuto.'}` : 'Tentokrát ne. Přečti si kdo to je a zkus to později znovu.'}</p>` : ''}<h1>${esc(w[1])}</h1><p class="note">${esc(w[2])}</p><div class="bio">${whoBody(w)}</div><div class="brow">${!now && !S.play.w[w[0]] ? `<button type="button" class="btn" id="wr">Druhý pokus o 3 body</button>` : ''}${nx ? `<button type="button" class="btn${!now && !S.play.w[w[0]] ? ' alt' : ''}" id="wn">Další osobnost</button>` : ''}<button type="button" class="btn alt" id="wa">Zpátky na přehled</button></div></div></section>`;
+  bindBack(); scrollTo(0, 0); $('#wa').onclick = route; if ($('#wr')) $('#wr').onclick = () => whoGame(w, true); if (nx) $('#wn').onclick = () => whoGame(nx);
+}
+
+/* ===== ÚKOL PRO VÁS: MLUVENÍ ===== */
+COURSE.forEach(D => { if (SPEAK[D.id]) { D.steps.push({ k: 'speak', id: 'sp' }); D.plan.push('úkol pro vás: 30 sekund mluvení'); } });
+const speakHTML = id => { const [q, cz, st] = SPEAK[id]; return `<span class="tag" lang="cs">Úkol pro vás</span><h2 style="margin-top:14px">${esc(q)}</h2><p class="cz" lang="cs">${esc(cz)}</p><h3>You can start like this</h3><ul>${st.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`; };
+const speakAI = () => `<div class="tip" lang="cs"><p><b>Zkus to s AI a nech si dát zpětnou vazbu.</b></p><ol><li>Klepni na <b>Zkopírovat pro AI</b>. Zkopíruje se zadání i prosba o zpětnou vazbu.</li><li>Vlož to do libovolné AI.</li><li>Zapni v ní hlas nebo diktování a mluv.</li></ol><p><button type="button" class="btn alt" data-spai>Zkopírovat pro AI</button></p><p class="note">Když AI dostane jen přepis, výslovnost neposoudí. AI se také může splést. Neříkej jí osobní údaje.</p></div>`;
+const bindSpeakAI = (el, id) => { $('[data-spai]', el).onclick = () => copy(SPEAK_AI(SPEAK[id][0])); };
+let spT = 0;
+function speakStep(st, id, next) {
+  clearInterval(spT);
+  st.innerHTML = `${speakHTML(id)}<div class="timer" lang="cs">${S.set.notime ? '<p>Mluv asi půl minuty. Čas se neměří.</p>' : `<b id="sec" aria-hidden="true">30</b><div><p>Připrav se a pak mluv nahlas 30 sekund.</p>${fill('tm', 'Spustit čas')}</div>`}</div><p id="tmx" role="status" lang="cs"></p>${speakAI()}<p class="note" lang="cs">Devítka tě nenahrává a nic nikam neposílá.</p><div class="acts" lang="cs">${fill('go', 'Mám hotovo')}<button type="button" class="link" id="nospeak">Teď mluvit nemůžu</button></div>`;
+  bindSpeakAI(st, id); const end = () => { clearInterval(spT); next(); }; $('#go').onclick = end; $('#nospeak').onclick = end;
+  if ($('#tm')) $('#tm').onclick = () => {
+    hush(); clearInterval(spT); const t0 = Date.now(), b = $('#sec'); b.textContent = 30; b.classList.add('on'); $('#tm').textContent = 'Začít znovu'; $('#tmx').textContent = '';
+    spT = setInterval(() => { if (!b.isConnected) return clearInterval(spT); const r = Math.max(0, 30 - Math.floor((Date.now() - t0) / 1000)); b.textContent = r; if (!r) { clearInterval(spT); b.classList.remove('on'); $('#tmx').innerHTML = '<b>Čas! Třicet sekund angličtiny máš za sebou.</b>'; } }, 200);
+  };
+}
+
+/* ===== HRA Z VELKÉHO SLOVNÍČKU ===== */
+const gdone = c => c[1].filter(r => S.play.g[r[0]]).length, STOP = new Set('a an the of to in on at for from with and or that which who is are was it its you your they their people brand product company something somebody one more when how what than by as be can not this each other'.split(' '));
+const gw = r => new Set(bare(r[2]).split(/[^a-z0-9]+/).filter(w => w.length > 2 && !STOP.has(w)));
+/* Pojmy s příliš podobnou definicí se nenabízejí jako špatné možnosti. */
+const alike = (a, b) => { const A = gw(a), B = gw(b); let n = 0; A.forEach(w => B.has(w) && n++); return n / Math.max(1, Math.min(A.size, B.size)) > .34; };
+const gopts = (r, c, seed) => [r, ...shuf(c[1].filter(x => x !== r && !alike(x, r)), seed).slice(0, 3)];
+V.pojmy = () => {
+  setTimeout(() => $$('[data-gg]').forEach(b => b.onclick = () => termGame(+b.dataset.gg)));
+  return `<section class="sec play"><div class="in narrow">${playHead('hry')}<h1>Uhodni pojem</h1><p class="lead">Dostaneš definici a čtyři pojmy. V kole je jich devět a nejdřív přijdou ty, které ještě neumíš.</p><ul class="rounds">${GLOS.map((c, i) => `<li><button type="button" class="round" data-gg="${i}"><b>${esc(c[0])}</b><span>${plural(c[1].length, 'pojem', 'pojmy', 'pojmů')}</span><em>${gdone(c) ? `umíš ${gdone(c)}` : 'nové'}</em></button></li>`).join('')}</ul><p class="note" style="margin-top:22px">Všechny pojmy najdeš ve velkém slovníčku v záložce <a href="#slovnik">Slovník</a>.</p></div></section>`;
+};
+function termGame(n) {
+  const c = GLOS[n], sd = String(Date.now()), R = shuf(c[1], sd).sort((a, b) => (S.play.g[a[0]] || 0) - (S.play.g[b[0]] || 0)).slice(0, 9), miss = []; let i = 0;
+  const go = () => {
+    if (i === R.length) return end();
+    const r = R[i], O = shuf(gopts(r, c, sd + i), sd + 'o' + i);
+    view.innerHTML = `<section class="sec play"><div class="in narrow">${playHead('pojmy', `${i + 1} / ${R.length}`)}<p class="note">${esc(c[0])}</p><h1 class="def" lang="en">${esc(r[2])}</h1><h2 class="q" lang="en">Which term is it?</h2><div class="opts" lang="en">${O.map((x, j) => `<button type="button" class="opt" data-t="${j}">${esc(x[0])}</button>`).join('')}</div><div id="pf" aria-live="polite"></div></div></section>`;
+    bindBack(); scrollTo(0, 0);
+    $$('[data-t]').forEach(b => b.onclick = () => {
+      const x = O[+b.dataset.t], ok = x === r; $$('[data-t]').forEach(o => { o.disabled = true; if (O[+o.dataset.t] === r) o.classList.add('good'); }); if (ok) S.play.g[r[0]] = 1; else { b.classList.add('wrong'); delete S.play.g[r[0]]; miss.push(r); } played();
+      $('#pf').innerHTML = `<div class="fb ${ok ? 'y' : 'n'}"><p><b>${ok ? 'Přesně tak.' : 'Tentokrát ne.'}</b></p><p><span lang="en">${esc(r[0])}</span> = ${esc(r[1])}</p>${ok ? '' : `<p>Tvoje volba: <span lang="en">${esc(x[0])}</span> = ${esc(x[1])}<br><span class="note" lang="en" style="color:inherit">${esc(x[2])}</span></p>`}</div><p><button type="button" class="btn" id="nx">${i === R.length - 1 ? 'Výsledek' : 'Další'}</button></p>`;
+      i++; $('#nx').onclick = go; $('#nx').focus({ preventScroll: true }); $('#pf').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+  };
+  const end = () => {
+    view.innerHTML = `<section class="sec play"><div class="in narrow">${playHead('pojmy')}<h1>${R.length - miss.length} z ${R.length}</h1><p class="lead">${miss.length ? 'Na tyhle pojmy se ještě podívej. V dalším kole přijdou znovu.' : 'Bez chyby. Příště přijdou další pojmy.'}</p>${miss.length ? `<ul class="words" style="padding:0">${miss.map(glosRow).join('')}</ul>` : ''}<div class="brow"><button type="button" class="btn" id="pa">Další kolo</button><a class="btn alt" href="#pojmy" id="pz">Jiná oblast</a></div></div></section>`;
+    bindBack(); scrollTo(0, 0); $('#pa').onclick = () => termGame(n); cheer();
+  };
+  go();
 }
 /* ===== ODPOVĚDI K HOTOVÝM LEKCÍM ===== */
 const ask = i => i.t === 'mat' ? i.p.map(p => p[0]).join(', ') : i.t === 'cross' ? 'Křížovka' : i.t === 'ord' ? i.a : i.q.replace(/[{}]/g, '');
@@ -2841,9 +2923,10 @@ function answersView(id) {
   const li = (q, a, f, w = '', cls = '') => `<li class="${f === 0 ? 'miss' : ''}"><p class="aq" lang="en">${blank(q)}</p><p class="aa" lang="en"><b>${esc(a)}</b>${f == null ? '' : ` <span lang="cs">napoprvé ${f ? '✓' : '✕'}</span>`}</p>${w}</li>`;
   const it = i => li(i.t === 'fix' ? i.q.replace(/[{}]/g, '') : i.t === 'ord' ? i.cz : i.t === 'mat' ? 'Match the pairs.' : i.t === 'cross' ? 'Crossword' : i.q, i.t === 'mc' ? i.o[0] : i.t === 'gap' ? i.q.includes('___') ? i.a[0] : i.a[0] : ans(i), S.items[i.id]?.f, whyHTML(i));
   const list = L => `<ol class="ans">${L.map(it).join('')}</ol>`;
-  const body = D.steps.map(s => s.k === 'test' ? `<ol class="ans">${TEST.map(q => li(q.q, q.o[0], S.test?.a[q.id])).join('')}</ol>` : s.k === 'qs' ? list(s.items) : s.k === 'base' ? `<h2>Základy</h2>${list([...s.checks, ...s.items])}<details><summary>Pravidlo</summary>${gramHTML(s.gram)}</details>` : s.k === 'gram' ? `<details><summary>Pravidlo: <span lang="en">${esc(GRAM[s.g].title)}</span></summary>${gramHTML(s.g)}</details>` : s.k === 'talk' ? `<details><summary>Přepis rozhovoru</summary>${talkHTML(s.n)}</details>` : s.k === 'read' ? `<details><summary>Text článku</summary><div lang="en">${READ[s.n].html}</div></details>` : s.k === 'words' ? `<details><summary>Slovíčka z lekce</summary>${wordsHTML(WORDS[D.w][D.d])}</details>` : s.k === 'write' ? `<h2>Vzorový text</h2><p lang="en" class="ask">${esc(WRITE[s.n].model)}</p>` : s.k === 'nine' ? `<h2>Řešení hádanky Devět</h2><ul>${NINE[s.n].map(g => `<li lang="en"><b>${esc(g[0])}:</b> ${g.slice(1).map(esc).join(', ')}</li>`).join('')}</ul>` : '').join('');
+  const body = D.steps.map(s => s.k === 'test' ? `<ol class="ans">${TEST.map(q => li(q.q, q.o[0], S.test?.a[q.id])).join('')}</ol>` : s.k === 'qs' ? list(s.items) : s.k === 'base' ? `<h2>Základy</h2>${list([...s.checks, ...s.items])}<details><summary>Pravidlo</summary>${gramHTML(s.gram)}</details>` : s.k === 'gram' ? `<details><summary>Pravidlo: <span lang="en">${esc(GRAM[s.g].title)}</span></summary>${gramHTML(s.g)}</details>` : s.k === 'talk' ? `<details><summary>Přepis rozhovoru</summary>${talkHTML(s.n)}</details>` : s.k === 'read' ? `<details><summary>Text článku</summary><div lang="en">${READ[s.n].html}</div></details>` : s.k === 'words' ? `<details><summary>Slovíčka z lekce</summary>${wordsHTML(WORDS[D.w][D.d])}</details>` : s.k === 'write' ? `<h2>Vzorový text</h2><p lang="en" class="ask">${esc(WRITE[s.n].model)}</p>` : s.k === 'nine' ? `<h2>Řešení hádanky Devět</h2><ul>${NINE[s.n].map(g => `<li lang="en"><b>${esc(g[0])}:</b> ${g.slice(1).map(esc).join(', ')}</li>`).join('')}</ul>` : s.k === 'speak' ? `<h2>Mluvení</h2><div lang="en" id="spk">${speakHTML(id)}</div>${speakAI()}` : '').join('');
   const bad = D.steps.flatMap(s => [...(s.checks || []), ...(s.items || [])]).filter(i => S.items[i.id]?.f === 0);
   view.innerHTML = `<section class="sec"><div class="in narrow">${back}<h1>Odpovědi</h1><p><b>${esc(name)}</b></p><p>Tučně je správná odpověď. Vedle ní vidíš, jestli se ti povedla napoprvé.</p>${bad.length ? fill('ag', `Procvičit chyby (${bad.length})`) : ''}<div style="margin-top:24px">${body}</div></div></section>`;
+  if ($('#spk')) bindSpeakAI(view, id);
   if (bad.length) $('#ag').onclick = () => practise('Odpovědi', bad, 'o-' + id); scrollTo(0, 0);
 }
 /* ===== NAVIGACE ===== */
@@ -2852,7 +2935,7 @@ if (!TEACHER) { TABS.pop(); delete V.ucitel; }
 const cur = () => { const h = location.hash.slice(1); return V[h] || /^[do]-/.test(h) ? h : 'dnes'; };
 const looks = () => ['big', 'wide'].forEach(k => document.documentElement.classList.toggle(k, !!S.set[k]));
 function nav() {
-  const h = cur(), at = /^d-/.test(h) ? '' : /^o-/.test(h) ? 'opakovani' : ['devet', 'idiomy', 'kdo'].includes(h) ? 'hry' : h, a = ([k, n]) => `<a href="#${k}" ${k === at ? 'aria-current="page"' : ''}>${n}</a>`, B = ['dnes', 'cesta', 'opakovani', 'soubory'];
+  const h = cur(), at = /^d-/.test(h) ? '' : /^o-/.test(h) ? 'opakovani' : ['devet', 'idiomy', 'kdo', 'pojmy'].includes(h) ? 'hry' : h, a = ([k, n]) => `<a href="#${k}" ${k === at ? 'aria-current="page"' : ''}>${n}</a>`, B = ['dnes', 'cesta', 'opakovani', 'hry'];
   $('#top').innerHTML = TABS.map(a).join(''); $('#more').innerHTML = TABS.filter(t => !B.includes(t[0])).map(a).join('');
   $('#bot').innerHTML = TABS.filter(t => B.includes(t[0])).map(a).join('') + `<button type="button" id="mb" aria-expanded="${!$('#more').hidden}" ${at && !B.includes(at) ? 'aria-current="true"' : ''}>Více</button>`;
   $('#mb').onclick = () => { $('#more').hidden = !$('#more').hidden; $('#mb').setAttribute('aria-expanded', !$('#more').hidden); }; chip();
