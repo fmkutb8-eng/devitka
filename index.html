@@ -762,7 +762,7 @@ const RANKS = [
 ];
 /* [id, text na cenovce, název, za co, cíl] */
 const BADGES = [
-  ['prvni', '1.', 'První směna', 'první hotová lekce', 1],
+  ['prvni', '1.', 'První směna', 'hotový úvodní test nebo první lekce', 1],
   ['tyden', '7×', 'Celý týden', 'sedm dní po sobě', 7],
   ['drtic', '9,-', 'Drtič drahoty', 'devět chyb, které se podruhé povedly', 9],
   ['verze', 'v2', 'Druhé čtení', 'druhá verze textu', 1],
@@ -1191,7 +1191,7 @@ function takeIn(list) {
   if (!good.length) { const m = '<div class="fb n"><p><b>✕ Nic se nenačetlo.</b></p><p>Tohle není soubor z Devítky, nebo je poškozený. Vyber soubor, který začíná slovem devitka a končí .txt.</p></div>'; if (say) say.innerHTML = m; else toast('Tohle není soubor z Devítky, nebo je poškozený.'); return; }
   const was = cnt(S), empty = !Object.keys(S.days).length && !Object.keys(S.log).length; let T = empty ? good.shift() : S; const one = empty && !good.length; good.forEach(o => T = merge(T, o)); S = T; S.t = Date.now(); if (one) S.saved = S.t;
   write(KEY, S); looks(); award(); const now = cnt(S), plus2 = now - was; nav();
-  view.innerHTML = `<section class="sec"><div class="in narrow"><h1>${now ? 'Záloha je načtená' : 'Záloha je prázdná'}</h1><div class="stat"><div><b>${now} / ${COURSE.length}</b>hotové lekce</div><div><b>${badgeCount(S)} / 9</b>odznaky</div><div><b>${txt(S)}</b>texty</div></div><p>${!now ? `Soubor je v pořádku, ale žádná hotová lekce v něm není. ${S.days.w0d1 ? 'Je v něm jen vstupní test. ' : ''}Zkus novější soubor. Číslo na konci názvu říká, kolik lekcí v něm je, třeba den-07.` : plus2 > 0 ? `Přibylo: <b>${plural(plus2, 'lekce', 'lekce', 'lekcí')}</b>.` : 'Všechny lekce ze zálohy už tady byly. Nic se neztratilo.'}</p>${S.name ? `<p>Ukládáš pod ${S.guest ? 'přezdívkou' : 'označením'} <b class="brk">${esc(S.name)}</b>.</p>` : ''}${bad.length ? `<p class="note">Nešlo přečíst: ${bad.slice(0, 5).map(esc).join(', ')}.</p>` : ''}<div class="acts"><a class="btn" href="#dnes">Pokračovat</a><a class="btn alt" href="#pokrok">Podívat se na Pokrok</a></div></div></section>`; scrollTo(0, 0);
+  view.innerHTML = `<section class="sec"><div class="in narrow"><h1>${now || S.days.w0d1 ? 'Záloha je načtená' : 'Záloha je prázdná'}</h1><div class="stat"><div><b>${now} / ${COURSE.length}</b>hotové lekce</div><div><b>${badgeCount(S)} / 9</b>odznaky</div><div><b>${txt(S)}</b>texty</div></div><p>${!now ? `${S.days.w0d1 ? 'Je v ní hotový úvodní test, lekce zatím žádná. Jestli už máš nějakou hotovou, zkus' : 'Soubor je v pořádku, ale nic hotového v něm není. Zkus'} novější soubor. Číslo na konci názvu říká, kolik lekcí v něm je, třeba den-07.` : plus2 > 0 ? `Přibylo: <b>${plural(plus2, 'lekce', 'lekce', 'lekcí')}</b>.` : 'Všechny lekce ze zálohy už tady byly. Nic se neztratilo.'}</p>${S.name ? `<p>Ukládáš pod ${S.guest ? 'přezdívkou' : 'označením'} <b class="brk">${esc(S.name)}</b>.</p>` : ''}${bad.length ? `<p class="note">Nešlo přečíst: ${bad.slice(0, 5).map(esc).join(', ')}.</p>` : ''}${badgeCount(S) ? `<h2>Tvoje odznaky</h2><ul class="badges">${BADGES.filter(b => S.badges[b[0]]).map(b => badgeHTML(b, S, tally(S))).join('')}</ul>` : ''}<div class="acts"><a class="btn" href="#dnes">Pokračovat</a><a class="btn alt" href="#pokrok">Podívat se na Pokrok</a></div></div></section>`; scrollTo(0, 0);
 }
 const tidyHTML = () => `<div class="tip" id="tidy" style="margin-top:24px"><h3>Máš zálohu i na OneDrivu?</h3><div class="row">${fill('ty', 'Ano, mám', 'alt')}</div><p style="margin:14px 0 0"><b>Čas na úklid.</b> Nový soubor obsahuje všechno, co už máš hotové, i nové úkoly. Nech si dva nejnovější a starší smaž na OneDrivu i v zařízení. Předtím se podívej do <a href="#cesta">Cesty</a>, jestli tam máš všechny hotové lekce.</p></div>`;
 function bindTidy() { const b = $('#ty'); if (b) b.onclick = () => { $('#tidy').innerHTML = '<p style="margin:0"><b>Výborně.</b> Připomenu se zase za týden.</p>'; }; }
@@ -1284,7 +1284,7 @@ function tally(s) {
   const L = Object.keys(s.log).sort(); let run = L.length ? 1 : 0, best = run, back = 0;
   for (let i = 1; i < L.length; i++) { const g = dayGap(L[i - 1], L[i]); run = g === 1 ? run + 1 : 1; best = Math.max(best, run); if (g > 3) back = 1; }
   const I = Object.values(s.items), done = COURSE.filter(D => s.days[D.id]);
-  return { prvni: done.length, tyden: best, drtic: I.filter(i => i.f === 0 && i.c > 0).length, verze: Object.values(s.texts).filter(t => t.t2).length, devet: Object.values(s.nine).filter(e => e === 0).length, krizovka: s.badges.krizovka ? 1 : 0, sto: I.reduce((a, i) => a + i.c, 0), navrat: back, rano: done.filter(D => { const h = new Date(s.days[D.id].t).getHours(); return h >= 4 && h < 8; }).length };
+  return { prvni: done.length || (s.days.w0d1 ? 1 : 0), tyden: best, drtic: I.filter(i => i.f === 0 && i.c > 0).length, verze: Object.values(s.texts).filter(t => t.t2).length, devet: Object.values(s.nine).filter(e => e === 0).length, krizovka: s.badges.krizovka ? 1 : 0, sto: I.reduce((a, i) => a + i.c, 0), navrat: back, rano: done.filter(D => { const h = new Date(s.days[D.id].t).getHours(); return h >= 4 && h < 8; }).length };
 }
 const rankOf = s => RANKS.reduce((a, r, i) => weeksDone(s) >= r[0] ? i : a, 0), badgeCount = s => BADGES.filter(b => s.badges[b[0]]).length;
 /* Přidá nově získané odznaky a vrátí, co přibylo. Jednou získaný odznak už zůstane. */
