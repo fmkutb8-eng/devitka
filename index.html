@@ -165,6 +165,16 @@ ins{background:var(--inv);color:var(--invt);text-decoration:none;font-weight:600
 .ladder{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px}.ladder li{border:2px solid var(--line);border-radius:6px;padding:5px 11px;color:var(--mute);font-size:16px}.ladder .d{border-color:var(--ink);color:var(--ink)}.ladder .d::before{content:"✓ "}.ladder .now{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
 .lock{border:2px dashed var(--line);border-radius:6px;padding:12px 16px;color:var(--mute);margin-bottom:10px}.news{padding-bottom:0}.news .bt{animation:pop .45s cubic-bezier(.2,1.5,.4,1) both}@keyframes pop{from{transform:rotate(-8deg) scale(.6)}}
 @media(max-width:560px){.badges{grid-template-columns:1fr 1fr}}
+.ep summary{font:800 20px/1.3 Archivo,sans-serif;font-stretch:112%}.ep summary .note{font:400 15px/1.3 Figtree,sans-serif;margin-left:6px;white-space:nowrap}.cast{margin-bottom:22px}.cast dl{margin:0}.cast dl>div{display:flex;gap:10px;padding:5px 0}.cast dt{font-weight:700;min-width:3.4em}.cast dd{margin:0}
+.glos{margin-top:56px;border:2px solid var(--ink);border-radius:8px;padding:0 20px}.glos>summary{padding:20px 0;list-style-position:outside;margin-left:18px}.glos .gt{display:block;font:800 clamp(21px,3vw,26px)/1.2 Archivo,sans-serif;font-stretch:112%}.glos>summary .note{font-weight:400}.glos #gc{margin:16px 0}.glos .words .note a{color:inherit}.glos .words b{overflow-wrap:anywhere}
+#gn{margin:10px 0 0}#gn:empty{display:none}
+.two.three{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:760px){.two.three{grid-template-columns:1fr;gap:30px}}
+.rounds,.ppl{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}.round{width:100%;min-height:64px;display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:center;text-align:left;padding:12px 18px;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink)}.round b{font:800 19px/1.25 Archivo,sans-serif;font-stretch:112%}.round span{grid-row:2;font-size:15px}.round em{grid-row:1/3;grid-column:2;font-style:normal;font-weight:700}@media(hover:hover){.round:hover,.ppl button:hover{background:var(--soft)}}
+.idi{overflow-wrap:anywhere}.q{font-size:20px;margin:22px 0 12px}.brow{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+.ppl{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));margin-top:28px}.ppl button{width:100%;height:100%;min-height:132px;padding:14px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}.ppl .on{border-color:var(--ink)}.ppl b{font:800 17px/1.2 Archivo,sans-serif}.ppl .qm{font-size:52px;line-height:1;color:var(--red)}.ppl small{font-size:14px}.ppl em{margin-top:auto;font:800 17px Archivo,sans-serif;font-style:normal}
+.clues{padding:0;margin:0 0 20px;list-style:none;counter-reset:c}.clues li{counter-increment:c;padding:14px 0 14px 40px;position:relative;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-top:1px solid var(--line);font-size:18px;line-height:1.45}.clues li::before{content:counter(c);position:absolute;left:0;top:10px;font:800 30px/1.1 Archivo,sans-serif}.clues .new{font-weight:600}
+.pr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pr span{background:var(--red);color:#fff;font:800 24px/1 Archivo,sans-serif;padding:9px 14px;border-radius:6px}.opts.two2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:460px){.opts.two2{grid-template-columns:1fr}}.bio ul{padding-left:1.2em}.bio li{padding:4px 0}
+.play{padding-top:14px}.play .spk{flex:none;display:inline-grid;vertical-align:middle;width:44px;height:44px}.play .idi .spk{margin-left:8px}.play .bio .spk{margin:0 0 0 6px}.play #pf .btn{margin-top:16px}@media(min-width:1000px){.ppl{grid-template-columns:repeat(6,minmax(0,1fr))}.ppl b{font-size:16px}}
 </style>
 <!-- Písma Archivo a Figtree, SIL Open Font License 1.1 -->
 <style>
@@ -328,7 +338,7 @@ const STORY = {
 };
 
 const TALKS = {
-  1: { title: 'First week at the agency', who: ['Mark', 'Ella'], lines: [
+  1: { title: 'First week at the agency', who: ['Mark', 'Ella'], sex: ['m', 'f'], lines: [
     [0, 'Hi Ella, how is your first week going?'],
     [1, "Really well, thanks. I'm learning something new every day."],
     [0, 'Great. What are you working on at the moment?'],
@@ -339,7 +349,7 @@ const TALKS = {
     [1, 'Thank you. That helps a lot. By the way, who is responsible for the photos?'],
     [0, "Normally Jana does that, but she's on holiday this week, so I'm doing it."],
     [1, "OK, I'll send you a list of the pictures we need."]] },
-  2: { title: 'The story of Rainy Tuesday', who: ['Host', 'Nina'], lines: [
+  2: { title: 'The story of Rainy Tuesday', who: ['Host', 'Nina'], sex: ['m', 'f'], lines: [
     [0, 'Nina, when did you start your tea brand?'],
     [1, "I launched it in 2016 in my grandmother's kitchen. We only had three kinds of tea."],
     [0, 'And how has it changed since then?'],
@@ -778,6 +788,1350 @@ const SCENES = [
   [6, 'The plant', `<p>Jana is back from her holiday. She looks at the big green plant on her desk.</p><p>“Ella, it looks great! What did you do with it?”<br>“I <g data-c="zalévala jsem ji">watered</g> it every day,” says Ella. “And I talked to it.”</p><p>Jana is quiet for a moment.</p><p>“Ella,” she says. “It's <g data-c="umělá, plastová">plastic</g>.”</p><p>Mark writes on the <g data-c="tabule">whiteboard</g>: <i>Ella can take care of any brand.</i></p>`],
   [9, 'The big night', `<p>Ella is standing on a stage in Cannes. She has a golden lion in her hand. Thousands of people are waiting for her <g data-c="proslov">speech</g>.</p><p>She takes a piece of paper from her pocket and reads the first line:</p><p class="shout">WRITE SOMETHING CLEVER HERE.</p><p>Her phone rings. Ella opens her eyes. It's 6.45 and she is in her bed in Zlín. There is a message from Mark:</p><p><i>“The coffee machine is broken again. Bring coffee and you are a hero.”</i></p>`]
 ];
+/* ===== VELKÝ SLOVNÍČEK POJMŮ =====
+   [anglicky, česky, vlastní zjednodušená definice, zkratky zdrojů, kde je pojem také vysvětlený] */
+const GLOS = [
+  ["Marketing a strategie", [
+    ["marketing", "marketing", "finding out what people need, creating it and offering it so that both sides are happy", "MP"],
+    ["marketing mix (4Ps)", "marketingový mix (4P)", "the four basic decisions: product, price, place and promotion", "OM"],
+    ["marketing strategy", "marketingová strategie", "a long-term plan for how a brand will win and keep customers", ""],
+    ["marketing plan", "marketingový plán", "a document that says what you will do, when, for how much money and with what result", ""],
+    ["business-to-business (B2B)", "B2B, obchod mezi firmami", "selling products or services to other companies", "OM"],
+    ["business-to-consumer (B2C)", "B2C, prodej koncovým zákazníkům", "selling products or services to people for their own use", "OM"],
+    ["segmentation", "segmentace trhu", "dividing a market into groups of people with similar needs or behaviour", "O"],
+    ["targeting", "targeting, zacílení", "choosing the groups that you want to speak to", "X"],
+    ["target group", "cílová skupina", "the people that a product or message is made for", "M"],
+    ["positioning", "positioning, vymezení značky v mysli zákazníka", "the place that a brand wants to have in people's minds compared with other brands", "M"],
+    ["positioning statement", "formulace positioningu", "one or two sentences that say who the brand is for and why it is different", "O"],
+    ["perceptual map", "percepční mapa", "a picture that shows how customers see brands compared with each other", ""],
+    ["differentiation", "odlišení", "making your offer clearly different from the offers of competitors", ""],
+    ["unique selling proposition (USP)", "jedinečný prodejní argument", "one strong reason to buy that competitors cannot offer", "M"],
+    ["value proposition", "hodnotová nabídka", "a short answer to the question “Why should I buy this from you?”", ""],
+    ["competitive advantage", "konkurenční výhoda", "something that you do better than your competitors", ""],
+    ["SWOT analysis", "SWOT analýza", "a list of strengths, weaknesses, opportunities and threats", "M"],
+    ["BCG matrix", "BCG matice", "a chart that sorts products by market growth and market share", "O"],
+    ["market share", "podíl na trhu", "the part of all sales in a market that belongs to one company", "M"],
+    ["market penetration", "penetrace trhu", "the share of people in a market who buy a product in a given period", "M"],
+    ["niche market", "úzký segment trhu, nika", "a small group of customers with a very specific need", ""],
+    ["mass marketing", "masový marketing", "using one offer and one message for everybody", ""],
+    ["fast-moving consumer goods (FMCG)", "rychloobrátkové zboží", "cheap products that people buy often, for example food or shampoo", "M"],
+    ["early adopters", "raní osvojitelé", "people who try new products sooner than most others", "O"],
+    ["product life cycle", "životní cyklus výrobku", "the stages of a product: introduction, growth, maturity and decline", "O"],
+    ["product line", "produktová řada", "a group of related products from one brand", "O"],
+    ["launch", "uvedení na trh", "the moment when a new product or campaign starts", "M"],
+    ["relaunch", "znovuuvedení na trh", "bringing a product back with changes, for example with a new look", "M"],
+    ["customer journey", "cesta zákazníka", "all the steps from the first contact with a brand to buying and after", ""],
+    ["touchpoint", "bod kontaktu se značkou", "any place or moment where people meet a brand", ""],
+    ["marketing funnel", "marketingový trychtýř", "a model that shows how many people move from knowing a brand to buying", ""],
+    ["AIDA model", "model AIDA", "four steps of a good message: attention, interest, desire, action", "OM"],
+    ["key performance indicator (KPI)", "klíčový ukazatel výkonu", "a number that shows if you are reaching your goal", "OM"],
+    ["return on investment (ROI)", "návratnost investice", "how much profit you get compared with what you spent", "MX"],
+    ["benchmark", "srovnávací hodnota", "a standard that you compare your results with", "M"],
+    ["loyalty programme", "věrnostní program", "a system of rewards for customers who keep coming back", ""],
+    ["guerrilla marketing", "guerillový marketing", "cheap and surprising activities in places where nobody expects an ad", "M"],
+    ["ambush marketing", "ambush marketing, parazitování na cizí akci", "connecting your brand with an event without being its official sponsor", "M"],
+    ["cause-related marketing", "marketing spojený s dobrou věcí", "a campaign where part of the money from sales helps a good cause", ""],
+    ["social marketing", "sociální marketing (změna chování ve prospěch společnosti)", "using marketing to change behaviour for the good of people, for example to stop smoking", ""],
+    ["corporate social responsibility (CSR)", "společenská odpovědnost firem", "what a company does for people and nature beyond making money", "OM"],
+    ["greenwashing", "greenwashing, lakování nazeleno", "pretending that a product or company is greener than it really is", "M"]
+  ]],
+  ["Zákazník a výzkum", [
+    ["consumer", "spotřebitel", "the person who finally uses the product", "O"],
+    ["customer", "zákazník", "the person or company that buys the product", "O"],
+    ["consumer behaviour", "spotřební chování", "how and why people choose, buy and use things", "O"],
+    ["buyer persona", "persona", "an invented but realistic customer that represents a real group", "O"],
+    ["demographics", "demografické údaje", "facts such as age, gender, education and income", "M"],
+    ["psychographics", "psychografické údaje", "information about values, interests and lifestyle", ""],
+    ["consumer insight", "insight, hlubší porozumění zákazníkovi", "a surprising truth about people that can inspire a campaign", ""],
+    ["needs and wants", "potřeby a přání", "a need is something you must have, a want is how you would like to get it", ""],
+    ["customer lifetime value (CLV)", "celoživotní hodnota zákazníka", "all the money that a customer brings during the whole relationship", "OM"],
+    ["customer retention", "udržení zákazníků", "keeping the customers that you already have", "O"],
+    ["churn rate", "míra odchodu zákazníků", "the share of customers who leave in a given period", ""],
+    ["customer satisfaction", "spokojenost zákazníků", "how well a product meets what the customer expected", "O"],
+    ["Net Promoter Score (NPS)", "index NPS, ochota doporučit", "a score based on one question: would you recommend us to a friend?", ""],
+    ["customer relationship management (CRM)", "řízení vztahů se zákazníky", "a system for working with customer data and keeping good relationships", "OM"],
+    ["impulse purchase", "impulzivní nákup", "something you buy without planning it", ""],
+    ["word of mouth", "šeptanda, osobní doporučení", "people telling other people about a product", "M"],
+    ["reference group", "referenční skupina", "people whose opinions and behaviour influence your choices", ""],
+    ["primary research", "primární výzkum", "collecting new data yourself", ""],
+    ["secondary research", "sekundární výzkum", "working with data that somebody has already collected", ""],
+    ["qualitative research", "kvalitativní výzkum", "research that asks why and how, usually with a small number of people", "M"],
+    ["quantitative research", "kvantitativní výzkum", "research that asks how many and how often, and works with numbers", "M"],
+    ["exploratory research", "explorativní výzkum", "first research that helps you understand a new problem", "O"],
+    ["survey", "dotazníkové šetření", "asking many people the same questions", ""],
+    ["focus group", "ohnisková skupina, focus group", "a guided discussion with a small group of people", "OM"],
+    ["in-depth interview", "hloubkový rozhovor", "a long personal interview with one person", ""],
+    ["ethnographic research", "etnografický výzkum", "watching people in their normal life, for example at home or in a shop", "O"],
+    ["sample", "výzkumný vzorek", "the people who take part in your research", ""],
+    ["representative sample", "reprezentativní vzorek", "a sample with the same structure as the whole group you study", ""],
+    ["respondent", "respondent, dotázaný", "a person who answers the questions in research", "M"],
+    ["Likert scale", "Likertova škála", "an answer scale, usually from “strongly disagree” to “strongly agree”", ""],
+    ["bias", "zkreslení", "something that pushes the results in one direction and makes them less reliable", ""],
+    ["content analysis", "obsahová analýza", "counting and describing what appears in texts, pictures or ads", ""],
+    ["A/B testing", "A/B testování", "comparing two versions to see which one works better", "M"],
+    ["eye tracking", "sledování očních pohybů, oční kamera", "measuring where people look and for how long", "M"],
+    ["neuromarketing", "neuromarketing", "using methods such as EEG to study reactions to brands and ads", "M"],
+    ["mystery shopping", "mystery shopping, utajený nákup", "sending a secret customer to check the quality of service", "M"],
+    ["big data", "velká data", "data sets so large that you need special tools to work with them", "M"]
+  ]],
+  ["Značka a branding", [
+    ["brand", "značka", "everything that people know, think and feel about a product or company", "OMPX"],
+    ["branding", "budování značky", "the work of giving a brand its name, look, voice and meaning", "OP"],
+    ["brand identity", "identita značky", "how the brand wants to be seen: its name, look, values and voice", ""],
+    ["brand image", "image značky, obraz v očích lidí", "how people really see the brand", "M"],
+    ["visual identity", "vizuální identita", "the logo, colours, fonts and pictures that belong to a brand", ""],
+    ["brand manual", "manuál značky", "rules for using the logo, colours, fonts and tone of a brand", ""],
+    ["brand awareness", "povědomí o značce", "how many people know the brand", "OM"],
+    ["brand recognition", "rozpoznání značky", "knowing a brand when you see or hear it", "O"],
+    ["recall", "vybavení si značky nebo reklamy", "remembering a brand or an ad", "M"],
+    ["spontaneous awareness", "spontánní znalost značky", "naming a brand without any help", "M"],
+    ["prompted awareness", "podpořená znalost značky", "recognising a brand from a list", "OM"],
+    ["top of mind", "značka, která se vybaví jako první", "the first brand you think of in a category", "M"],
+    ["brand equity", "hodnota značky pro zákazníka i firmu", "the extra value that a product has because of its brand", "O"],
+    ["brand value", "finanční hodnota značky", "how much money a brand is worth", "O"],
+    ["brand values", "hodnoty, které značka vyznává", "ideas that are important to a brand, for example honesty", ""],
+    ["brand personality", "osobnost značky", "human qualities of a brand, as if it were a person", ""],
+    ["brand archetype", "archetyp značky", "a typical character, such as the Hero or the Caregiver, that gives a brand its role", ""],
+    ["brand promise", "slib značky", "what customers can always expect from the brand", ""],
+    ["brand loyalty", "věrnost značce", "choosing the same brand again and again", ""],
+    ["brand preference", "preference značky", "liking one brand more than the others in the category", "O"],
+    ["brand extension", "rozšíření značky do nové kategorie", "using a known brand name for a new kind of product", "O"],
+    ["line extension", "rozšíření produktové řady", "a new flavour, size or version under the same brand", "O"],
+    ["brand architecture", "architektura značek", "how all the brands of one company are connected", ""],
+    ["umbrella brand", "zastřešující značka", "one brand name that covers many products", "M"],
+    ["private label", "privátní značka obchodního řetězce", "products that carry the brand of a shop", "O"],
+    ["co-branding", "spojení dvou značek", "two brands on one product or campaign", "OM"],
+    ["rebranding", "rebranding, proměna značky", "changing the name, look or meaning of a brand", ""],
+    ["brand experience", "zážitek ze značky", "what people feel when they meet a brand in real life", "M"],
+    ["brand storytelling", "vyprávění příběhů značky", "using stories to give a brand meaning", "M"],
+    ["brand heritage", "tradice značky", "the history that a brand can be proud of", ""],
+    ["brand ambassador", "ambasador značky", "a person who represents a brand for a longer time", ""],
+    ["human brand", "člověk jako značka", "a well-known person who works as a brand, for example a singer or an athlete", ""],
+    ["personal branding", "budování osobní značky", "managing how other people see you at work and online", ""],
+    ["employer branding", "budování značky zaměstnavatele", "showing a company as a good place to work", ""],
+    ["logo", "logo", "a sign that stands for a brand", "M"],
+    ["wordmark", "logotyp, značka tvořená písmem", "a logo made only of letters", ""],
+    ["tagline", "stálý podtitul značky", "a short line that stays with the brand for years", ""],
+    ["slogan", "slogan", "a short line that people remember, often from one campaign", ""],
+    ["tone of voice", "tón komunikace značky", "the way a brand speaks, for example friendly or serious", ""],
+    ["mascot", "maskot", "a character that represents a brand", ""],
+    ["trademark", "ochranná známka", "a name or sign that is protected by law", "O"],
+    ["packaging", "obal, balení", "the box, bottle or bag of a product and its design", "M"],
+    ["sonic branding", "zvuková identita značky", "sounds and music that belong to a brand", "M"]
+  ]],
+  ["Reklama a kreativa", [
+    ["advertising", "reklama jako obor a činnost", "paid messages that promote a product, brand or idea", "OPM"],
+    ["advertisement (ad, advert)", "jedna konkrétní reklama", "one poster, spot, banner or other piece of advertising", "M"],
+    ["commercial", "reklamní spot", "an ad on TV or radio", "M"],
+    ["campaign", "kampaň", "a planned series of activities with one goal and one main idea", "X"],
+    ["above the line (ATL)", "nadlinková komunikace", "advertising in mass media such as TV, radio, press and outdoor", "M"],
+    ["below the line (BTL)", "podlinková komunikace", "activities outside mass media, such as events, sampling or direct mail", "M"],
+    ["integrated marketing communications (IMC)", "integrovaná marketingová komunikace", "using all channels together so that they tell one story", "OM"],
+    ["creative brief", "kreativní zadání", "a short document that tells the creative team what the ad must do", ""],
+    ["big idea", "hlavní kreativní nápad", "the one strong idea behind a whole campaign", ""],
+    ["creative strategy", "kreativní strategie", "how a message turns into words, pictures and sounds", "O"],
+    ["creative (noun)", "kreativa, hotový reklamní materiál", "the finished ad that people see or hear", "X"],
+    ["copy", "reklamní text", "the words in an ad", "M"],
+    ["copywriter", "copywriter, textař", "a person who writes the words in ads", "M"],
+    ["art director", "art director, výtvarník kampaně", "a person who decides how an ad looks", ""],
+    ["headline", "titulek", "the biggest line of text in an ad", ""],
+    ["body copy", "hlavní text reklamy", "the longer text under the headline", ""],
+    ["call to action (CTA)", "výzva k akci", "words that tell people what to do next, for example “Order now”", ""],
+    ["claim", "tvrzení o produktu (česky se tak říká i sloganu)", "a statement about a product, for example “kills 99% of bacteria”", "M"],
+    ["storyboard", "storyboard, obrázkový scénář", "drawings that show an ad scene by scene", "M"],
+    ["animatic", "animatik", "a simple moving version of a storyboard, used for testing", "M"],
+    ["script", "scénář", "the text of a spot with words, pictures and sounds", ""],
+    ["voice-over", "komentář mimo obraz", "a voice that we hear but do not see who is speaking", ""],
+    ["jingle", "znělka", "a short tune that belongs to a brand", "M"],
+    ["packshot", "packshot, záběr na produkt", "a clear picture of the product, often at the end of a spot", "M"],
+    ["product placement", "umístění produktu do filmu nebo pořadu", "showing a product in a film, series or programme", "M"],
+    ["testimonial", "svědectví zákazníka", "a real customer says that the product works", ""],
+    ["celebrity endorsement", "doporučení známou osobností", "a famous person supports a product", ""],
+    ["comparative advertising", "srovnávací reklama", "an ad that compares a product with a competitor", "O"],
+    ["informative advertising", "informativní reklama", "an ad that explains something new", "O"],
+    ["persuasive advertising", "přesvědčovací reklama", "an ad that wants people to choose one brand", "O"],
+    ["reminder advertising", "připomínací reklama", "an ad that keeps a well-known brand in people's minds", "O"],
+    ["institutional advertising", "institucionální reklama", "an ad for the whole organisation, without selling one product", "O"],
+    ["emotional appeal", "emocionální apel", "a message that works with feelings", "O"],
+    ["rational appeal", "racionální apel", "a message that works with facts and benefits", "O"],
+    ["fear appeal", "apel na strach", "a message that shows what can go wrong", "O"],
+    ["humour appeal", "humorný apel", "a message that makes people laugh", ""],
+    ["hard sell", "agresivní prodejní styl", "a direct and strong push to buy now", "M"],
+    ["soft sell", "nenásilný prodejní styl", "a gentle way of selling that builds a good feeling", ""],
+    ["puffery", "reklamní nadsázka", "big claims that nobody takes literally, for example “the best coffee in the world”", "O"],
+    ["misleading advertising", "klamavá reklama", "an ad that makes people believe something that is not true", "M"],
+    ["teaser", "teaser, upoutávka", "a short ad that makes people curious and does not tell everything", "M"],
+    ["native advertising", "nativní reklama", "a paid message that looks like the content around it", "MX"],
+    ["advertorial", "placený článek, PR článek", "an ad written like a newspaper or magazine article", ""],
+    ["public service announcement (PSA)", "osvětové sdělení", "a message that informs or protects people and sells nothing", "X"],
+    ["ambient media", "ambientní média", "ads in unusual places, for example on stairs or benches", "M"],
+    ["pretesting", "předběžné testování reklamy", "checking an ad with people before the campaign starts", "O"],
+    ["copy testing", "testování reklamy", "research that shows if people understand and remember an ad", "M"],
+    ["clutter", "reklamní přesycenost", "too many ads in one place, so people stop noticing them", "M"],
+    ["wear-out", "opotřebování reklamy", "an ad loses its effect because people have seen it too often", "M"],
+    ["gender stereotype", "genderový stereotyp", "a simplified idea of what women and men are like", ""],
+    ["femvertising", "reklama posilující ženy", "advertising that supports women and questions stereotypes", ""]
+  ]],
+  ["Média a plánování", [
+    ["medium, media (plural)", "médium, média", "a channel that carries a message: one medium, two media", "OM"],
+    ["mass media", "masová média", "media that reach very many people, such as TV or radio", ""],
+    ["media mix", "mediální mix", "the combination of media used in one campaign", "M"],
+    ["media plan", "mediální plán", "a plan of where, when and how often the ad will appear", "MX"],
+    ["media planner", "plánovač médií", "a person who decides where and when ads will run", "M"],
+    ["media buying", "nákup médií", "getting space and time for ads at a good price", "M"],
+    ["media agency", "mediální agentura", "a company that plans and buys media for clients", "M"],
+    ["reach", "zásah", "how many different people see the ad at least once", "OMX"],
+    ["frequency", "frekvence", "how many times one person sees the ad on average", "OMX"],
+    ["effective frequency", "efektivní frekvence", "how many times people need to see an ad before it works", "M"],
+    ["impression", "imprese, zobrazení", "one showing of an ad", "OMX"],
+    ["gross rating point (GRP)", "GRP, kumulovaná sledovanost", "a number for the total weight of a campaign: reach in percent × average frequency", "MX"],
+    ["target rating point (TRP)", "TRP, sledovanost v cílové skupině", "the same as GRP, but counted only in your target group", "M"],
+    ["opportunity to see (OTS)", "příležitost vidět reklamu", "a chance that a person could see the ad", "M"],
+    ["affinity", "afinita", "how well a medium fits your target group compared with the whole population", "M"],
+    ["rating", "sledovanost", "the percentage of a group that watches a programme", "MX"],
+    ["audience share", "podíl na publiku", "the percentage of people watching TV at that time who watch one channel", "MX"],
+    ["share of voice (SOV)", "podíl na reklamní komunikaci", "how much of all advertising in a category belongs to your brand", "M"],
+    ["prime time", "hlavní vysílací čas", "the hours when most people watch TV", "M"],
+    ["daypart", "denní časové pásmo", "a part of the day in TV or radio planning", "M"],
+    ["continuity", "průběžné nasazení", "advertising all the time at the same level", "O"],
+    ["flighting", "nasazení ve vlnách", "periods with a lot of ads and periods with none", "O"],
+    ["pulsing", "kombinace průběžného a vlnového nasazení", "a low level of ads all year with stronger periods", "O"],
+    ["cost per thousand (CPT, CPM)", "cena za tisíc zobrazení", "the price for showing an ad one thousand times", "MX"],
+    ["cost per point (CPP)", "cena za jeden ratingový bod", "the price for one GRP", "MX"],
+    ["paid media", "placená média", "space or time that you pay for", ""],
+    ["owned media", "vlastní média", "channels that belong to you, such as your website or newsletter", ""],
+    ["earned media", "získaná média, publicita zdarma", "what other people say and write about you without payment", ""],
+    ["out-of-home (OOH)", "venkovní reklama", "ads that people meet outside their homes", "M"],
+    ["digital out-of-home (DOOH)", "digitální venkovní reklama", "screens with ads in streets, shops or stations", "MX"],
+    ["billboard", "billboard", "a large outdoor advertising board", "M"],
+    ["circulation", "náklad", "how many copies of a newspaper or magazine are printed or sold", "M"],
+    ["readership", "čtenost", "how many people read a newspaper or magazine", "M"],
+    ["linear TV", "lineární vysílání", "TV that you watch at the time when it is broadcast", "MX"],
+    ["video on demand (VOD)", "video na vyžádání", "programmes that you can start whenever you want", "MX"],
+    ["connected TV (CTV)", "televize připojená k internetu", "a TV set that is connected to the internet", "MX"],
+    ["sponsorship", "sponzoring", "paying to connect your brand with an event, team or programme", "M"],
+    ["barter", "barter, výměna za protislužbu", "paying with products or services instead of money", "M"]
+  ]],
+  ["Digitál a sociální sítě", [
+    ["digital marketing", "digitální marketing", "promotion on the web, in apps, in e-mail and on social media", "O"],
+    ["e-commerce", "internetový obchod", "buying and selling on the internet", "M"],
+    ["social media", "sociální sítě", "apps and websites where people share and discuss content", "M"],
+    ["organic reach", "organický zásah", "how many people see your post without paid support", "M"],
+    ["paid social", "placená reklama na sociálních sítích", "ads that you pay for on social media", ""],
+    ["feed", "feed, proud příspěvků", "the list of posts that you scroll through", ""],
+    ["algorithm", "algoritmus", "rules that decide which content you see", ""],
+    ["engagement", "zapojení publika", "likes, comments, shares and other reactions", "O"],
+    ["engagement rate", "míra zapojení", "the share of people who react to your content", ""],
+    ["follower", "sledující", "a person who follows a profile", "M"],
+    ["hashtag", "hashtag", "a word with # that connects posts on the same topic", "M"],
+    ["influencer", "influencer, influencerka", "a person whose opinions and posts can change what followers think or buy", "M"],
+    ["user-generated content (UGC)", "obsah vytvořený uživateli", "pictures, videos and texts made by ordinary people", "MX"],
+    ["viral marketing", "virální marketing", "content that people share quickly with each other", "M"],
+    ["community management", "správa komunity", "talking with followers and taking care of the discussion", "M"],
+    ["social listening", "sledování zmínek na sítích", "watching what people say about a brand online", ""],
+    ["content marketing", "obsahový marketing", "winning people with useful or interesting content", "OM"],
+    ["podcast", "podcast", "an audio programme that you can play anytime", "M"],
+    ["newsletter", "newsletter", "a regular e-mail with news from a company", "M"],
+    ["e-mail marketing", "e-mailový marketing", "sending offers and news to people who agreed to get them", "O"],
+    ["opt-in", "souhlas se zasíláním", "when a person actively agrees to receive messages", ""],
+    ["open rate", "míra otevření", "the share of people who open your e-mail", ""],
+    ["website traffic", "návštěvnost webu", "the number of visits to a website", "M"],
+    ["unique user", "unikátní návštěvník", "one person counted once, even after more visits", "MX"],
+    ["page view", "zobrazení stránky", "one loading of a web page", "M"],
+    ["bounce rate", "míra okamžitého opuštění", "the share of people who leave after seeing only one page", "OM"],
+    ["landing page", "vstupní stránka kampaně", "the page where people arrive after clicking an ad", "X"],
+    ["user experience (UX)", "uživatelský zážitek z webu nebo aplikace", "how easy and pleasant it is to use a website or app", ""],
+    ["lead", "lead, kontakt na možného zákazníka", "a person who showed interest and left a contact", "M"],
+    ["conversion", "konverze", "the moment when a visitor does what you want, for example buys", "MX"],
+    ["conversion rate", "konverzní poměr", "the share of visitors who do what you want", "OM"],
+    ["click-through rate (CTR)", "míra prokliku", "the share of people who click after seeing an ad", "MX"],
+    ["cost per click (CPC)", "cena za proklik", "what you pay for one click", "OMX"],
+    ["cost per action (CPA)", "cena za akci", "what you pay for one result, for example one order", "MX"],
+    ["return on ad spend (ROAS)", "návratnost výdajů na reklamu", "income from ads divided by the money spent on them", "O"],
+    ["search engine optimisation (SEO)", "optimalizace pro vyhledávače", "changing a website so that people find it easily in search", "M"],
+    ["search engine marketing (SEM)", "marketing ve vyhledávačích", "getting visitors from search engines, mainly through paid ads", "M"],
+    ["keyword", "klíčové slovo", "a word that people type into a search engine", "M"],
+    ["display advertising", "display reklama, bannery", "picture ads on websites", "X"],
+    ["banner", "banner", "a picture ad on a website", "MX"],
+    ["pop-up", "vyskakovací okno", "a window that suddenly opens over the page", "MX"],
+    ["cookie", "cookie", "a small file that helps a website remember you", "MX"],
+    ["third-party cookie", "cookie třetí strany", "a cookie from another company that follows you across websites", "X"],
+    ["first-party data", "vlastní data o zákaznících", "data that a company collects directly from its customers", "X"],
+    ["retargeting (remarketing)", "retargeting, opakované oslovení", "showing ads to people who have already visited your website", "MX"],
+    ["lookalike audience", "podobné publikum", "new people who are similar to your current customers", "MX"],
+    ["programmatic buying", "programatický nákup", "buying ad space automatically with software", "MX"],
+    ["real-time bidding (RTB)", "aukce v reálném čase", "an automatic auction for ad space that takes less than a second", "MX"],
+    ["demand-side platform (DSP)", "nákupní platforma pro zadavatele", "software that advertisers use to buy ad space", "MX"],
+    ["supply-side platform (SSP)", "prodejní platforma pro média", "software that publishers use to sell ad space", "MX"],
+    ["viewability", "viditelnost reklamy", "whether an ad had a real chance to be seen on the screen", "MX"],
+    ["attribution", "atribuce, přiřazení zásluh kanálům", "deciding which ad or channel led to the sale", "X"],
+    ["click fraud", "podvodné prokliky", "false clicks that only waste the advertiser's money", "M"],
+    ["ad blocker", "blokátor reklamy", "a program that hides ads", ""],
+    ["brand safety", "bezpečné prostředí pro značku", "keeping ads away from content that could harm the brand", ""],
+    ["generative AI", "generativní umělá inteligence", "software that creates texts, pictures or videos from instructions", ""]
+  ]],
+  ["PR a firemní komunikace", [
+    ["public relations (PR)", "vztahy s veřejností", "building trust and understanding between an organisation and the public", "OMP"],
+    ["corporate communication", "firemní komunikace", "all communication of a company, inside and outside", ""],
+    ["internal communication", "interní komunikace", "communication between a company and its employees", ""],
+    ["stakeholder", "zainteresovaná strana", "anyone who can influence an organisation or is influenced by it", ""],
+    ["the public, publics", "veřejnost, skupiny veřejnosti", "groups of people that matter to an organisation", "P"],
+    ["media relations", "vztahy s médii", "working with journalists in a long and fair relationship", "P"],
+    ["press release", "tisková zpráva", "an official text that a company sends to journalists", ""],
+    ["press conference", "tisková konference", "a meeting where journalists can ask questions", ""],
+    ["press kit", "balíček materiálů pro novináře", "texts, photos and facts prepared for journalists", ""],
+    ["spokesperson", "mluvčí", "a person who officially speaks for an organisation", ""],
+    ["publicity", "publicita", "attention from the media that you do not pay for", "OP"],
+    ["news value", "zpravodajská hodnota", "what makes a story interesting for journalists", ""],
+    ["embargo", "embargo na zveřejnění", "a request not to publish information before a certain time", ""],
+    ["boilerplate", "standardní odstavec o firmě", "a short text about the company at the end of a press release", ""],
+    ["media monitoring", "monitoring médií", "following what the media say about you", "M"],
+    ["reputation", "pověst", "what people generally think about a person or company", ""],
+    ["reputation management", "správa pověsti", "protecting and improving the reputation of an organisation", "P"],
+    ["crisis communication", "krizová komunikace", "what you say and do when something goes wrong", "MP"],
+    ["issues management", "řízení problémových témat", "noticing problems early, before they become a crisis", "P"],
+    ["goodwill", "dobré jméno, přízeň", "a friendly feeling that people have towards a company", "P"],
+    ["community relations", "vztahy s místní komunitou", "good relationships with people who live near the company", "P"],
+    ["public affairs", "public affairs, vztahy s veřejnou správou", "communication with politicians, offices and institutions", "OP"],
+    ["lobbying", "lobbing", "trying to influence laws and decisions", "OP"],
+    ["event", "akce, událost", "a planned happening that brings people and a brand together", "MP"],
+    ["propaganda", "propaganda", "one-sided communication that wants to control what people think", "MP"],
+    ["advertising value equivalency (AVE)", "AVE, převod publicity na cenu reklamy", "an old and criticised way to measure PR by the price of ads", ""]
+  ]],
+  ["Teorie komunikace a sémiotika", [
+    ["sender", "odesílatel", "the person or organisation that starts the communication", "O"],
+    ["receiver", "příjemce", "the person who gets the message", "O"],
+    ["message", "sdělení", "what you want to say", "M"],
+    ["channel", "komunikační kanál", "the way a message travels, for example a poster or a post", "O"],
+    ["encoding", "kódování", "turning an idea into words, pictures or sounds", "OS"],
+    ["decoding", "dekódování", "how the receiver understands the message", "OS"],
+    ["noise", "šum", "anything that makes a message harder to understand", "O"],
+    ["feedback", "zpětná vazba", "the reaction of the receiver", "O"],
+    ["agenda-setting", "nastolování agendy", "the media influence which topics people think about", "C"],
+    ["framing", "rámcování", "choosing what to show and how, so that people see a topic in a certain way", ""],
+    ["priming", "priming, aktivace souvislostí", "earlier information changes how people judge the next one", ""],
+    ["gatekeeping", "gatekeeping, výběr zpráv", "deciding which information gets to the public and which does not", ""],
+    ["opinion leader", "názorový vůdce", "a person whose opinion others respect and follow", "C"],
+    ["two-step flow", "dvoustupňový tok komunikace", "the idea that media first influence opinion leaders and they influence others", "C"],
+    ["uses and gratifications", "teorie užití a uspokojení", "the idea that people choose media to meet their own needs", "C"],
+    ["spiral of silence", "spirála mlčení", "people with a minority opinion stay quiet because they are afraid of being alone", "C"],
+    ["cultivation theory", "kultivační teorie", "the idea that watching a lot of TV slowly changes how you see the world", "C"],
+    ["media literacy", "mediální gramotnost", "the ability to understand, judge and create media messages", ""],
+    ["semiotics", "sémiotika", "the study of signs and how they create meaning", "S"],
+    ["sign", "znak", "something that stands for something else", "S"],
+    ["signifier", "označující", "the form of a sign: the word, picture or sound", "S"],
+    ["signified", "označované", "the idea that the form brings to your mind", "S"],
+    ["icon", "ikon, ikonický znak", "a sign that looks like the thing it shows, for example a photo", "S"],
+    ["index", "index, indexový znak", "a sign that is connected with the thing, for example smoke and fire", "S"],
+    ["symbol", "symbol", "a sign that works only because people agreed on it, for example most words", "S"],
+    ["denotation", "denotace", "the basic, literal meaning", "S"],
+    ["connotation", "konotace", "extra meanings and feelings that come with a sign", "S"],
+    ["myth (Barthes)", "mýtus", "cultural ideas that look natural and obvious, although people created them", "S"],
+    ["code", "kód", "a system of rules that helps us read signs", "S"],
+    ["paradigm", "paradigma", "a set of possible signs from which one is chosen", "S"],
+    ["syntagm", "syntagma", "signs put together into one whole, for example a sentence or a picture", "S"],
+    ["metaphor", "metafora", "describing one thing as if it were another", "S"],
+    ["metonymy", "metonymie", "using something closely connected in place of the thing itself", "S"],
+    ["intertextuality", "intertextualita", "when one text refers to another text", "S"],
+    ["representation", "reprezentace, zobrazení", "how media show people, places or ideas", "S"],
+    ["archetype", "archetyp", "a typical character or pattern that people know from many stories", ""],
+    ["stereotype", "stereotyp", "a simple and fixed idea about a group of people", ""],
+    ["narrative", "narativ, vyprávění", "a way of telling events as a story", ""],
+    ["character", "postava", "a person or figure in a story or an ad", ""]
+  ]],
+  ["Prodej a práce v agentuře", [
+    ["distribution channel", "distribuční cesta", "the way a product gets from the maker to the customer", "O"],
+    ["retailer", "maloobchodník", "a shop or company that sells to final customers", "M"],
+    ["wholesaler", "velkoobchodník", "a company that buys a lot and sells to shops", "O"],
+    ["point of sale (POS)", "místo prodeje", "the place where people pay or decide to buy", "M"],
+    ["merchandising", "merchandising, práce s vystavením zboží", "placing products in a shop so that people notice and buy them", "M"],
+    ["sales promotion", "podpora prodeje", "short activities that help to sell more now, for example a discount", "OM"],
+    ["sampling", "rozdávání vzorků", "giving people a small free product to try", "M"],
+    ["coupon", "slevový kupon", "a paper or code that gives you a lower price", "O"],
+    ["buy one, get one free (BOGO)", "dva za cenu jednoho", "an offer where the second product costs nothing", "O"],
+    ["bundle pricing", "zvýhodněný balíček", "selling more products together for a lower price", "O"],
+    ["loss leader", "zboží pod cenou pro přilákání zákazníků", "a product sold very cheaply to bring people into the shop", "M"],
+    ["price skimming", "sbírání smetany", "starting with a high price and lowering it later", "O"],
+    ["penetration pricing", "průniková cena", "starting with a low price to win customers quickly", "O"],
+    ["charm pricing", "baťovská cena", "a price that ends in nine, for example 99 crowns", ""],
+    ["cross-selling", "křížový prodej", "offering something that goes with the product, for example a case with a phone", "M"],
+    ["upselling", "nabídka dražší varianty", "offering a better and more expensive version", "M"],
+    ["direct marketing", "přímý marketing", "speaking directly to chosen people and asking for a reaction", "OM"],
+    ["personal selling", "osobní prodej", "one person sells to another face to face", "O"],
+    ["push strategy", "strategie tlaku", "pushing a product to shops and customers", "O"],
+    ["pull strategy", "strategie tahu", "making people want the product so much that they ask for it", "O"],
+    ["advertising agency", "reklamní agentura", "a company that creates advertising for clients", "M"],
+    ["client", "klient, zadavatel", "the company that pays the agency", "M"],
+    ["account manager", "account manager, kontakt pro klienta", "a person who looks after the client in an agency", ""],
+    ["strategist (planner)", "stratég", "a person who finds the right direction before the creative work starts", ""],
+    ["brief", "brief, zadání", "a short document with the task, goal, audience, budget and deadline", "M"],
+    ["debrief", "potvrzení nebo upřesnění zadání", "the agency repeats the task in its own words", ""],
+    ["pitch", "výběrové řízení, prezentace nápadu", "presenting ideas to win a client", ""],
+    ["tender", "tendr, výběrové řízení", "a formal competition for a contract", "M"],
+    ["brainstorming", "brainstorming", "a meeting where people say as many ideas as possible and do not judge them yet", "M"],
+    ["mood board", "moodboard, nástěnka nálady", "a collection of pictures and colours that shows a style", ""],
+    ["draft", "návrh, pracovní verze", "a version that is not finished yet", ""],
+    ["approval", "schválení", "when the client says yes", ""],
+    ["deliverable", "konkrétní výstup", "something that you must hand over, for example three posters", ""],
+    ["deadline", "termín odevzdání", "the last moment when the work must be ready", "M"],
+    ["budget", "rozpočet", "the money that you can spend", "M"],
+    ["retainer", "paušál", "a regular monthly payment for the agency", ""],
+    ["success fee", "odměna za výsledek", "extra money when the campaign reaches its goals", "M"],
+    ["agency commission", "agenturní provize", "a percentage that an agency gets from the media budget", "M"],
+    ["case study", "případová studie", "a short story of a campaign: problem, idea and results", "M"],
+    ["in-house", "interně, ve vlastní firmě", "done inside the company, without an agency", ""],
+    ["freelancer", "člověk na volné noze", "a person who works for different clients", ""]
+  ]]
+];
+const GSRC = { O: 'glOS', M: 'glMG', P: 'glPR', X: 'glMS', S: 'glCH', C: 'glME' };
+const GNAME = { O: 'OpenStax', M: 'MediaGuru', P: 'PRSA', X: 'Microsoft', S: 'Chandler', C: 'Media Effects' };
+Object.assign(SRC, {
+  glUMD: { t: 'Universal Marketing Dictionary', by: 'MASB ve spolupráci s AMA, ANA a MSI', u: 'https://marketing-dictionary.org/about-project/', kind: 'Slovník pojmů', lvl: 'B2+', w: 0, d: 'Oborový slovník s více než 1 800 hesly. Nejlepší místo na přesné odborné definice.', lic: 'Jen odkaz', used: 'Doporučený slovník' },
+  glOS: { t: 'Principles of Marketing: rejstřík a Key Terms', by: 'OpenStax', u: 'https://openstax.org/books/principles-marketing/pages/index', kind: 'Slovník pojmů', lvl: 'B2+', w: 0, d: 'Rejstřík učebnice. Každá kapitola má na konci seznam klíčových pojmů.', lic: 'Jen odkaz', used: 'Kde dohledat hesla se zkratkou OpenStax' },
+  glMG: { t: 'Mediální slovník', by: 'MediaGuru.cz, PHD', u: 'https://www.mediaguru.cz/slovnik-a-mediatypy/slovnik/', kind: 'Slovník pojmů', lvl: 'česky', w: 0, d: 'Český slovník médií a reklamy. Vysvětluje, jak se pojmy používají u nás.', lic: 'CC BY-NC-ND 4.0, jen odkaz', used: 'Kde dohledat hesla se zkratkou MediaGuru' },
+  glPR: { t: 'Glossary of Terms', by: 'PRSA, Public Relations Society of America', u: 'https://www.prsa.org/about/about-pr/glossary-of-terms', kind: 'Slovník pojmů', lvl: 'B2+', w: 0, d: 'Základní pojmy public relations od americké oborové asociace.', lic: 'Jen odkaz', used: 'Kde dohledat hesla se zkratkou PRSA' },
+  glMS: { t: 'Online advertising and ad tech glossary', by: 'Microsoft Learn, Xandr', u: 'https://learn.microsoft.com/en-us/xandr/industry-reference/online-advertising-and-ad-tech-glossary', kind: 'Slovník pojmů', lvl: 'C1', w: 0, d: 'Podrobný slovník online reklamy a programatického nákupu.', lic: 'Jen odkaz', used: 'Kde dohledat hesla se zkratkou Microsoft' },
+  glCH: { t: 'Semiotics: The Basics', by: 'Daniel Chandler, Routledge', u: 'https://www.routledge.com/Semiotics-The-Basics/Chandler/p/book/9781041016113', kind: 'Slovník pojmů', lvl: 'C1', w: 0, d: 'Známý úvod do sémiotiky se slovníčkem: znak, denotace, konotace, mýtus, intertextualita. Kniha je placená, zkus knihovnu.', lic: 'Jen odkaz', used: 'Kde dohledat hesla se zkratkou Chandler' },
+  glME: { t: '2.2 Media Effects Theories', by: 'Media Studies, University of Washington Pressbooks', u: 'https://uw.pressbooks.pub/mediacriticalapproaches/chapter/2-2/', kind: 'Slovník pojmů', lvl: 'B2+', w: 0, d: 'Teorie účinků médií: agenda-setting, spirála mlčení, kultivační teorie a další.', lic: 'CC BY-NC-SA 4.0', used: 'Kde dohledat hesla se zkratkou Media Effects' }
+});
+/* ===== HRY: IDIOMY =====
+   [idiom, význam, doslovný nesmysl, falešná stopa, česky, příklad] */
+const IDI = [
+ [
+  "At the meeting",
+  "Na poradě",
+  [
+   [
+    "touch base",
+    "talk for a short time to check how things are going",
+    "meet the whole team at a baseball field on Friday",
+    "finish the first version and send it to the client",
+    "krátce se spojit",
+    "Let's touch base on Friday."
+   ],
+   [
+    "be on the same page",
+    "understand and agree about something",
+    "read the same book together",
+    "write one document at the same time",
+    "mít v tom jasno a shodnout se",
+    "Before we call the client, let's make sure we are on the same page."
+   ],
+   [
+    "think outside the box",
+    "look for a new and creative solution",
+    "take all your ideas out of a big paper box",
+    "follow the client's brief word for word",
+    "myslet neotřele",
+    "The brief is boring, so we have to think outside the box."
+   ],
+   [
+    "get the ball rolling",
+    "start something",
+    "play football at lunch",
+    "give your work to another person",
+    "rozjet to",
+    "I'll write the first draft to get the ball rolling."
+   ],
+   [
+    "play devil's advocate",
+    "argue against an idea to test it",
+    "be the rudest person in the room",
+    "defend a bad client",
+    "dělat ďáblova advokáta",
+    "Let me play devil's advocate. Why should anybody share this video?"
+   ],
+   [
+    "the elephant in the room",
+    "a big problem that nobody wants to mention",
+    "a very large toy that the client gave the agency",
+    "the most important person at the meeting",
+    "zjevný problém, o kterém se mlčí",
+    "The elephant in the room is the budget. We don't have any."
+   ],
+   [
+    "read the room",
+    "notice how other people feel and react to it",
+    "look for the exit sign and the room number",
+    "read your notes aloud so that everybody can hear",
+    "vycítit náladu",
+    "He told three jokes about the client's logo. He can't read the room."
+   ],
+   [
+    "cut to the chase",
+    "get to the important part",
+    "run after a taxi with scissors",
+    "make the meeting longer",
+    "jít rovnou k věci",
+    "We have five minutes, so I'll cut to the chase."
+   ],
+   [
+    "agree to disagree",
+    "accept that you have different opinions and move on",
+    "say yes and no at the same time, very loudly",
+    "ask the boss to decide which one of you is right",
+    "shodnout se na tom, že se neshodneme",
+    "You love the green one, I love the red one. Let's agree to disagree."
+   ]
+  ]
+ ],
+ [
+  "Time and deadlines",
+  "Čas a termíny",
+  [
+   [
+    "at the eleventh hour",
+    "at the last possible moment",
+    "exactly at 11 a.m.",
+    "after eleven hours of work",
+    "za pět minut dvanáct",
+    "The client changed the headline at the eleventh hour."
+   ],
+   [
+    "burn the midnight oil",
+    "work late into the night",
+    "forget to switch off the oven",
+    "pay too much for energy",
+    "pracovat dlouho do noci",
+    "We burned the midnight oil before the pitch."
+   ],
+   [
+    "against the clock",
+    "with very little time",
+    "next to the office clock",
+    "in the wrong order",
+    "o závod s časem",
+    "The team is working against the clock to finish the spot."
+   ],
+   [
+    "put something on the back burner",
+    "leave something for later because it is less important",
+    "cook lunch for the whole team in the office kitchen",
+    "tell everybody that something is suddenly very urgent",
+    "odložit na později",
+    "The newsletter is on the back burner until the campaign starts."
+   ],
+   [
+    "ahead of the curve",
+    "doing something before others do it",
+    "driving too fast on a very bad road",
+    "a little better than it was last year",
+    "o krok napřed",
+    "Their first podcast was in 2010. They were ahead of the curve."
+   ],
+   [
+    "in the long run",
+    "over a long period of time",
+    "during a marathon",
+    "after a long meeting",
+    "z dlouhodobého hlediska",
+    "Cheap ads can cost the brand a lot in the long run."
+   ],
+   [
+    "hit the ground running",
+    "start working quickly and well from the first day",
+    "fall down in front of the office on your first day",
+    "arrive late because you missed the bus",
+    "naskočit do toho hned naplno",
+    "Ella hit the ground running. She brought coffee in her first hour."
+   ],
+   [
+    "call it a day",
+    "stop working for today",
+    "write the date in the calendar",
+    "plan the next day",
+    "pro dnešek to zabalit",
+    "It's half past seven. Let's call it a day."
+   ],
+   [
+    "the clock is ticking",
+    "there is not much time left",
+    "somebody should switch off the alarm",
+    "the meeting has just started",
+    "čas běží",
+    "The clock is ticking and we still don't have a slogan."
+   ]
+  ]
+ ],
+ [
+  "Money and business",
+  "Peníze a obchod",
+  [
+   [
+    "cost an arm and a leg",
+    "be very expensive",
+    "need a doctor",
+    "be difficult to carry",
+    "stát majlant",
+    "An ad during the final costs an arm and a leg."
+   ],
+   [
+    "break even",
+    "make no profit and no loss",
+    "break something into two equal parts",
+    "make a big profit",
+    "být na nule",
+    "We need to sell 900 boxes to break even."
+   ],
+   [
+    "the bottom line",
+    "the most important fact or the final result",
+    "the last row of seats in a cinema near the exit",
+    "the small text at the end of a contract",
+    "to podstatné, konečný výsledek",
+    "The bottom line is that people didn't understand the ad."
+   ],
+   [
+    "a ballpark figure",
+    "a rough number",
+    "a statue at a stadium",
+    "an exact final price",
+    "hrubý odhad",
+    "Can you give me a ballpark figure for three posters?"
+   ],
+   [
+    "think big",
+    "have ambitious plans",
+    "order a larger desk",
+    "spend more than you have",
+    "myslet ve velkém",
+    "We are a small agency, but we think big."
+   ],
+   [
+    "corner the market",
+    "control almost all sales of something",
+    "open a small shop on the corner of a street",
+    "sell your product cheaper than other companies",
+    "ovládnout trh",
+    "They want to corner the market in green tea."
+   ],
+   [
+    "sell like hot cakes",
+    "sell very quickly",
+    "be good only when it is warm",
+    "be popular only in winter",
+    "jít na dračku",
+    "The red edition is selling like hot cakes."
+   ],
+   [
+    "money for old rope",
+    "easy money for very little work",
+    "the price of something in a strange second-hand shop",
+    "a bad investment",
+    "snadno vydělané peníze",
+    "Changing one word for that price? That's money for old rope."
+   ],
+   [
+    "in the red",
+    "losing money or owing money",
+    "dressed for a Devítka party",
+    "selling very well",
+    "v červených číslech",
+    "The shop has been in the red since March."
+   ]
+  ]
+ ],
+ [
+  "Ideas and creativity",
+  "Nápady a kreativa",
+  [
+   [
+    "a lightbulb moment",
+    "a sudden good idea",
+    "time to change the lamp",
+    "a photo with a flash",
+    "náhlý nápad, osvícení",
+    "I had a lightbulb moment in the shower."
+   ],
+   [
+    "back to the drawing board",
+    "start again because the first plan failed",
+    "go back to art school and buy new pencils",
+    "show the client the same picture once more",
+    "zpátky na začátek",
+    "The client hates all three ideas. Back to the drawing board."
+   ],
+   [
+    "grab attention",
+    "make people notice you",
+    "steal something small",
+    "ask an easy question",
+    "upoutat pozornost",
+    "The first three seconds must grab attention."
+   ],
+   [
+    "word of mouth",
+    "information that people tell each other",
+    "a monthly newsletter for dentists and their patients",
+    "a very long speech by a manager",
+    "šeptanda, doporučení známých",
+    "The café has no ads. People know it by word of mouth."
+   ],
+   [
+    "go viral",
+    "spread very quickly online",
+    "catch a cold at work",
+    "get a computer virus",
+    "začít se rychle šířit na síti",
+    "Nobody can promise that a video will go viral."
+   ],
+   [
+    "ring a bell",
+    "sound familiar",
+    "ask the waiter for the bill",
+    "start a lesson",
+    "být povědomý",
+    "The name rings a bell, but I can't remember the product."
+   ],
+   [
+    "hit the nail on the head",
+    "say exactly the right thing",
+    "have an accident at home",
+    "repeat something too often",
+    "trefit hřebíček na hlavičku",
+    "“People don't want a drill, they want a shelf.” You hit the nail on the head."
+   ],
+   [
+    "kill your darlings",
+    "remove parts that you love but the work doesn't need",
+    "end all the office romances before the Christmas party",
+    "fire the best people in your team to save money",
+    "umět vyškrtnout i to, co se ti líbí",
+    "It's a beautiful sentence, but nobody needs it. Kill your darlings."
+   ],
+   [
+    "a blank canvas",
+    "a situation where you can create anything",
+    "a very clean white T-shirt without any coffee on it",
+    "an ad where somebody forgot the logo",
+    "čistý list",
+    "The brand is new, so we have a blank canvas."
+   ]
+  ]
+ ],
+ [
+  "Problems and disasters",
+  "Problémy a průšvihy",
+  [
+   [
+    "drop the ball",
+    "make a mistake because you didn't do your job",
+    "play basketball very badly at a company event",
+    "finish a project earlier than you promised",
+    "něco zanedbat a pokazit",
+    "We dropped the ball and the poster has the wrong date."
+   ],
+   [
+    "a wake-up call",
+    "an event that shows you must change something",
+    "the sound of the alarm in your phone at six",
+    "a client who always phones you too early in the morning",
+    "varovný signál",
+    "The bad reviews were a wake-up call for the company."
+   ],
+   [
+    "bite off more than you can chew",
+    "take on more than you can manage",
+    "order the biggest pizza",
+    "talk too fast",
+    "vzít si příliš velké sousto",
+    "Five campaigns at once? I think we bit off more than we can chew."
+   ],
+   [
+    "a storm in a teacup",
+    "a lot of excitement about something small",
+    "very bad weather on a rainy Tuesday in Zlín",
+    "a serious crisis that can close a company",
+    "bouře ve sklenici vody",
+    "Two angry comments are not a crisis. It's a storm in a teacup."
+   ],
+   [
+    "add fuel to the fire",
+    "make a bad situation worse",
+    "go to a petrol station",
+    "give people more energy",
+    "přilévat olej do ohně",
+    "Deleting the comments only added fuel to the fire."
+   ],
+   [
+    "damage control",
+    "work that limits the harm after a mistake",
+    "checking broken parcels at the post office every day",
+    "planning a campaign that is a little risky",
+    "minimalizace škod",
+    "After that tweet, the PR team did damage control all night."
+   ],
+   [
+    "it's not rocket science",
+    "it is not difficult",
+    "our client does not sell rockets",
+    "nobody has proved it yet",
+    "není to žádná věda",
+    "Write a clear headline. It's not rocket science."
+   ],
+   [
+    "pass the buck",
+    "move the responsibility to somebody else",
+    "give one dollar to the colleague next to you",
+    "save a little money for the next campaign",
+    "hodit odpovědnost na někoho jiného",
+    "It was our mistake, so let's not pass the buck."
+   ],
+   [
+    "learn the ropes",
+    "learn how a job is done",
+    "go climbing with the team",
+    "remember the rules of a game",
+    "zaučit se",
+    "In the first month, a trainee learns the ropes."
+   ]
+  ]
+ ],
+ [
+  "Office jargon",
+  "Kancelářská hantýrka",
+  [
+   [
+    "low-hanging fruit",
+    "easy tasks or results that you can get first",
+    "healthy snacks that you can find in the office kitchen",
+    "ideas that are cheap and have bad quality",
+    "nejsnazší výsledky, kterými začít",
+    "Let's start with the low-hanging fruit and fix the old links."
+   ],
+   [
+    "circle back",
+    "return to a topic later",
+    "walk around the table",
+    "repeat the question at once",
+    "vrátit se k tomu později",
+    "I don't know yet. Can I circle back to you tomorrow?"
+   ],
+   [
+    "move the needle",
+    "make a real difference",
+    "repair a sweater",
+    "change the time of a meeting",
+    "přinést viditelný posun",
+    "A new font won't move the needle. We need a better idea."
+   ],
+   [
+    "a deep dive",
+    "a detailed look at something",
+    "a team trip to the swimming pool",
+    "a quick check of the main numbers",
+    "podrobný rozbor",
+    "Next week we'll do a deep dive into the survey results."
+   ],
+   [
+    "take it offline",
+    "discuss it later, outside this meeting",
+    "switch off the internet in the whole building",
+    "delete a post because people don't like it",
+    "probrat to mimo poradu",
+    "That's interesting, but let's take it offline."
+   ],
+   [
+    "bandwidth",
+    "time and energy for more work",
+    "the speed of the office wifi",
+    "the size of a banner",
+    "kapacita, volný čas na další práci",
+    "I'd love to help, but I don't have the bandwidth this week."
+   ],
+   [
+    "loop someone in",
+    "include someone in the communication",
+    "tie a colleague to a chair",
+    "play the same song again and again",
+    "přibrat někoho do komunikace",
+    "Let's loop Nina in before we change the name."
+   ],
+   [
+    "a win-win situation",
+    "a situation that is good for both sides",
+    "winning the lottery twice in the same week",
+    "a competition that is very easy to win",
+    "situace výhodná pro obě strany",
+    "They get free tea and we get photos. It's a win-win situation."
+   ],
+   [
+    "an elevator pitch",
+    "a very short presentation of an idea",
+    "quiet music that plays in the lift of a big hotel",
+    "a long presentation with a lot of slides",
+    "představení nápadu za půl minuty",
+    "You have thirty seconds. Give me your elevator pitch."
+   ]
+  ]
+ ]
+];
+/* ===== HRY: KDO TO JE? =====
+   [id, jméno, roky, tři nápovědy, bio, česky, dílo, odkazy]. Fakta podle odkazovaných stránek. */
+const WHO = [
+ [
+  "ogilvy",
+  "David Ogilvy",
+  "1911–1999",
+  [
+   "Before advertising, this person worked in a hotel kitchen in Paris and sold cooking stoves from door to door.",
+   "This person wrote that the loudest noise in a new Rolls-Royce at 60 miles an hour comes from the electric clock.",
+   "The book Confessions of an Advertising Man made this person famous. A big agency still carries the same surname."
+  ],
+  "David Ogilvy was born in England. He worked in a hotel kitchen in Paris, sold stoves and did research for George Gallup. Then he opened an agency in New York. His ads had strong headlines and long, useful copy.",
+  "Jedno z nejznámějších jmen reklamy 20. století. Ukázal, že dobrý text stojí na znalosti produktu a na výzkumu.",
+  [
+   "Rolls-Royce: the headline about the electric clock",
+   "The man in the Hathaway shirt",
+   "Confessions of an Advertising Man (1963)",
+   "Ogilvy on Advertising (1983)"
+  ],
+  [
+   [
+    "https://en.wikipedia.org/wiki/David_Ogilvy_(businessman)",
+    "Wikipedia"
+   ],
+   [
+    "https://www.nytimes.com/1999/07/22/business/david-ogilvy-88-father-of-soft-sell-in-advertising-dies.html",
+    "The New York Times"
+   ]
+  ]
+ ],
+ [
+  "rykr",
+  "Zdeněk Rykr",
+  "1900–1940",
+  [
+   "This painter also worked for the National Theatre in Prague.",
+   "This person made advertising for Baťa, Čedok and Škoda.",
+   "The blue star on Orion chocolate is this artist's work."
+  ],
+  "Zdeněk Rykr was born in Chotěboř. He was a modern painter who also worked in advertising. He designed packaging for the Maršner chocolate company.",
+  "Malíř, který dělal reklamu. Jeho hvězdu z čokolády Orion zná v Česku skoro každý, jeho jméno málokdo.",
+  [
+   "Orion: the blue star",
+   "Kofila: the wrapper",
+   "advertising for Baťa and Škoda"
+  ],
+  [
+   [
+    "https://en.wikipedia.org/wiki/Zden%C4%9Bk_Rykr",
+    "Wikipedia"
+   ]
+  ]
+ ],
+ [
+  "polykoff",
+  "Shirley Polykoff",
+  "1908–1998",
+  [
+   "This person asked the agency to pay no more than 25,000 dollars a year.",
+   "In the 1950s, this copywriter helped to make hair colour normal for ordinary women.",
+   "The question “Does she… or doesn't she?” for the brand Clairol comes from this person."
+  ],
+  "Shirley Polykoff was born in Brooklyn and worked for the agency Foote, Cone & Belding. Her campaign for Clairol changed what people thought about coloured hair. The market grew from 25 to 200 million dollars a year.",
+  "Jedna dobře položená otázka proměnila celou kategorii. Mnohem méně známá, než by si zasloužila.",
+  [
+   "Clairol: “Does she… or doesn't she?” (1956)"
+  ],
+  [
+   [
+    "https://en.wikipedia.org/wiki/Shirley_Polykoff",
+    "Wikipedia"
+   ],
+   [
+    "https://www.nytimes.com/1998/06/08/nyregion/shirley-polykoff-90-ad-writer-whose-query-colored-a-nation.html",
+    "The New York Times"
+   ]
+  ]
+ ],
+ [
+  "rand",
+  "Paul Rand",
+  "1914–1996",
+  [
+   "Steve Jobs called this person the greatest living graphic designer.",
+   "This person wrote the book Thoughts on Design in 1947.",
+   "The IBM logo with stripes is this designer's work."
+  ],
+  "Paul Rand was born in Brooklyn. He designed logos that are so simple that you can draw them from memory. He also created the logo of NeXT, a company that Steve Jobs started.",
+  "Ukázal firmám, že logo je vážná věc. Jeho IBM používáme dodnes.",
+  [
+   "IBM (1956, stripes 1972)",
+   "Westinghouse (1960)",
+   "UPS (1961)",
+   "Thoughts on Design (1947)"
+  ],
+  [
+   [
+    "https://en.wikipedia.org/wiki/Paul_Rand",
+    "Wikipedia"
+   ],
+   [
+    "https://www.paulrand.design/",
+    "paulrand.design"
+   ]
+  ]
+ ],
+ [
+  "hopkins",
+  "Claude C. Hopkins",
+  "1866–1932",
+  [
+   "In 1907 this person reportedly earned 185,000 dollars a year.",
+   "This person tested headlines and used coupons to find out which ads really worked.",
+   "This person wrote the book Scientific Advertising and sold Pepsodent toothpaste."
+  ],
+  "Claude C. Hopkins was born in Michigan and worked for the agency Lord & Thomas. He measured his ads long before the internet. He always gave people a clear reason to buy.",
+  "Předchůdce dnešního A/B testování. Jeho kniha z roku 1923 se čte dodnes.",
+  [
+   "Scientific Advertising (1923)",
+   "My Life in Advertising (1927)",
+   "Pepsodent toothpaste",
+   "Schlitz beer"
+  ],
+  [
+   [
+    "https://en.wikipedia.org/wiki/Claude_C._Hopkins",
+    "Wikipedia"
+   ]
+  ]
+ ],
+ [
+  "bata",
+  "Tomáš Baťa",
+  "1876–1932",
+  [
+   "In 1904 this person went to America and worked on an assembly line.",
+   "This person started a company in 1894 together with a brother and a sister.",
+   "Czechs still use this surname for prices that end in nine."
+  ],
+  "Tomáš Baťa was born in Zlín. With his brother Antonín and sister Anna he started a small shoe company, and it grew into a world brand. He studied American factories and was also the mayor of Zlín. He died in a plane crash in 1932.",
+  "Zlínský podnikatel, po kterém se jmenuje baťovská cena. A díky ní i Devítka.",
+  [
+   "T. & A. Baťa (1894)",
+   "Baťa prices",
+   "the modern city of Zlín"
+  ],
+  [
+   [
+    "https://en.wikipedia.org/wiki/Tom%C3%A1%C5%A1_Ba%C5%A5a",
+    "Wikipedia"
+   ],
+   [
+    "https://tomasbata.org/",
+    "Informační centrum Baťa, Knihovna UTB"
+   ]
+  ]
+ ],
+ [
+  "burnett",
+  "Leo Burnett",
+  "1891–1971",
+  [
+   "This person had a folder in the desk called “Corny Language” and collected interesting words and phrases in it.",
+   "This person started an agency in 1935, in the middle of a big economic crisis.",
+   "Tony the Tiger, the Jolly Green Giant and the Marlboro Man come from this person's agency."
+  ],
+  "Leo Burnett was born in Michigan and moved to Chicago. His agency became famous for characters that people remember for years. He liked simple, human language.",
+  "Mistr reklamních postav. Ukázal, že jedna silná postava může značku držet desítky let.",
+  [
+   "Tony the Tiger",
+   "The Jolly Green Giant",
+   "The Marlboro Man",
+   "Leo Burnett Company (1935)"
+  ],
+  [
+   [
+    "https://en.wikipedia.org/wiki/Leo_Burnett",
+    "Wikipedia"
+   ]
+  ]
+ ],
+ [
+  "tyrlova",
+  "Hermína Týrlová",
+  "1900–1993",
+  [
+   "In 1941 this person moved to Zlín and stayed there for life.",
+   "This person started with animated advertising films, made together with Karel Dodal.",
+   "This person brought toys and Ferda the Ant to life in puppet films."
+  ],
+  "Hermína Týrlová was born in Březové Hory. She made animated ads first and then became one of the most important Czech animators. She worked in the film studios in Zlín.",
+  "Dáma české animace. I ona začínala reklamou.",
+  [
+   "Ferda Mravenec / Ferda the Ant (1940s)",
+   "Vzpoura hraček / Revolt of the Toys (1940s)",
+   "Vláček kolejáček (1959)"
+  ],
+  [
+   [
+    "https://en.wikipedia.org/wiki/Herm%C3%ADna_T%C3%BDrlov%C3%A1",
+    "Wikipedia"
+   ]
+  ]
+ ],
+ [
+  "lee",
+  "Ivy Lee",
+  "1877–1934",
+  [
+   "A businessman reportedly paid this person 25,000 dollars for a simple method of planning the day.",
+   "In 1906, after a train accident, this person gave journalists information instead of silence.",
+   "People often call this person the author of the first press release."
+  ],
+  "Ivy Lee was born in Georgia, USA. He told companies to speak openly with journalists, and in 1906 he wrote his Declaration of Principles. He worked for railways and for the Rockefeller family. Later, people criticised his work for the German company IG Farben.",
+  "Otec tiskové zprávy. Jeho životopis ukazuje, že i PR má etické hranice.",
+  [
+   "The first press release (1906)",
+   "Declaration of Principles (1906)"
+  ],
+  [
+   [
+    "https://en.wikipedia.org/wiki/Ivy_Lee",
+    "Wikipedia"
+   ],
+   [
+    "https://www.prnewsonline.com/ivy-lee-crisis-history/",
+    "PRNEWS"
+   ]
+  ]
+ ],
+ [
+  "kotler",
+  "Philip Kotler",
+  "* 1931",
+  [
+   "This person started graduate studies in Chicago without an undergraduate degree.",
+   "This person studied economics but became famous in another field.",
+   "The textbook Marketing Management, first published in 1967, is this person's best-known work."
+  ],
+  "Philip Kotler was born in Chicago. He studied economics, and then he helped to build marketing as a university subject. He also wrote about social marketing, which helps people and society.",
+  "Kdo studuje marketing, dřív nebo později potká jeho učebnici.",
+  [
+   "Marketing Management (1967)",
+   "social marketing",
+   "demarketing"
+  ],
+  [
+   [
+    "https://en.wikipedia.org/wiki/Philip_Kotler",
+    "Wikipedia"
+   ],
+   [
+    "https://www.pkotler.org",
+    "pkotler.org"
+   ]
+  ]
+ ],
+ [
+  "wells",
+  "Mary Wells Lawrence",
+  "1928–2024",
+  [
+   "This person was born in Ohio and died in London at the age of 95.",
+   "For the airline Braniff, this person ended “the plain plane”. The planes were suddenly full of colour.",
+   "In 1966 this woman became the president of her own agency, Wells Rich Greene."
+  ],
+  "Mary Wells Lawrence was one of the most successful women in American advertising. Her agency opened in 1966 and soon had big clients. She understood that advertising can be a show.",
+  "Často se o ní píše jako o první ženě v čele firmy obchodované na newyorské burze.",
+  [
+   "Braniff: The End of the Plain Plane",
+   "Alka-Seltzer: “Plop plop, fizz fizz”",
+   "A Big Life in Advertising (memoir, 2002)"
+  ],
+  [
+   [
+    "https://en.wikipedia.org/wiki/Mary_Wells_Lawrence",
+    "Wikipedia"
+   ],
+   [
+    "https://www.nytimes.com/2024/05/11/business/mary-wells-lawrence-dead.html",
+    "The New York Times"
+   ]
+  ]
+ ],
+ [
+  "sutnar",
+  "Ladislav Sutnar",
+  "1897–1976",
+  [
+   "This person was born in Plzeň and died in New York.",
+   "This person came to the USA in 1939 to work on the Czechoslovak exhibition at the World's Fair.",
+   "This designer probably put the brackets around American area codes, such as (212)."
+  ],
+  "Ladislav Sutnar was a designer and a teacher in Prague. After 1939 he stayed in New York. He made difficult information easy to read in catalogues, books and phone directories. The faculty of design and art in Plzeň has his name.",
+  "Průkopník informačního designu. Díky němu se v katalozích dá něco najít.",
+  [
+   "Catalog Design (1944)",
+   "Package Design (1953)",
+   "Visual Design in Action (1961)"
+  ],
+  [
+   [
+    "https://en.wikipedia.org/wiki/Ladislav_Sutnar",
+    "Wikipedia"
+   ],
+   [
+    "https://www.fdu.zcu.cz/en/Faculty/AboutUs/history.html",
+    "Ladislav Sutnar Faculty"
+   ]
+  ]
+ ],
+ [
+  "reeves",
+  "Rosser Reeves",
+  "1910–1984",
+  [
+   "This person owned a huge star ruby and gave it to a museum.",
+   "This person made TV ads for Eisenhower when he wanted to become president in 1952.",
+   "This person is the father of the USP, the unique selling proposition."
+  ],
+  "Rosser Reeves was born in Virginia and worked at the agency Ted Bates & Co. He said that every ad needs one strong reason to buy. He also wrote that M&M's melt in your mouth, not in your hand.",
+  "Za pojmem USP, který znáš z každé učebnice marketingu, stojí on.",
+  [
+   "Reality in Advertising (1961)",
+   "M&M's: “melts in your mouth, not in your hand”",
+   "Eisenhower's TV ads (1952)"
+  ],
+  [
+   [
+    "https://en.wikipedia.org/wiki/Rosser_Reeves",
+    "Wikipedia"
+   ],
+   [
+    "https://www.nytimes.com/1984/01/25/obituaries/rosser-reeves-73-ad-executive-dies.html",
+    "The New York Times"
+   ]
+  ]
+ ],
+ [
+  "resor",
+  "Helen Lansdowne Resor",
+  "1886–1964",
+  [
+   "This person's son later became the US Secretary of the Army.",
+   "This person believed that “copy must be believable”.",
+   "In 1908 this person became the first female copywriter at J. Walter Thompson and later wrote “A skin you love to touch”."
+  ],
+  "Helen Lansdowne Resor was a copywriter at the agency J. Walter Thompson. She is often called the first woman who planned national campaigns in the USA. She also built a team of women writers there.",
+  "Jedna z prvních žen v reklamě. Na svou dobu otevřela dveře mnoha dalším textařkám.",
+  [
+   "Woodbury soap: “A skin you love to touch” (1911)",
+   "Crisco: the first campaign"
+  ],
+  [
+   [
+    "https://en.wikipedia.org/wiki/Helen_Lansdowne_Resor",
+    "Wikipedia"
+   ]
+  ]
+ ],
+ [
+  "hackenschmied",
+  "Alexandr Hackenschmied",
+  "1907–2004",
+  [
+   "This person made a short film about the private life of a cat.",
+   "This person won an Oscar in 1965 for the documentary To Be Alive!",
+   "In the 1930s in Zlín, this person worked on The Highway Sings, an ad for Baťa tyres."
+  ],
+  "Alexandr Hackenschmied was born in Linz and worked for the Baťa film studio in Zlín. Then he moved to the USA and changed his name to Alexander Hammid. With Maya Deren he made Meshes of the Afternoon, a famous experimental film.",
+  "Od reklamy na baťovské pneumatiky až k Oscarovi. Začínal ve zlínských ateliérech.",
+  [
+   "The Highway Sings / Silnice zpívá (1937)",
+   "Meshes of the Afternoon (1943)",
+   "To Be Alive! (Oscar 1965)"
+  ],
+  [
+   [
+    "https://en.wikipedia.org/wiki/Alexandr_Hackenschmied",
+    "Wikipedia"
+   ],
+   [
+    "https://www.nytimes.com/2004/08/08/arts/alexander-hammid-96-filmmaker-known-for-many-styles.html",
+    "The New York Times"
+   ]
+  ]
+ ],
+ [
+  "bernbach",
+  "Bill Bernbach",
+  "1911–1982",
+  [
+   "This person met their future partner in the mailroom of a company that made alcohol.",
+   "This person liked to put a copywriter and an art director together in one small team.",
+   "This person's agency made the Volkswagen ad “Think Small”. People know it by three letters."
+  ],
+  "Bill Bernbach was born in New York. In 1949 he and two partners started the agency Doyle Dane Bernbach. He said that advertising is persuasion, and that persuasion is an art. The agency was famous as DDB. His ads were simple, honest and funny.",
+  "Pomohl prosadit, aby textař a art director pracovali ve dvojici. Dneska je to v agenturách běžné.",
+  [
+   "Volkswagen: “Think Small”",
+   "Avis: “We Try Harder” (1962)",
+   "Life cereal: “Mikey”"
+  ],
+  [
+   [
+    "https://en.wikipedia.org/wiki/William_Bernbach",
+    "Wikipedia"
+   ]
+  ]
+ ],
+ [
+  "burrell",
+  "Tom Burrell",
+  "* 1939",
+  [
+   "A collection of this person's Coca-Cola ads is in the Library of Congress.",
+   "In 1971 this person started an agency in Chicago with Emmett McBain.",
+   "This person told big brands that “Black people are not dark-skinned white people”."
+  ],
+  "Tom Burrell was born in Chicago. His agency made ads for McDonald's and Coca-Cola and showed Black Americans as real people with their own culture.",
+  "Průkopník reklamy, která bere vážně, že publikum není jeden průměrný člověk.",
+  [
+   "Coca-Cola: “Street Song”",
+   "McDonald's: “Double Dutch”",
+   "Brainwashed (book)"
+  ],
+  [
+   [
+    "https://en.wikipedia.org/wiki/Tom_Burrell",
+    "Wikipedia"
+   ],
+   [
+    "https://www.npr.org/sections/codeswitch/2015/06/03/411716582/the-black-advertising-pioneer-who-changed-how-marketers-talk-to-people-of-color",
+    "NPR"
+   ],
+   [
+    "https://www.wttw.com/node/30799",
+    "WTTW"
+   ]
+  ]
+ ],
+ [
+  "bernays",
+  "Edward Bernays",
+  "1891–1995",
+  [
+   "This person lived to the age of 103 and had a famous uncle: Sigmund Freud.",
+   "This person helped to sell bacon and eggs as the typical American breakfast.",
+   "This person wrote the book Propaganda in 1928 and helped to create modern public relations."
+  ],
+  "Edward Bernays was born in Vienna and grew up to be a pioneer of public relations in the USA. He used psychology in his campaigns. In 1929 he helped a cigarette brand to sell smoking to women. His wife, Doris Fleischman, wrote many of his speeches.",
+  "Zakladatelská postava PR a zároveň varování. Jeho metody se dodnes uvádějí jako příklad manipulace.",
+  [
+   "Crystallizing Public Opinion (1923)",
+   "Propaganda (1928)",
+   "Torches of Freedom (1929)"
+  ],
+  [
+   [
+    "https://en.wikipedia.org/wiki/Edward_Bernays",
+    "Wikipedia"
+   ]
+  ]
+ ]
+];
 /* ===== DEVÍTKA: APPKA ===== */
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -804,7 +2158,7 @@ const getItem = id => ITEMS[id] || (WBY[id] && wordItem(WBY[id])) || (m => m && 
 /* --- stav a ukládání --- */
 const KEY = 'devitka.v1', TKEY = 'devitka.ucitel.v1', GAPS = [1, 4, 14, 35], LIMIT = TEACHER ? 99 : 5;
 const uid = () => (self.crypto?.randomUUID?.() || Math.random().toString(36).slice(2) + Date.now().toString(36));
-const fresh = () => ({ v: 1, id: uid(), name: '', guest: false, group: '', items: {}, days: {}, texts: {}, mistakes: [], log: {}, run: {}, reports: [], bugs: [], files: [], test: null, nine: {}, badges: {}, rank: 0, set: {}, t: 0, saved: 0, skip: 0, started: Date.now() });
+const fresh = () => ({ v: 1, id: uid(), name: '', guest: false, group: '', items: {}, days: {}, texts: {}, mistakes: [], log: {}, run: {}, reports: [], bugs: [], files: [], test: null, nine: {}, badges: {}, rank: 0, play: { i: {}, w: {} }, set: {}, t: 0, saved: 0, skip: 0, started: Date.now() });
 const num = (x, d = 0) => Number.isFinite(+x) ? +x : d, str = (x, n = 200) => typeof x === 'string' ? x.slice(0, n) : '', isD = s => /^\d{4}-\d\d-\d\d$/.test(s), arr = x => Array.isArray(x) ? x : [];
 /* Z cizího souboru se přebírají jen známá pole. */
 function clean(o) {
@@ -817,6 +2171,7 @@ function clean(o) {
   for (const k in o.log || {}) if (isD(k)) r.log[k] = 1;
   for (const k in o.nine || {}) if (isD(k)) r.nine[k] = num(o.nine[k]);
   BADGES.forEach(b => { const t = num(o.badges?.[b[0]]); if (t > 0) r.badges[b[0]] = t; }); r.rank = Math.min(RANKS.length - 1, Math.max(0, Math.floor(num(o.rank))));
+  IDI.forEach(x => x[2].forEach(y => { if (o.play?.i?.[y[0]]) r.play.i[y[0]] = 1; })); WHO.forEach(x => { const p = o.play?.w?.[x[0]]; if (p != null) r.play.w[x[0]] = Math.min(9, Math.max(0, num(p))); });
   r.reports = arr(o.reports).filter(k => SRC[k]); r.bugs = arr(o.bugs).slice(0, 60).map(b => ({ id: str(b?.id, 40), note: str(b?.note, 400) })).filter(b => ITEMS[b.id]);
   r.files = arr(o.files).slice(-12).map(f => ({ n: str(f?.n, 120), t: num(f?.t) })).filter(f => f.n);
   if (o.test && typeof o.test === 'object') { r.test = { t: num(o.test.t), a: {} }; TEST.forEach(q => { if (o.test.a?.[q.id] != null) r.test.a[q.id] = o.test.a[q.id] ? 1 : 0; }); }
@@ -842,6 +2197,7 @@ function merge(r, b) { /* b = načtený soubor; nic hotového se neztratí */
   Object.assign(r.log, b.log); r.nine = { ...b.nine, ...r.nine }; r.reports = [...new Set([...r.reports, ...b.reports])];
   for (const k in b.run) if (!r.days[k] && (!r.run[k] || b.run[k].i > r.run[k].i)) r.run[k] = b.run[k];
   for (const k in b.badges) r.badges[k] = Math.min(r.badges[k] || Infinity, b.badges[k]); r.rank = Math.max(r.rank, b.rank);
+  Object.assign(r.play.i, b.play.i); for (const k in b.play.w) r.play.w[k] = Math.max(r.play.w[k] ?? 0, b.play.w[k]);
   r.started = Math.min(r.started, b.started); return r;
 }
 const touch = () => { S.log[today()] = 1; };
@@ -883,16 +2239,29 @@ const ext = (u, t, c) => `<a ${c ? `class="${c}"` : ''} href="${esc(u)}" target=
 async function copy(t) { let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); try { ok = document.execCommand('copy'); } catch { } a.remove(); } toast(ok ? 'Zkopírováno.' : 'Kopírování se nepovedlo. Označ text a zkopíruj ho ručně.'); return ok; }
 
 /* --- hlas prohlížeče --- */
+/* Prohlížeč neříká, jestli je hlas ženský, nebo mužský. Pozná se jen podle jména, které mu dal výrobce. */
 const synth = self.speechSynthesis; let voices = [];
-const loadV = () => { voices = (synth?.getVoices() || []).filter(v => /^en/i.test(v.lang)).sort((a, b) => /GB/i.test(b.lang) - /GB/i.test(a.lang)); };
+const FV = /\bfemale\b|\b(samantha|kate|serena|martha|stephanie|karen|catherine|moira|tessa|fiona|veena|isha|allison|ava|susan|zoe|nicky|victoria|vicki|joelle|noelle|matilda|sangeeta|kathy|flo|sandy|shelley|grandma|hazel|libby|maisie|sonia|olivia|bella|abbi|hollie|zira|aria|jenny|michelle|ana|emma|natasha|clara|emily|neerja|heera|molly|leah|luna|rosa|yan|asilia|ezinne|imani|heather|linda|nancy|amy)\b|en-gb-x-(gba|gbc|gbg|fis)|en-us-x-(sfg|iob|iog|tpc|tpf)/i;
+const MV = /\bmale\b|\b(daniel|oliver|jamie|arthur|alex|tom|aaron|evan|nathan|fred|ralph|junior|bruce|gordon|lee|rishi|eddy|reed|rocko|grandpa|albert|george|ryan|thomas|david|mark|guy|christopher|eric|roger|steffan|brian|andrew|william|liam|connor|prabhat|ravi|mitchell|wayne|sam|luke|james|richard|sean|abeo|chilemba|elimu|alfie|elliot|ethan|noah)\b|en-gb-x-(gbb|gbd|rjs)|en-us-x-(iol|iom|tpd)/i;
+const sexOf = v => { const s = `${v.name} ${v.voiceURI || ''}`; return FV.test(s) ? 'f' : MV.test(s) ? 'm' : ''; };
+const ODD = /\b(bad news|good news|bahh|bells|boing|bubbles|cellos|deranged|hysterical|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|fred|ralph|junior|kathy)\b/i, ROBOT = /\b(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+const rankV = v => (/GB/i.test(v.lang) ? 0 : /US|AU|IE/i.test(v.lang) ? 2 : 4) + (ROBOT.test(v.name) ? 5 : 0);
+const loadV = () => { voices = (synth?.getVoices() || []).filter(v => /^en/i.test(v.lang) && !ODD.test(v.name)).sort((a, b) => rankV(a) - rankV(b)); };
 if (synth) { loadV(); synth.addEventListener?.('voiceschanged', loadV); }
-function speak(t, { rate = 1, who = 0, on, end } = {}) {
-  const u = new SpeechSynthesisUtterance(t); const gb = voices.filter(v => /GB/i.test(v.lang)), pool = gb.length > 1 ? gb : voices;
-  u.lang = 'en-GB'; if (pool.length) u.voice = pool[who % pool.length]; u.rate = rate; u.pitch = pool.length > 1 ? 1 : who ? 1.25 : .85;
+/* Prohození hlasů platí pro tohle zařízení, proto se neukládá do zálohy. */
+const VKEY = 'devitka.hlasy'; let swapV = read(VKEY) === 1;
+/* Ženská postava dostane ženský hlas, mužská mužský. Když takový hlas v zařízení není, upraví se aspoň výška. */
+function voiceFor(sex) {
+  const s = swapV ? (sex === 'f' ? 'm' : 'f') : sex, v = voices.find(x => sexOf(x) === s); if (v) return [v, 1];
+  const others = voices.filter(x => !sexOf(x)), o = others.length > 1 ? others[s === 'f' ? 1 : 0] : others[0] || voices[0] || null, k = o ? sexOf(o) : '';
+  return [o, s === 'f' ? (k === 'm' ? 1.6 : 1.35) : (k === 'f' ? .5 : .7)];
+}
+function speak(t, { rate = 1, sex, on, end } = {}) {
+  const u = new SpeechSynthesisUtterance(t), [v, pitch] = sex ? voiceFor(sex) : [voices[0], 1];
+  u.lang = v ? v.lang.replace('_', '-') : 'en-GB'; if (v) u.voice = v; u.rate = rate; u.pitch = pitch;
   u.onstart = on || null; u.onend = end || null; synth.speak(u);
 }
 const hush = () => { try { synth?.cancel(); } catch { } };
-
 /* ===== ÚLOHY: každá vrátí { el, check } ===== */
 function renderItem(it, onReady) {
   const el = document.createElement('div'); let check;
@@ -968,14 +2337,15 @@ function renderItem(it, onReady) {
 }
 function bindTalk(el, n) {
   const P = $('[data-play]', el), St = $('[data-stop]', el), Sl = $('[data-slow]', el); if (!P) return;
-  const go = rate => { hush(); TALKS[n].lines.forEach(([w, t], i, L) => speak(t, { rate, who: w, on: () => $$('.talk p', el).forEach((p, j) => p.classList.toggle('on', i === j)), end: () => i === L.length - 1 && $$('.talk p', el).forEach(p => p.classList.remove('on')) })); };
+  const go = rate => { hush(); TALKS[n].lines.forEach(([w, t], i, L) => speak(t, { rate, sex: TALKS[n].sex[w], on: () => $$('.talk p', el).forEach((p, j) => p.classList.toggle('on', i === j)), end: () => i === L.length - 1 && $$('.talk p', el).forEach(p => p.classList.remove('on')) })); };
+  const X = $('[data-swap]', el); if (X) X.onclick = () => { swapV = !swapV; write(VKEY, swapV ? 1 : 0); toast('Hlasy jsou prohozené.'); go(1); };
   P.onclick = () => go(1); Sl.onclick = () => go(.75); St.onclick = () => { hush(); $$('.talk p', el).forEach(p => p.classList.remove('on')); };
 }
 const gramHTML = k => `${GRAM[k].html}<details><summary>Vysvětlení česky</summary><div lang="cs">${GRAM[k].czh}</div></details>`;
 const wordsHTML = L => `<ul class="words">${L.map(x => `<li>${spk(x.w)}<div><b lang="en">${esc(x.w)}</b><span class="lvl">${esc(x.lvl)}</span> <span class="cz" lang="cs">${esc(x.cz)}</span><p lang="en">${esc(x.ex).replace(/\[(.+?)\]/, '<b style="font-size:inherit">$1</b>')}</p><p class="note" lang="en">${esc(x.def)}</p></div></li>`).join('')}</ul>`;
 const talkHTML = n => `<div class="talk" lang="en">${TALKS[n].lines.map(([w, t], i) => `<p data-l="${i}"><b>${esc(TALKS[n].who[w])}</b><span>${esc(t)}</span></p>`).join('')}</div>`;
 const srcHTML = (k, full) => { const s = SRC[k]; return `<li><h3>${ext(s.u, s.t)}</h3><p>${esc(s.by)}. ${[s.kind, s.lvl].filter(Boolean).map(esc).join(', ')}</p><p>${esc(s.d)}</p>${full ? `<p class="note">Licence: ${esc(s.lic)}. ${esc(s.used)}.</p>` : ''}</li>`; };
-const talkBtns = () => synth ? `<div class="row" style="margin-bottom:16px"><button type="button" class="btn" data-play>Play</button><button type="button" class="btn alt" data-slow>Play slowly</button><button type="button" class="btn alt" data-stop>Stop</button></div>` : `<p class="warn">Tento prohlížeč neumí číst nahlas. Přečti si přepis.</p>`;
+const talkBtns = () => synth ? `<div class="row" style="margin-bottom:16px"><button type="button" class="btn" data-play>Play</button><button type="button" class="btn alt" data-slow>Play slowly</button><button type="button" class="btn alt" data-stop>Stop</button></div><p class="note">Mluví ženská postava mužským hlasem? <button type="button" class="link" data-swap>Prohodit hlasy</button></p>` : `<p class="warn">Tento prohlížeč neumí číst nahlas. Přečti si přepis.</p>`;
 const deepHTML = w => { const d = DEEP[w]; return `<article class="deep"><span class="tag">Do hloubky, ${w}. týden</span><h3 lang="en">${esc(d.q)}</h3><div lang="en">${d.html}</div><dl>${d.words.map(x => `<div><dt lang="en">${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl><p lang="en"><b>Think about it:</b> ${esc(d.think)}</p><p>${ext(SRC[d.src].u, 'Otevřít studii')} <button type="button" class="link" data-cite="${w}">Zkopírovat citaci (APA)</button></p></article>`; };
 const how = t => HOW[t] ? `<p class="how"><b>${HOW[t][0]}</b> <button type="button" class="czb" data-cz aria-expanded="${!!S.set.cz}">česky</button><span lang="cs" ${S.set.cz ? '' : 'hidden'}>${HOW[t][1]}</span></p>` : '';
 const whyHTML = it => it.why ? `<p>${esc(it.why)}</p>${WCZ[it.why] ? `<p class="wcz" lang="cs">${esc(WCZ[it.why])}</p>` : ''}` : '';
@@ -1041,7 +2411,7 @@ function runDay(id) {
 ${newsHTML(news)}<section class="sec"><div class="in narrow"><h2>${last ? `${D.w}. týden je celý. Ulož si ho.` : 'Ulož si postup'}</h2><div id="sb"></div>${last ? tidyHTML() : ''}</div></section>
 <section class="sec" style="padding-top:0"><div class="in narrow"><h2>Odpovědi a vysvětlení</h2><p>Projdi si správné odpovědi ke všem úlohám z dnešní lekce. Najdeš je kdykoliv i v záložce Opakování.</p><p><a class="btn alt" href="#o-${id}">Projít odpovědi</a></p></div></section>
 <section class="sec band"><div class="in narrow">${nx ? `<h2>Co bude dál</h2><p>${nx.w ? `${nx.w}. týden, den ${nx.d}: ` : ''}${esc(nx.cz)}. ${nx.w && doneToday() >= LIMIT ? 'Otevře se zítra. Pět lekcí za den je nejvíc.</p>' : `${doneToday() ? 'Nejlepší je dát si ji zítra a pracovat každý den.' : 'Můžeš začít hned. Nejlepší je pracovat každý den.'}${nx.w && !TEACHER && doneToday() ? ` Když něco doháníš, můžeš dnes udělat ještě ${plural(LIMIT - doneToday(), 'lekci', 'lekce', 'lekcí')}.` : ''}</p><p><a class="btn${doneToday() ? ' alt' : ''}" href="#d-${nx.id}">Pokračovat hned</a></p>`}` : '<h2>Zkušební týdny jsou hotové</h2><p>Další se připravují.</p>'}</div></section>
-${D.deep ? `<section class="sec"><div class="in narrow">${deepHTML(D.deep)}</div></section>` : ''}${D.more.length ? `<section class="sec"><div class="in narrow"><h2>Chceš víc?</h2><ul class="list">${D.more.map(k => srcHTML(k)).join('')}</ul></div></section>` : ''}`;
+${D.steps.some(x => x.k === 'story') ? '<section class="sec" style="padding-bottom:0"><div class="in narrow"><p>Dnešní díl o Elle si můžeš přečíst znovu v záložce <a href="#ella">Ella</a>.</p></div></section>' : ''}${D.deep ? `<section class="sec"><div class="in narrow">${deepHTML(D.deep)}</div></section>` : ''}${D.more.length ? `<section class="sec"><div class="in narrow"><h2>Chceš víc?</h2><ul class="list">${D.more.map(k => srcHTML(k)).join('')}</ul></div></section>` : ''}`;
     saveBox($('#sb'), null, last); bindTidy(); scrollTo(0, 0); nav();
   };
   step();
@@ -1191,7 +2561,8 @@ function takeIn(list) {
   if (!good.length) { const m = '<div class="fb n"><p><b>✕ Nic se nenačetlo.</b></p><p>Tohle není soubor z Devítky, nebo je poškozený. Vyber soubor, který začíná slovem devitka a končí .txt.</p></div>'; if (say) say.innerHTML = m; else toast('Tohle není soubor z Devítky, nebo je poškozený.'); return; }
   const was = cnt(S), empty = !Object.keys(S.days).length && !Object.keys(S.log).length; let T = empty ? good.shift() : S; const one = empty && !good.length; good.forEach(o => T = merge(T, o)); S = T; S.t = Date.now(); if (one) S.saved = S.t;
   write(KEY, S); looks(); award(); const now = cnt(S), plus2 = now - was; nav();
-  view.innerHTML = `<section class="sec"><div class="in narrow"><h1>${now || S.days.w0d1 ? 'Záloha je načtená' : 'Záloha je prázdná'}</h1><div class="stat"><div><b>${now} / ${COURSE.length}</b>hotové lekce</div><div><b>${badgeCount(S)} / 9</b>odznaky</div><div><b>${txt(S)}</b>texty</div></div><p>${!now ? `${S.days.w0d1 ? 'Je v ní hotový úvodní test, lekce zatím žádná. Jestli už máš nějakou hotovou, zkus' : 'Soubor je v pořádku, ale nic hotového v něm není. Zkus'} novější soubor. Číslo na konci názvu říká, kolik lekcí v něm je, třeba den-07.` : plus2 > 0 ? `Přibylo: <b>${plural(plus2, 'lekce', 'lekce', 'lekcí')}</b>.` : 'Všechny lekce ze zálohy už tady byly. Nic se neztratilo.'}</p>${S.name ? `<p>Ukládáš pod ${S.guest ? 'přezdívkou' : 'označením'} <b class="brk">${esc(S.name)}</b>.</p>` : ''}${bad.length ? `<p class="note">Nešlo přečíst: ${bad.slice(0, 5).map(esc).join(', ')}.</p>` : ''}${badgeCount(S) ? `<h2>Tvoje odznaky</h2><ul class="badges">${BADGES.filter(b => S.badges[b[0]]).map(b => badgeHTML(b, S, tally(S))).join('')}</ul>` : ''}<div class="acts"><a class="btn" href="#dnes">Pokračovat</a><a class="btn alt" href="#pokrok">Podívat se na Pokrok</a></div></div></section>`; scrollTo(0, 0);
+  const gm = Object.keys(S.play.i).length + Object.keys(S.play.w).length;
+  view.innerHTML = `<section class="sec"><div class="in narrow"><h1>${now || S.days.w0d1 || gm ? 'Záloha je načtená' : 'Záloha je prázdná'}</h1><div class="stat"><div><b>${now} / ${COURSE.length}</b>hotové lekce</div><div><b>${badgeCount(S)} / 9</b>odznaky</div><div><b>${txt(S)}</b>texty</div></div><p>${!now ? `${S.days.w0d1 ? 'Je v ní hotový úvodní test, lekce zatím žádná. Jestli už máš nějakou hotovou, zkus' : gm ? 'Jsou v ní výsledky her, lekce zatím žádná. Jestli už máš nějakou hotovou, zkus' : 'Soubor je v pořádku, ale nic hotového v něm není. Zkus'} novější soubor. Číslo na konci názvu říká, kolik lekcí v něm je, třeba den-07.` : plus2 > 0 ? `Přibylo: <b>${plural(plus2, 'lekce', 'lekce', 'lekcí')}</b>.` : 'Všechny lekce ze zálohy už tady byly. Nic se neztratilo.'}</p>${S.name ? `<p>Ukládáš pod ${S.guest ? 'přezdívkou' : 'označením'} <b class="brk">${esc(S.name)}</b>.</p>` : ''}${bad.length ? `<p class="note">Nešlo přečíst: ${bad.slice(0, 5).map(esc).join(', ')}.</p>` : ''}${badgeCount(S) ? `<h2>Tvoje odznaky</h2><ul class="badges">${BADGES.filter(b => S.badges[b[0]]).map(b => badgeHTML(b, S, tally(S))).join('')}</ul>` : ''}<div class="acts"><a class="btn" href="#dnes">Pokračovat</a><a class="btn alt" href="#pokrok">Podívat se na Pokrok</a></div></div></section>`; scrollTo(0, 0);
 }
 const tidyHTML = () => `<div class="tip" id="tidy" style="margin-top:24px"><h3>Máš zálohu i na OneDrivu?</h3><div class="row">${fill('ty', 'Ano, mám', 'alt')}</div><p style="margin:14px 0 0"><b>Čas na úklid.</b> Nový soubor obsahuje všechno, co už máš hotové, i nové úkoly. Nech si dva nejnovější a starší smaž na OneDrivu i v zařízení. Předtím se podívej do <a href="#cesta">Cesty</a>, jestli tam máš všechny hotové lekce.</p></div>`;
 function bindTidy() { const b = $('#ty'); if (b) b.onclick = () => { $('#tidy').innerHTML = '<p style="margin:0"><b>Výborně.</b> Připomenu se zase za týden.</p>'; }; }
@@ -1221,8 +2592,8 @@ const V = {
   },
   slovnik() {
     const list = () => { const q = $('#sq').value.trim().toLowerCase(), w = $('#sw').value, L = ALLW.filter(x => (!w || x.week === +w) && (!q || (x.w + ' ' + x.cz).toLowerCase().includes(q))).sort((a, b) => a.w.localeCompare(b.w)); $('#sl').innerHTML = L.length ? wordsHTML(L) : '<p>Nic neodpovídá hledání.</p>'; $('#sn').textContent = plural(L.length, 'výraz', 'výrazy', 'výrazů'); };
-    setTimeout(() => { $('#sq').oninput = list; $('#sw').onchange = list; $('#sp').onclick = () => practise('Slovník', shuf(ALLW.filter(x => !$('#sw').value || x.week === +$('#sw').value), String(Date.now())).slice(0, 9).map(wordItem), 'slovnik'); list(); });
-    return `<section class="sec"><div class="in narrow"><h1>Slovník</h1><div class="filt"><input type="search" id="sq" placeholder="Hledat anglicky i česky" aria-label="Hledat"><select id="sw" aria-label="Týden"><option value="">Všechny týdny</option>${WKS.map(w => `<option value="${w}">${w}. týden</option>`).join('')}</select>${fill('sp', 'Procvičit 9')}</div><p class="note"><span id="sn"></span>. Úrovně podle CEFR-J, „obor“ značí odborný výraz nebo výraz, který v seznamu chybí.</p><div id="sl"></div></div></section>`;
+    setTimeout(() => { $('#sq').oninput = list; $('#sw').onchange = list; $('#sp').onclick = () => practise('Slovník', shuf(ALLW.filter(x => !$('#sw').value || x.week === +$('#sw').value), String(Date.now())).slice(0, 9).map(wordItem), 'slovnik'); list(); bindGlos(); });
+    return `<section class="sec"><div class="in narrow"><h1>Slovník</h1><p class="row"><button type="button" class="link" id="gjump" style="padding:0">Velký slovníček pojmů z oboru je dole ↓</button></p><h2>Slovíčka z lekcí</h2><div class="filt"><input type="search" id="sq" placeholder="Hledat anglicky i česky" aria-label="Hledat"><select id="sw" aria-label="Týden"><option value="">Všechny týdny</option>${WKS.map(w => `<option value="${w}">${w}. týden</option>`).join('')}</select>${fill('sp', 'Procvičit 9')}</div><p class="note"><span id="sn"></span>. Úrovně podle CEFR-J, „obor“ značí odborný výraz nebo výraz, který v seznamu chybí.</p><div id="sl"></div>${glosHTML()}</div></section>`;
   },
   gramatika() {
     const tg = { b1: T.b1, g1: T.ps, a1: T.ar, b2: T.b2, g2: T.pp, a2: T.ar };
@@ -1233,7 +2604,7 @@ const V = {
   mediateka() { return `<section class="sec"><div class="in narrow"><h1>Mediatéka</h1><p>Skutečné případy, nahrávky a články. Odkazy se otevřou v nové záložce.</p>${WKS.map(deepHTML).join('')}${KINDS.slice(0, 8).map(k => { const L = Object.keys(SRC).filter(s => SRC[s].kind === k); return L.length ? `<h2 style="margin-top:34px">${k}</h2><ul class="list">${L.map(s => srcHTML(s)).join('')}</ul>` : ''; }).join('')}</div></section>`; },
   hry() {
     setTimeout(() => $$('[data-game]').forEach(b => b.onclick = () => { const [g, w] = b.dataset.game.split('-'); if (g === 'x') practise('Hry', [ITEMS[`w${w}d7.x1`]], 'hry'); if (g === 'f') practise('Hry', Object.values(ITEMS).filter(i => i.t === 'fix' && DAY[i.day].w === +w), 'hry'); if (g === 'm') { const L = shuf(ALLW.filter(x => x.week === +w), String(Date.now())), R = []; for (let i = 0; i < 9; i += 3) R.push({ id: 'g' + i, t: 'mat', q: 'Match the pairs.', p: L.slice(i, i + 3).map(x => [x.w, x.cz]), tag: T.v }); const t0 = Date.now(); let i = 0; const go = () => { if (i === R.length) { toast(S.set.notime ? 'Hotovo!' : `Hotovo za ${Math.round((Date.now() - t0) / 1000)} s.`); return route(); } view.innerHTML = `<div class="in narrow"><div class="lhead"><button type="button" class="link" id="bk">← Hry</button><span class="note">${i + 1} / ${R.length}</span></div><div id="st" lang="en">${how('mat')}</div></div>`; $('#bk').onclick = route; $('#st').append(renderItem(R[i], (r, a) => a && setTimeout(() => { i++; go(); }, 350))); }; go(); } }));
-    return `<section class="sec"><div class="in"><h1>Hry</h1><div class="wk"><h2>Hádanka Devět</h2><p>Devět slov, tři skupiny. Každý den jiná a pro všechny stejná.</p><a class="btn" href="#devet">Hrát dnešní</a></div>${WKS.map(w => `<div class="wk"><h2>${w}. ${esc(WEEKS[w - 1].cz)}</h2><div class="three"><div><h3>Křížovka s tajenkou</h3><p>${plural(CROSS[w].rows.length, 'slovo', 'slova', 'slov')} a jedno skryté.</p><button type="button" class="btn alt" data-game="x-${w}">Luštit</button></div><div><h3>Najdi chybu</h3><p>Typické chyby českých studentů.</p><button type="button" class="btn alt" data-game="f-${w}">Hledat chyby</button></div><div><h3>Dvojice</h3><p>Devět výrazů, tři kola${S.set.notime ? '' : ', měří se čas'}.</p><button type="button" class="btn alt" data-game="m-${w}">Spustit</button></div></div></div>`).join('')}</div></section>`;
+    return `<section class="sec"><div class="in"><h1>Hry</h1><div class="wk"><h2>Hádanka Devět</h2><p>Devět slov, tři skupiny. Každý den jiná a pro všechny stejná.</p><a class="btn" href="#devet">Hrát dnešní</a></div>${playHTML()}${WKS.map(w => `<div class="wk"><h2>${w}. ${esc(WEEKS[w - 1].cz)}</h2><div class="three"><div><h3>Křížovka s tajenkou</h3><p>${plural(CROSS[w].rows.length, 'slovo', 'slova', 'slov')} a jedno skryté.</p><button type="button" class="btn alt" data-game="x-${w}">Luštit</button></div><div><h3>Najdi chybu</h3><p>Typické chyby českých studentů.</p><button type="button" class="btn alt" data-game="f-${w}">Hledat chyby</button></div><div><h3>Dvojice</h3><p>Devět výrazů, tři kola${S.set.notime ? '' : ', měří se čas'}.</p><button type="button" class="btn alt" data-game="m-${w}">Spustit</button></div></div></div>`).join('')}</div></section>`;
   },
   soubory() {
     setTimeout(() => {
@@ -1261,7 +2632,7 @@ ${ids.length ? `<h2 style="margin-top:30px">Jak ti jdou jednotlivé oblasti</h2>
     setTimeout(() => $$('[data-set]').forEach(b => b.onchange = () => { S.set[b.dataset.set] = b.checked; write(KEY, S); looks(); }));
     return `<section class="sec"><div class="in narrow"><h1>Nastavení a soukromí</h1>${O.map(o => `<label class="sw"><input type="checkbox" id="set-${o[0]}" data-set="${o[0]}" ${S.set[o[0]] ? 'checked' : ''}><span><b>${o[1]}</b>${o[2] ? `<br><span class="note">${o[2]}</span>` : ''}</span></label>`).join('')}<h2 style="margin-top:40px">Co se děje s tvými daty</h2><ul><li>Výsledky a texty jsou uložené v tomto prohlížeči a v souborech, které si uložíš.</li><li>Appka sama nikam nic neposílá a nemá žádné přihlašování. Nemá přístup ke STAGu, OneDrivu ani k žádnému tvému účtu. Soubory ukládáš a posíláš jen ty.</li><li>Vyučující uvidí jen to, co jí pošleš. V souboru je číslo ze STAGu, nebo tvoje přezdívka, výsledky, texty, zpětná vazba od AI, zapsané chyby a hlášení.</li><li>Do textů nepiš telefon, adresu ani údaje o jiných lidech.</li><li>Text pro AI kopíruješ ty. Co se s ním stane dál, záleží na službě, kterou použiješ.</li></ul></div></section>`;
   },
-  zdroje() { return `<section class="sec"><div class="in narrow"><h1>Zdroje</h1><p>Výklad, úlohy, dialogy, příběh Elly i vzorové texty jsou napsané pro tuto appku. Články o skutečných značkách jsou vlastní texty podle uvedených zdrojů. Přímé citáty jsou jen z VOA Learning English.</p><ul class="list">${Object.keys(SRC).map(k => srcHTML(k, true)).join('')}</ul><p class="note" style="margin-top:20px">Písma Archivo a Figtree, SIL Open Font License.</p></div></section>`; },
+  zdroje() { return `<section class="sec"><div class="in narrow"><h1>Zdroje</h1><p>Výklad, úlohy, dialogy, příběh Elly i vzorové texty jsou napsané pro tuto appku. Články o skutečných značkách jsou vlastní texty podle uvedených zdrojů. Přímé citáty jsou jen z VOA Learning English.</p><ul class="list">${Object.keys(SRC).map(k => srcHTML(k, true)).join('')}</ul><details class="fbox" style="margin-top:28px"><summary>Zdroje ke hře Kdo to je?</summary><ul class="list">${WHO.map(w => `<li><h3>${esc(w[1])}</h3><p>${w[7].map(l => ext(l[0], l[1])).join(', ')}</p></li>`).join('')}</ul></details><p class="note">Významy idiomů a příklady ve hře Idiomy jsou napsané pro Devítku.</p><p class="note" style="margin-top:20px">Písma Archivo a Figtree, SIL Open Font License.</p></div></section>`; },
   ucitel() {
     setTimeout(bindTeacher);
     return `<section class="sec"><div class="in"><h1>Učitel</h1><div class="drop" id="dz"><h2>Nahraj soubory od studentů</h2><p>Vyber je všechny najednou, nebo je sem přetáhni. Funguje i celý ZIP z Teams, Moodlu nebo OneDrivu. Novější soubor téhož studenta nahradí starší.</p><div class="row">${fill('tl', 'Vybrat soubory', 'inv')}<input type="file" id="tf" multiple hidden></div></div><div class="row" style="margin-top:14px">${fill('tc', 'Tabulka pro Excel', 'alt')}${fill('td', 'Ukázka s vymyšlenými studenty', 'alt')}${fill('tx', 'Vymazat seznam', 'alt')}</div><div id="tv" style="margin-top:34px"></div>
@@ -1300,13 +2671,113 @@ const badgeHTML = (b, s, T) => { const on = s.badges[b[0]], n = Math.min(T[b[0]]
 const markHTML = r => `<div class="mark"><p><b>${esc(r[1])}</b></p><p lang="en">“${esc(r[2])}” <span class="note">Mark</span></p></div>`;
 function newsHTML(a) {
   if (!a.won.length && !a.up) return ''; const T = tally(S);
-  return `<section class="sec news"><div class="in narrow">${a.up ? `<h2>Povýšení!</h2>${markHTML(a.up)}` : ''}${a.won.length ? `<h2>${a.won.length === 1 ? 'Máš nový odznak' : 'Máš nové odznaky'}</h2><ul class="badges">${a.won.map(b => badgeHTML(b, S, T)).join('')}</ul>` : ''}${a.scene.length ? `<p><b>Odemkla se tajná scéna:</b> <span lang="en">${a.scene.map(x => esc(x[1])).join(', ')}</span>.</p>` : ''}<p><a href="#pokrok">Všechny odznaky a scény</a></p></div></section>`;
+  return `<section class="sec news"><div class="in narrow">${a.up ? `<h2>Povýšení!</h2>${markHTML(a.up)}` : ''}${a.won.length ? `<h2>${a.won.length === 1 ? 'Máš nový odznak' : 'Máš nové odznaky'}</h2><ul class="badges">${a.won.map(b => badgeHTML(b, S, T)).join('')}</ul>` : ''}${a.scene.length ? `<p><b>Odemkla se tajná scéna:</b> <span lang="en">${a.scene.map(x => esc(x[1])).join(', ')}</span>. <a href="#ella">Přečíst</a></p>` : ''}<p><a href="#pokrok">Všechny odznaky</a></p></div></section>`;
 }
 function careerHTML() {
   const T = tally(S), r = rankOf(S), nx = RANKS[r + 1], w = weeksDone(S), n = badgeCount(S);
   return `<h2 style="margin-top:38px">Kariéra ve Studiu Komín</h2>${markHTML(RANKS[r])}<ol class="ladder">${RANKS.map((x, i) => `<li class="${i === r ? 'now' : i < r ? 'd' : ''}" ${i === r ? 'aria-current="step"' : ''}>${esc(x[1])}</li>`).join('')}</ol>${nx ? `<p>Další pozice: <b>${esc(nx[1])}</b>, až splníš ${plural(nx[0], 'týden', 'týdny', 'týdnů')}. Zatím máš ${w}.${nx[0] > WKS.length ? ' Další týdny se připravují.' : ''}</p>` : '<p>Výš už to nejde. Gratulace!</p>'}
 <h2 style="margin-top:38px">Odznaky: ${n} z 9</h2><ul class="badges">${BADGES.map(b => badgeHTML(b, S, T)).join('')}</ul>
-<h2 style="margin-top:38px">Tajné scény</h2><p class="note">V lekcích je nenajdeš. Odemykají se za odznaky.</p>${SCENES.map(x => n >= x[0] ? `<details><summary lang="en">${esc(x[1])}</summary><div class="story" lang="en">${x[2]}</div></details>` : `<p class="lock">Scéna za ${x[0]} ${x[0] < 5 ? 'odznaky' : 'odznaků'}. ${x[0] - n === 1 ? 'Chybí ti jeden.' : `Chybí ti ${x[0] - n}.`}</p>`).join('')}<p class="note" style="margin-top:20px">Kariéra a odznaky jsou pro radost. Na zápočet nemají vliv.</p>`;
+<p>Za odznaky se odemykají tajné scény s Ellou. Máš jich ${SCENES.filter(x => n >= x[0]).length} ze 3. <a href="#ella">Otevřít příběh</a></p><p class="note" style="margin-top:20px">Kariéra a odznaky jsou pro radost. Na zápočet nemají vliv.</p>`;
+}
+
+/* ===== ZÁLOŽKA ELLA ===== */
+/* Díl se objeví, jakmile je hotová lekce, ve které je. Učitelská verze ukazuje všechno. */
+V.ella = () => {
+  const E = Object.keys(STORY).map(k => [STORY[k], DAYS.find(D => D.steps.some(x => x.k === 'story' && x.s === k))]), open = E.filter(([, D]) => TEACHER || S.days[D.id]), n = badgeCount(S);
+  const last = open.length - 1, next = E.find(([, D]) => !S.days[D.id]);
+  return `<section class="sec"><div class="in narrow"><h1>Příběh Elly</h1><p>Ella začíná v malé agentuře Studio Komín ve Zlíně. Příběh pokračuje v lekcích. Díly, které už máš za sebou, si tu můžeš kdykoliv přečíst znovu.</p>
+<details class="cast"><summary>Kdo je kdo</summary><dl><div><dt>Ella</dt><dd>nová v agentuře, píše texty</dd></div><div><dt>Mark</dt><dd>její kolega, který má rád kávu</dd></div><div><dt>Jana</dt><dd>normálně má na starosti fotky</dd></div><div><dt>Nina</dt><dd>klientka, založila čajovou značku Rainy Tuesday</dd></div></dl></details>
+${open.map(([s, D], i) => `<details class="ep" ${i === last ? 'open' : ''}><summary><span lang="en">${esc(s.title.replace(/^Ella, /, '').replace(/^part/, 'Part'))}</span> <span class="note">${D.w}. týden, den ${D.d}</span></summary><div class="story" lang="en">${s.html}</div></details>`).join('') || '<p class="lock">První díl na tebe čeká v první lekci.</p>'}
+${!TEACHER && next && open.length ? `<p class="lock">Další díl najdeš v lekci: ${next[1].w}. týden, den ${next[1].d}.</p>` : ''}${WKS.every(w => S.days[`w${w}d7`]) || TEACHER ? '<p class="note">Další díly přibudou s dalšími týdny.</p>' : ''}
+<h2 style="margin-top:40px">Tajné scény</h2><p>V lekcích je nenajdeš. Odemykají se za <a href="#pokrok">odznaky</a>.</p>${SCENES.map(x => TEACHER || n >= x[0] ? `<details class="ep"><summary lang="en">${esc(x[1])}</summary><div class="story" lang="en"><p class="note">Tap the underlined words for a translation.</p>${x[2]}</div></details>` : `<p class="lock">Scéna za ${x[0]} ${x[0] < 5 ? 'odznaky' : 'odznaků'}. ${x[0] - n === 1 ? 'Chybí ti jeden.' : `Chybí ti ${x[0] - n}.`}</p>`).join('')}</div></section>`;
+};
+
+/* ===== VELKÝ SLOVNÍČEK POJMŮ ===== */
+const GN = GLOS.reduce((a, c) => a + c[1].length, 0), bare = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const gsay = s => s.replace(/\s*\(.*?\)/g, '').replace(/,.*$/, '');
+const glosRow = r => `<li>${spk(gsay(r[0]))}<div><b lang="en">${esc(r[0])}</b> <span class="cz">${esc(r[1])}</span><p lang="en">${esc(r[2])}</p>${r[3] ? `<p class="note">Víc: ${[...r[3]].map(k => ext(SRC[GSRC[k]].u, GNAME[k])).join(', ')}</p>` : ''}</div></li>`;
+const gsort = L => [...L].sort((a, b) => a[0].localeCompare(b[0], 'en'));
+function glosHTML() {
+  return `<details class="glos" id="glos"><summary><span class="gt">Velký slovníček pojmů</span><span class="note">${plural(GN, 'pojem', 'pojmy', 'pojmů')} z marketingu, brandingu, reklamy, médií, PR a teorie komunikace</span></summary><p>Tenhle slovníček je navíc. Do lekcí, opakování ani odznaků se nepočítá.</p><input type="search" id="gq" placeholder="Hledat pojem anglicky nebo česky" aria-label="Hledat ve velkém slovníčku"><p class="note" id="gn" aria-live="polite"></p><div id="gr"></div><div id="gc">${GLOS.map((c, i) => `<details data-gc="${i}"><summary>${esc(c[0])} <span class="note">${c[1].length}</span></summary><ul class="words"></ul></details>`).join('')}</div>
+<h3 style="margin-top:30px">Zdroje slovníčku</h3><p class="note">Definice jsou napsané pro Devítku vlastními slovy a zjednodušeně. Odkaz „Víc“ vede na zdroj, ve kterém pojem také najdeš. Do seminární práce cituj vždycky původní zdroj.</p><ul class="list">${['glUMD', ...Object.values(GSRC)].map(k => srcHTML(k)).join('')}</ul></details>`;
+}
+function bindGlos() {
+  const D = $('#glos'); $('#gjump').onclick = () => { D.open = true; D.scrollIntoView({ block: 'start' }); $('summary', D).focus({ preventScroll: true }); };
+  $$('[data-gc]', D).forEach(d => d.ontoggle = () => { const u = $('ul', d); if (d.open && !u.children.length) u.innerHTML = gsort(GLOS[d.dataset.gc][1]).map(glosRow).join(''); });
+  $('#gq').oninput = e => { const q = bare(e.target.value.trim()); $('#gc').hidden = !!q; if (!q) { $('#gr').innerHTML = $('#gn').textContent = ''; return; } const A = GLOS.flatMap(c => c[1]), t = A.filter(r => bare(r[0] + ' ' + r[1]).includes(q)), L = t.length ? t : A.filter(r => bare(r[2]).includes(q)), first = r => bare(r[0]).startsWith(q) ? 0 : 1; L.sort((a, b) => first(a) - first(b) || a[0].localeCompare(b[0], 'en')); $('#gn').textContent = L.length ? plural(L.length, 'pojem', 'pojmy', 'pojmů') : 'Nic neodpovídá hledání.'; $('#gr').innerHTML = `<ul class="words">${L.slice(0, 60).map(glosRow).join('')}</ul>`; };
+}
+
+/* ===== HRY: IDIOMY A KDO TO JE? ===== */
+const idiDone = r => r[2].filter(x => S.play.i[x[0]]).length, whoSum = () => Object.values(S.play.w).reduce((a, b) => a + b, 0), whoN = () => WHO.filter(w => S.play.w[w[0]] != null).length;
+const played = () => { touch(); save(); };
+const playHTML = () => `<div class="wk"><div class="three two"><div><h2>Idiomy z agentury</h2><p>Co znamená, když je v místnosti slon? Šest kol po devíti frázích z byznysu a marketingu.</p><p class="note">Umíš ${IDI.reduce((a, r) => a + idiDone(r), 0)} z ${IDI.length * 9}.</p><a class="btn" href="#idiomy">Vybrat kolo</a></div><div><h2>Kdo to je?</h2><p>Tři nápovědy a čtyři jména. Poznáš lidi, kteří udělali reklamu, značky a PR?</p><p class="note">${whoN() ? `Odhaleno ${whoN()} z ${WHO.length}, utrženo ${whoSum()},-` : `${WHO.length} osobností, slavných i skoro neznámých.`}</p><a class="btn" href="#kdo">Hádat</a></div></div></div>`;
+const playHead = (back, mid) => `<div class="lhead"><a class="link" href="#${back}" id="pb">← ${back === 'hry' ? 'Hry' : back === 'kdo' ? 'Všechny osobnosti' : 'Všechna kola'}</a><span class="note">${mid || ''}</span></div>`;
+/* Návrat na stejnou adresu nespustí hashchange, proto se stránka překreslí ručně. */
+const bindBack = () => { const b = $('#pb'); if (b) b.onclick = e => { if (b.getAttribute('href') === location.hash) { e.preventDefault(); route(); } }; };
+
+V.idiomy = () => {
+  setTimeout(() => $$('[data-idi]').forEach(b => b.onclick = () => idiGame(+b.dataset.idi)));
+  return `<section class="sec play"><div class="in narrow">${playHead('hry')}<h1>Idiomy z agentury</h1><p class="lead">Každá fráze má tři vysvětlení. Jedno je správné, jedno ji bere úplně doslova a jedno tě chce nachytat.</p><ul class="rounds">${IDI.map((r, i) => { const n = idiDone(r); return `<li><button type="button" class="round" data-idi="${i}"><b>${esc(r[1])}</b><span lang="en">${esc(r[0])}</span><em>${n ? `${n} z 9` : 'nové'}</em></button></li>`; }).join('')}</ul>${IDI.some(r => idiDone(r)) || TEACHER ? `<h2 style="margin-top:36px">Seznam frází</h2><p class="note">${TEACHER ? 'Ve verzi pro učitele jsou tu hned všechny.' : 'Ukáže se, co už umíš.'}</p>${IDI.map(r => { const L = r[2].filter(x => TEACHER || S.play.i[x[0]]); return L.length ? `<details class="fbox"><summary>${esc(r[1])}, ${L.length}</summary>${idiList(L)}</details>` : ''; }).join('')}` : ''}</div></section>`;
+};
+const idiList = L => `<ul class="list">${L.map(x => `<li><h3 lang="en">${esc(x[0])} ${spk(x[0])}</h3><p>${esc(x[4])}</p><p lang="en">${esc(x[1])}</p><p class="note" lang="en">${esc(x[5])}</p></li>`).join('')}</ul>`;
+const LITERAL = ['Takhle doslova to naštěstí nikdo nemyslí.', 'To by byla veselá porada. Doslovně to ale neplatí.', 'Krásná představa. Správně je to jinak.', 'Přesně tohle si pod tím představí každý, kdo to slyší poprvé.'];
+function idiGame(n) {
+  const R = IDI[n], Q = shuf(R[2], String(Date.now())), good = []; let i = 0;
+  const go = () => {
+    if (i === Q.length) return end();
+    const x = Q[i], O = shuf([1, 2, 3], x[0] + Date.now());
+    view.innerHTML = `<section class="sec play"><div class="in narrow">${playHead('idiomy', `${i + 1} / 9`)}<p class="note">${esc(R[1])}</p><h1 class="idi" lang="en">${esc(x[0])} ${spk(x[0])}</h1><p class="lead" lang="en">${esc(x[5])}</p><h2 class="q" lang="en">What does it mean?</h2><div class="opts" lang="en">${O.map(k => `<button type="button" class="opt" data-k="${k}">${esc(x[k])}</button>`).join('')}</div><div id="pf" aria-live="polite"></div></div></section>`;
+    bindBack(); scrollTo(0, 0);
+    $$('.opt').forEach(b => b.onclick = () => {
+      const k = +b.dataset.k, ok = k === 1; $$('.opt').forEach(o => { o.disabled = true; if (o.dataset.k === '1') o.classList.add('good'); }); if (ok) { good.push(x); S.play.i[x[0]] = 1; } else b.classList.add('wrong'); played();
+      $('#pf').innerHTML = `<div class="fb ${ok ? 'y' : 'n'}"><p><b>${ok ? 'Přesně tak.' : k === 2 ? LITERAL[i % LITERAL.length] : 'To byla past.'}</b></p><p><span lang="en">${esc(x[0])}</span> = ${esc(x[4])}</p></div><p><button type="button" class="btn" id="nx">${i === 8 ? 'Výsledek' : 'Další'}</button></p>`;
+      i++; $('#nx').onclick = go; $('#nx').focus({ preventScroll: true }); $('#pf').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+  };
+  const end = () => {
+    const miss = Q.filter(x => !good.includes(x));
+    view.innerHTML = `<section class="sec play"><div class="in narrow">${playHead('idiomy')}<h1>${good.length} z 9</h1><p class="lead">${good.length === 9 ? 'Bez chyby. Na poradě tě nic nepřekvapí.' : good.length > 5 ? 'Dobrá práce. Zbytek si projdi níž.' : 'Tyhle fráze jsou zrádné. Přečti si je a zkus kolo znovu.'}</p><div class="brow"><button type="button" class="btn" id="pm">Spojit s češtinou</button><button type="button" class="btn alt" id="pa">Hrát znovu</button></div>${miss.length ? `<h2>Na tyhle si dej pozor</h2>${idiList(miss)}` : ''}${good.length ? `<details class="fbox" ${miss.length ? '' : 'open'}><summary>Co už umíš</summary>${idiList(Q.filter(x => good.includes(x)))}</details>` : ''}</div></section>`;
+    bindBack(); scrollTo(0, 0); $('#pa').onclick = () => idiGame(n); $('#pm').onclick = () => idiPairs(R);
+    cheer();
+  };
+  go();
+}
+/* Druhé kolo: stejných devět frází po třech spojit s českým významem. */
+function idiPairs(R) {
+  const L = shuf(R[2], String(Date.now())); let i = 0;
+  const go = () => {
+    if (i === 3) { toast('Hotovo, všech devět.'); return route(); }
+    view.innerHTML = `<section class="sec play"><div class="in narrow">${playHead('idiomy', `${i + 1} / 3`)}<div id="st" lang="en">${how('mat')}</div></div></section>`; bindBack(); scrollTo(0, 0);
+    $('#st').append(renderItem({ id: 'ip' + i, t: 'mat', q: 'Match the pairs.', p: L.slice(i * 3, i * 3 + 3).map(x => [x[0], x[4]]), tag: T.v }, (r, a) => a && setTimeout(() => { i++; go(); }, 350)));
+  }; go();
+}
+
+V.kdo = () => {
+  setTimeout(() => $$('[data-who]').forEach(b => b.onclick = () => { const w = WHO[+b.dataset.who]; S.play.w[w[0]] != null ? whoCard(w) : whoGame(w); }));
+  const nx = WHO.findIndex(w => S.play.w[w[0]] == null);
+  return `<section class="sec play"><div class="in">${playHead('hry')}<h1>Kdo to je?</h1><p class="lead">Uhodneš z první nápovědy? Dostaneš 9,-. Z druhé 6,- a z třetí 3,-. Po odhalení si přečteš, co ten člověk udělal.</p>${whoN() ? `<p><b>Odhaleno ${whoN()} z ${WHO.length}, utrženo ${whoSum()},- z ${WHO.length * 9},-</b></p>` : ''}${nx >= 0 ? `<button type="button" class="btn" data-who="${nx}">${whoN() ? 'Další osobnost' : 'Začít'}</button>` : '<p>Máš odhalené všechny.</p>'}<ul class="ppl">${WHO.map((w, i) => { const p = S.play.w[w[0]]; return `<li><button type="button" data-who="${i}" class="${p != null ? 'on' : ''}">${p != null ? `<b>${esc(w[1])}</b><small>${esc(w[2])}</small><em>${p},-</em>` : `<b class="qm" aria-hidden="true">?</b><small>Osobnost ${i + 1}</small>`}</button></li>`; }).join('')}</ul>${TEACHER ? `<h2 style="margin-top:36px">Všechny osobnosti</h2><p class="note">Přehled vidíš jen ve verzi pro učitele.</p>${WHO.map(w => `<details class="fbox"><summary>${esc(w[1])}</summary><ol class="clues" lang="en">${w[3].map(c => `<li><span>${esc(c)}</span></li>`).join('')}</ol>${whoBody(w)}</details>`).join('')}` : ''}</div></section>`;
+};
+/* Špatná jména se vybírají tak, aby odpověď neprozradilo pohlaví ani původ. */
+const FEM = ['wells', 'polykoff', 'resor', 'tyrlova'], CZP = ['bata', 'rykr', 'hackenschmied', 'tyrlova', 'sutnar'];
+function whoNames(w) {
+  const id = w[0], seed = id + Date.now(), pool = shuf(WHO.filter(x => x !== w), seed), like = CZP.includes(id) ? CZP : FEM.includes(id) ? FEM : WHO.map(x => x[0]).filter(x => !CZP.includes(x) && !FEM.includes(x));
+  const near = pool.filter(x => like.includes(x[0])).slice(0, CZP.includes(id) || FEM.includes(id) ? 3 : 2); return shuf([w, ...near, ...pool.filter(x => !near.includes(x))].slice(0, 4), seed + 'x');
+}
+function whoGame(w) {
+  const N = whoNames(w), out = []; let c = 1;
+  const finish = pts => { S.play.w[w[0]] = pts; played(); whoCard(w, pts, true); cheer(); };
+  const draw = bad => {
+    view.innerHTML = `<section class="sec play"><div class="in narrow">${playHead('kdo', `nápověda ${c} ze 3`)}<h1>Kdo to je?</h1><ol class="clues" lang="en">${w[3].slice(0, c).map((t, i) => `<li class="${i === c - 1 ? 'new' : ''}"><span>${esc(t)}</span>${spk(t)}</li>`).join('')}</ol><p class="pr">Teď hraješ o <span>${12 - 3 * c},-</span></p>${bad ? `<p class="fb n" role="status"><b>${esc(bad)} to není.</b> Přibyla další nápověda.</p>` : ''}<div class="opts two2" style="margin-top:18px">${N.map((x, i) => `<button type="button" class="opt ${out.includes(x) ? 'wrong' : ''}" ${out.includes(x) ? 'disabled' : ''} data-n="${i}">${esc(x[1])}</button>`).join('')}</div>${c < 3 ? `<p style="margin-top:18px"><button type="button" class="btn alt" id="hint">Ukázat další nápovědu</button></p>` : ''}</div></section>`;
+    bindBack(); scrollTo(0, 0);
+    $$('[data-n]').forEach(b => b.onclick = () => { const x = N[+b.dataset.n]; if (x === w) return finish(12 - 3 * c); if (c === 3) return finish(0); out.push(x); c++; draw(x[1]); });
+    if ($('#hint')) $('#hint').onclick = () => { c++; draw(); };
+  }; draw();
+}
+const whoBody = w => `<p lang="en">${esc(w[4])} ${spk(w[4])}</p><p>${esc(w[5])}</p><h3>Dílo</h3><ul lang="en">${w[6].map(x => `<li>${esc(x)}</li>`).join('')}</ul><h3>Odkazy a zdroje</h3><ul>${w[7].map(l => `<li>${ext(l[0], l[1])}</li>`).join('')}</ul>`;
+function whoCard(w, pts, now) {
+  const nx = WHO.find(x => S.play.w[x[0]] == null);
+  view.innerHTML = `<section class="sec play"><div class="in narrow">${playHead('kdo')}${now ? `<p class="pr" role="status">${pts ? `<span>${pts},-</span> ${pts === 9 ? 'Hned napoprvé!' : 'Uhodnuto.'}` : 'Tentokrát ne. Teď už ale víš, kdo to je.'}</p>` : ''}<h1>${esc(w[1])}</h1><p class="note">${esc(w[2])}</p><div class="bio">${whoBody(w)}</div><div class="brow">${nx ? `<button type="button" class="btn" id="wn">Další osobnost</button>` : ''}<button type="button" class="btn alt" id="wa">Zpátky na přehled</button></div></div></section>`;
+  bindBack(); scrollTo(0, 0); $('#wa').onclick = route; if (nx) $('#wn').onclick = () => whoGame(nx);
 }
 /* ===== ODPOVĚDI K HOTOVÝM LEKCÍM ===== */
 const ask = i => i.t === 'mat' ? i.p.map(p => p[0]).join(', ') : i.t === 'cross' ? 'Křížovka' : i.t === 'ord' ? i.a : i.q.replace(/[{}]/g, '');
@@ -1323,12 +2794,12 @@ function answersView(id) {
   if (bad.length) $('#ag').onclick = () => practise('Odpovědi', bad, 'o-' + id); scrollTo(0, 0);
 }
 /* ===== NAVIGACE ===== */
-const TABS = [['dnes', 'Dnes'], ['cesta', 'Cesta'], ['opakovani', 'Opakování'], ['soubory', 'Soubory'], ['slovnik', 'Slovník'], ['gramatika', 'Gramatika'], ['mediateka', 'Mediatéka'], ['hry', 'Hry'], ['pokrok', 'Pokrok'], ['zdroje', 'Zdroje'], ['nastaveni', 'Nastavení'], ['ucitel', 'Učitel']];
+const TABS = [['dnes', 'Dnes'], ['cesta', 'Cesta'], ['opakovani', 'Opakování'], ['soubory', 'Soubory'], ['ella', 'Ella'], ['slovnik', 'Slovník'], ['gramatika', 'Gramatika'], ['mediateka', 'Mediatéka'], ['hry', 'Hry'], ['pokrok', 'Pokrok'], ['zdroje', 'Zdroje'], ['nastaveni', 'Nastavení'], ['ucitel', 'Učitel']];
 if (!TEACHER) { TABS.pop(); delete V.ucitel; }
 const cur = () => { const h = location.hash.slice(1); return V[h] || /^[do]-/.test(h) ? h : 'dnes'; };
 const looks = () => ['big', 'wide'].forEach(k => document.documentElement.classList.toggle(k, !!S.set[k]));
 function nav() {
-  const h = cur(), at = /^d-/.test(h) ? '' : /^o-/.test(h) ? 'opakovani' : h === 'devet' ? 'hry' : h, a = ([k, n]) => `<a href="#${k}" ${k === at ? 'aria-current="page"' : ''}>${n}</a>`, B = ['dnes', 'cesta', 'opakovani', 'soubory'];
+  const h = cur(), at = /^d-/.test(h) ? '' : /^o-/.test(h) ? 'opakovani' : ['devet', 'idiomy', 'kdo'].includes(h) ? 'hry' : h, a = ([k, n]) => `<a href="#${k}" ${k === at ? 'aria-current="page"' : ''}>${n}</a>`, B = ['dnes', 'cesta', 'opakovani', 'soubory'];
   $('#top').innerHTML = TABS.map(a).join(''); $('#more').innerHTML = TABS.filter(t => !B.includes(t[0])).map(a).join('');
   $('#bot').innerHTML = TABS.filter(t => B.includes(t[0])).map(a).join('') + `<button type="button" id="mb" aria-expanded="${!$('#more').hidden}" ${at && !B.includes(at) ? 'aria-current="true"' : ''}>Více</button>`;
   $('#mb').onclick = () => { $('#more').hidden = !$('#more').hidden; $('#mb').setAttribute('aria-expanded', !$('#more').hidden); }; chip();
