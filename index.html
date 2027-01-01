@@ -2378,7 +2378,7 @@ function renderItem(it, onReady) {
     el.focusMe = () => i.focus({ preventScroll: true });
   }
   if (it.t === 'ord') {
-    const end = it.a.match(/[.?!]$/)[0], w = it.a.slice(0, -1).split(' '); let bag = shuf(w.map((x, i) => [x, i]), it.id), put = [];
+    const end = it.a.match(/[.?!]$/)[0], w = it.a.slice(0, -1).split(' '); let bag, z = 0, put = []; do bag = shuf(w.map((x, i) => [x, i]), it.id + (z++ || '')); while (z < 99 && bag.every((x, i) => x[0] === w[i]));
     if (bag.map(x => x[0]).join(' ') === w.join(' ')) bag.reverse();
     const draw = () => { el.innerHTML = `${it.cz ? `<p class="note">${esc(it.cz)}</p>` : ''}<div class="line" aria-label="Your sentence">${put.map(x => `<button type="button" class="chip" data-p="${x[1]}">${esc(x[0])}</button>`).join('')}<span class="q" style="margin:0">${put.length ? end : ''}</span></div><div class="row">${bag.filter(x => !put.includes(x)).map(x => `<button type="button" class="chip" data-b="${x[1]}">${esc(x[0])}</button>`).join('')}</div>`; onReady(put.length === w.length); };
     el.onclick = e => { const b = e.target.closest('.chip'); if (!b || b.disabled) return; if (b.dataset.b) put.push(bag.find(x => x[1] == b.dataset.b)); else put = put.filter(x => x[1] != b.dataset.p); draw(); };
@@ -2395,7 +2395,8 @@ function renderItem(it, onReady) {
     check = () => { const ok = !!tok[sel]?.bad && it.a.some(a => norm(a, it.cs) === norm(i.value, it.cs)); i.disabled = true; i.classList.add(ok ? 'good' : 'wrong'); $$('.fixl button', el).forEach((b, j) => { b.disabled = true; b.classList.remove('on'); if (tok[j].bad) b.classList.add('good'); }); return { ok, right: (m[1] + it.a[0] + m[3]).replace(/^./, c => c.toUpperCase()) }; };
   }
   if (it.t === 'mat') {
-    const L = shuf(it.p.map((x, i) => [x[0], i]), it.id + 'l'), R = shuf(it.p.map((x, i) => [x[1], i]), it.id + 'r'); let a = null, err = 0, done = 0;
+    /* Správný protějšek nikdy neleží přímo naproti. Ve hrách je pořadí pokaždé jiné. */
+    const sd = it.id + (ITEMS[it.id] ? S.items[it.id]?.n || '' : Date.now()), L = shuf(it.p.map((x, i) => [x[0], i]), sd + 'l'); let R, z = 0; do R = shuf(it.p.map((x, i) => [x[1], i]), sd + 'r' + z++); while (z < 99 && R.some((x, i) => x[1] === L[i][1])); let a = null, err = 0, done = 0;
     el.innerHTML = `<p class="q">${esc(it.q)}</p><div class="two"><div>${L.map(x => `<button type="button" class="chip" data-s="l" data-i="${x[1]}">${esc(x[0])}</button>`).join('')}</div><div>${R.map(x => `<button type="button" class="chip" data-s="r" data-i="${x[1]}">${esc(x[0])}</button>`).join('')}</div></div>`;
     el.onclick = e => { const b = e.target.closest('.chip'); if (!b || b.disabled) return; $$('.wrong', el).forEach(x => x.classList.remove('wrong'));
       if (!a || a.dataset.s === b.dataset.s) { a?.classList.remove('on'); a = b === a ? null : b; a?.classList.add('on'); return; }
@@ -2541,13 +2542,15 @@ function testStep(st, next) {
 const POOL = NINE.map((x, i) => i).filter(i => !DAYS.some(D => D.steps.some(s => s.k === 'nine' && s.n === i)));
 const nineDay = () => { const d = new Date(), n = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2027, 0, 1)) / 864e5), m = POOL.length; return POOL[((n % m) + m) % m]; };
 function nineGame(st, n, next, daily) {
-  const P = NINE[n], of = {}; P.forEach((g, i) => g.slice(1).forEach(w => of[w] = i)); let bag = shuf(Object.keys(of), 'nine' + n), sel = [], done = [], err = 0, msg = '';
+  const P = NINE[n], of = {}; P.forEach((g, i) => g.slice(1).forEach(w => of[w] = i)); /* Celá skupina nikdy neleží v jedné řadě. */
+  const mixed = sd => { let b, z = 0; do b = shuf(Object.keys(of), sd + (z++ || '')); while (z < 99 && [0, 3, 6].some(i => b.slice(i, i + 3).every(w => of[w] === of[b[i]]))); return b; };
+  let bag = mixed('nine' + n), sel = [], done = [], err = 0, msg = '';
   const box = document.createElement('div'); st.append(box);
   const draw = () => {
     const end = done.length === 3;
     box.innerHTML = `${how('nine')}<p>Nine words, three groups of three. Find three words that belong together. <span class="note" lang="cs">Devět slov, tři skupiny po třech. Klepni na tři, která k sobě patří.</span></p>${done.map(g => `<div class="ng g${g}"><b>${esc(P[g][0])}</b>${P[g].slice(1).map(esc).join(', ')}</div>`).join('')}<div class="nine">${bag.filter(w => !done.includes(of[w])).map(w => `<button type="button" class="${sel.includes(w) ? 'on' : ''}" aria-pressed="${sel.includes(w)}" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div><p aria-live="polite" class="nm">${end ? (err ? `Solved with ${err} wrong ${err === 1 ? 'try' : 'tries'}.` : 'Perfect. No mistakes!') : esc(msg)}</p><div class="acts">${end ? (next ? fill('go', 'Continue') : '') : fill('ck9', 'Check') + fill('mix9', 'Mix', 'alt')}</div>`;
     $$('.nine button', box).forEach(b => b.onclick = () => { const w = b.dataset.w; sel = sel.includes(w) ? sel.filter(x => x !== w) : sel.length < 3 ? [...sel, w] : sel; msg = ''; draw(); });
-    if ($('#ck9')) { $('#ck9').disabled = sel.length !== 3; $('#ck9').onclick = () => { const g = sel.map(w => of[w]); if (g.every(x => x === g[0])) { done.push(g[0]); msg = done.length === 2 ? 'Yes! Three words left. What connects them?' : 'Yes!'; if (done.length === 3) { if (daily) S.nine[today()] ??= err; touch(); save(); if (daily) cheer(); } } else { err++; msg = new Set(g).size === 2 ? 'So close. Two of them belong together.' : 'Not this group. Try again.'; } sel = []; draw(); }; $('#mix9').onclick = () => { bag = shuf(bag, 'm' + Date.now()); draw(); }; }
+    if ($('#ck9')) { $('#ck9').disabled = sel.length !== 3; $('#ck9').onclick = () => { const g = sel.map(w => of[w]); if (g.every(x => x === g[0])) { done.push(g[0]); msg = done.length === 2 ? 'Yes! Three words left. What connects them?' : 'Yes!'; if (done.length === 3) { if (daily) S.nine[today()] ??= err; touch(); save(); if (daily) cheer(); } } else { err++; msg = new Set(g).size === 2 ? 'So close. Two of them belong together.' : 'Not this group. Try again.'; } sel = []; draw(); }; $('#mix9').onclick = () => { bag = mixed('m' + Date.now()); draw(); }; }
     if ($('#go') && next) $('#go').onclick = next;
   }; draw();
 }
@@ -2658,7 +2661,7 @@ const PIC = ['<rect x="26" y="6" width="44" height="76" rx="7"/><rect x="34" y="
 
 /* ===== ZÁLOŽKY ===== */
 const strip = w => `<div class="week">${DAYS.filter(D => D.w === w).map(D => { const d = S.days[D.id], now = nextDay()?.id === D.id; return `<a href="#d-${D.id}" class="${d ? 'done' : now ? 'now' : ''}"><b>${D.d}</b>${esc(D.cz)}<small>${d ? (d.n ? `${d.c} z ${d.n}` : 'hotovo') : S.run[D.id]?.i ? 'rozpracováno' : 'asi ' + D.min + ' min'}</small></a>`; }).join('')}</div>`;
-const WELCOME = `<h1 lang="en">Welcome to Devítka</h1><p class="lead">Devítka je aplikace pro studenty, především marketingových komunikací. Pomůže ti angličtinu aktivně používat a učit se ji komplexně na úrovni <b>B1–B2</b>.</p><p>Nahrávky slovíček a dialogů čte počítačový hlas, a proto někdy neodpovídají správné výslovnosti.</p>`, START = `<p>Čekají tě slovíčka, gramatika, poslech, čtení i psaní na příkladech ze Zlína, z Česka i ze světa reklamy. Většina lekcí zabere asi devět minut, nejdelší kolem 15 minut.</p><p>Začneš krátkým testem. Má 18 otázek a neznámkuje se.</p>`;
+const WELCOME = `<h1 lang="en">Welcome to Devítka</h1><p class="lead">Devítka je aplikace pro studenty, především marketingových komunikací. Pomůže ti angličtinu aktivně používat a učit se ji komplexně na úrovni <b>B1–B2</b>.</p><p>Nahrávky slovíček a dialogů čte počítačový hlas, a proto někdy neodpovídají správné výslovnosti. Slovíčka používají strojový překlad, který může obsahovat nepřesnosti.</p>`, START = `<p>Čekají tě slovíčka, gramatika, poslech, čtení i psaní na příkladech ze Zlína, z Česka i ze světa reklamy. Většina lekcí zabere asi devět minut, nejdelší kolem 15 minut.</p><p>Začneš krátkým testem. Má 18 otázek a neznámkuje se.</p>`;
 const KINDS = ['Zlín', 'Česko', 'Svět', 'Poslech', 'Video', 'Článek', 'Gramatika', 'Učebnice', 'Věda'];
 const V = {
   dnes() {
